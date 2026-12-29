@@ -1,6 +1,6 @@
 # Kjøkken
 
-Ukemeny med ukeplanlegger, handleliste, rettebank med oppskrifter, mengdekalkulator, bokmerker og en oversikt over hva som tåles og ikke tåles. Laget for et nettbrett på kjøkkenveggen.
+Ukemeny med ukeplanlegger, handleliste, rettebank, bokmerker med oppskrifter som lenke, bilde eller PDF, mengdekalkulator og en oversikt over hva som tåles og ikke tåles. Laget for et nettbrett på kjøkkenveggen.
 
 Appen har ingen innlogging og ingen server. Alt som legges inn, lagres bare i nettleseren på enheten som brukes. Filene i dette repoet inneholder ingen personlige data.
 
@@ -19,23 +19,42 @@ Appen har ingen innlogging og ingen server. Alt som legges inn, lagres bare i ne
 
 ## Rettebank
 
-Under Oppskrifter ligger alle retter. En rett trenger bare et navn. Oppskrift, lenke og ingredienser er valgfritt.
+Under Oppskrifter ligger alle retter. En rett trenger bare et navn. Ingredienser og fremgangsmåte er valgfritt, og retten kan peke på et bokmerke der oppskriften ligger.
 
 - Hver rett har en kategori: Middag, Frokost og lunsj, Brød, Bakst, Dessert, Snacks eller Annet.
-- Middager har i tillegg en type (kjøtt, kylling, fisk, grøt, vegetar eller annet), en valgfri råvare og et merke for raske retter.
+- Middager har i tillegg en type (kjøtt, kylling, fisk, grøt, vegetar eller annet), en valgfri råvare og et merke for raske retter. Typen er det ukeplanen teller med.
+- Stikkord beskriver formen på retten, for eksempel gryte, suppe eller ovnsrett. Søket finner dem, og ukeplanen unngår samme stikkord to ganger i en uke.
 - «Oppskriften gir» er et antall og en enhet, for eksempel 4 porsjoner eller 1 brød. Porsjoner regnes om til husstanden. Andre enheter ganges opp med knappene ×2 og ×3 eller med pluss og minus, og hele ganger gir nøyaktige mengder.
 - En middag kan ha en fast variant, en annen rett som alltid følger med som rett nummer to.
 - «Legg inn flere» er for å skrive inn mange retter raskt.
 
+## Bokmerker
+
+Hvert bokmerke er et kort med navn, stikkord og én kilde: en lenke til en nettside, ett eller flere bilder, eller en PDF. Bilder kan tas rett med kameraet, for eksempel av en bokside. Søket ser i navn og stikkord.
+
+- Lenker åpnes i en ny fane, bilder vises i appen, og PDF-er åpnes i enhetens PDF-visning.
+- Word-filer kan ikke vises. Lagre dokumentet som PDF, eller ta et bilde av siden.
+- En rett kan peke på et bokmerke. Da åpner «Se oppskriften» i ukemenyen bokmerket.
+- Bare ingredienser som er skrevet inn på retten, kan fylle handlelisten og regnes om til husstanden.
+- Bilder og PDF-er lagres på enheten og tas med i sikkerhetskopien.
+
 ## Ukeplan
 
-Under Oppsett velges hvor mange dager i uka som skal være kjøtt, kylling og fisk, og hvor mange uker som skal planlegges. Dagregler knytter retter til en ukedag, med hvor mange av åtte uker retten skal stå der.
+Under Oppsett velges hvor mange dager i uka som skal være kjøtt, kylling og fisk, og hvor mange uker langtidsplanen skal rekke. Dagregler knytter retter til en ukedag, med hvor mange av åtte uker retten skal stå der.
 
-- «Lag ukeplan» fyller ledige dager fra i dag og framover. Dager som er fylt, røres ikke.
-- «Stokk om uka» bytter forslagene i uka som vises, etter en bekreftelse der ukas fordeling kan justeres. Retter dere har valgt selv, og dager som er passert, røres ikke.
+- Langtidsplanen ruller: nye uker fylles av seg selv når appen åpnes. Det kan slås av under Oppsett.
+- «Planlegg uka» øverst i ukemenyen gjelder uka som vises. Der kan ukas fordeling justeres, ledige dager fylles og forslagene stokkes om. En uke som er planlagt slik, lar langtidsplanen være.
+- «Lag plan for 2 uker» fyller ledige dager fra uka som vises og framover.
+- «Tøm uka» fjerner rettene fra i dag og ut uka, etter to bekreftelser. Dager som er passert, står igjen som historikk, og uka blir stående tom til den planlegges på nytt.
+- Retter dere har valgt selv, og dager som er passert, røres aldri av planleggeren.
 - Trykk på en dag for å bytte rett. Dager med dagregler viser de andre rettene for dagen som forslag.
+- Teksten på dagens rett kan endres for den ene dagen, for eksempel fra Pai til Skinkepai.
 - En dag kan ha inntil tre retter, hver med sitt antall porsjoner.
 - Planen unngår samme rett og samme råvare to ganger i en uke, og lar retter gå på omgang.
+
+## Handleliste
+
+Varene sorteres i kategorier, og på brede skjermer ligger kategoriene side om side i kolonner. Kategorien gjettes ut fra navnet og kan endres med blyanten. Appen husker valget til neste gang.
 
 ## Historikk
 
@@ -57,6 +76,10 @@ En rettefil er en JSON-fil som legger til retter, dagregler og faste varer uten 
 
 `day` er ukedagen, der 0 er mandag og 6 er søndag. `w` er antall uker av åtte. Rettefiler og sikkerhetskopier inneholder husstandens eget innhold og skal ikke lastes opp til dette repoet.
 
+## Tåler og tåler ikke
+
+Varene sorteres på varegruppe og ligger i kolonner. En vare kan ha bilder, for eksempel av pakken i butikken. Knappen øverst til høyre åpner listen over det som ikke tåles, og teksten på knappen velges under Oppsett.
+
 ## Mengder og husstand
 
 Mengdene regnes ut fra husstanden under Oppsett: antall voksne og fødselsår for barn. Aldersfaktorene bygger på Helsedirektoratets referanseverdier for energibehov, og alle tall kan endres i appen.
@@ -71,11 +94,11 @@ Under Oppsett velges lyst eller mørkt utseende, eller automatisk etter innstill
 
 ## Sikkerhetskopi
 
-Under Oppsett kan innholdet lastes ned som en fil og hentes inn igjen, også på en annen enhet. Slettes nettleserdataene på brettet, forsvinner innholdet. Appen minner om sikkerhetskopi når det er gått mer enn 30 dager siden sist.
+Under Oppsett kan innholdet lastes ned som en fil og hentes inn igjen, også på en annen enhet. Filen tar med bilder og PDF-er. Slettes nettleserdataene på brettet, forsvinner innholdet. Appen minner om sikkerhetskopi når det er gått mer enn 30 dager siden sist.
 
 ## Oppdatere appen
 
-Last opp nye versjoner av filene til repoet. Brettet henter den nye versjonen neste gang appen åpnes med nett. Innholdet på brettet berøres ikke.
+Last opp nye versjoner av filene til repoet. Brettet henter den nye versjonen neste gang appen åpnes med nett, og sier fra når den er klar. Under Oppsett står versjonen som kjører, og «Se etter ny versjon» henter den nyeste med en gang. Innholdet på brettet berøres ikke.
 
 ## Filer
 

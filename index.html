@@ -61,7 +61,9 @@ main{min-width:0;padding-bottom:48px}
 .top h1{font-size:46px;color:var(--accent);margin-right:auto;order:1}
 .tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px;order:2}
 .range{font-weight:500;font-size:20px;white-space:nowrap}
-.plate-no{order:3;border:0;border-radius:10px;background:var(--red);color:#fff;font:600 22px/1 var(--cond);letter-spacing:.02em;padding:14px 20px;min-height:52px;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px #fff}
+/* Allergiknappen: rolig, i samme stil som de andre knappene i topplinjen. */
+.plate-no{order:3;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 16px;border-radius:10px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font:600 20px/1 var(--cond);white-space:nowrap}
+.plate-no svg{width:24px;height:24px;flex:none}
 .notice{margin:0 28px 16px;padding:14px 18px;border-radius:8px;background:var(--red);color:#fff;font-weight:500}
 .notice.info{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 3px var(--accent)}
 .notice.info span{flex:1;min-width:240px}
@@ -102,10 +104,11 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .d-date{font-size:15px;color:var(--muted)}
 .d-dish{font-size:28px;line-height:1.2;font-weight:500;overflow-wrap:anywhere;hyphens:auto}
 .d-dish.none{color:var(--muted);font-weight:400;font-size:20px}
-.day.today{background:var(--yellow);color:var(--yellow-ink);border-radius:10px;border-top-color:transparent;margin:4px 12px;padding:0 16px;box-shadow:inset 0 0 0 3px var(--yellow),inset 0 0 0 5px var(--yellow-ink)}
+/* I dag: hvit emaljeplate med blå kant, og dagens middag litt større. Den gule signalfargen er spart til den lille merkelappen. */
+.day.today{background:var(--surface);border-radius:10px;border-top-color:transparent;margin:4px 12px;padding:0 16px;box-shadow:inset 0 0 0 3px var(--accent)}
 .day.today + .day{border-top-color:transparent}
-.day.today .d-name,.day.today .d-date,.day.today .d-dish.none{color:var(--yellow-ink)}
-.day.today .btn{border-color:var(--yellow-ink);color:var(--yellow-ink)}
+.day.today .d-dish:not(.none){font-size:32px}
+.d-now{display:inline-block;margin-right:8px;padding:2px 8px 3px;border-radius:5px;background:var(--yellow);color:var(--yellow-ink);font:600 15px/1.1 var(--cond);letter-spacing:.02em}
 .pick-list{display:grid;border-bottom:2px solid var(--rule)}
 .pick-item{text-align:left;background:none;border:0;border-top:2px solid var(--rule);padding:14px 4px;min-height:54px;font-size:21px;font-weight:500;overflow-wrap:anywhere}
 .pick-item.on{color:var(--accent)}
@@ -129,6 +132,17 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .filter{display:flex;flex-wrap:wrap;gap:10px;padding:0 28px 18px}
 .filter input{flex:1;min-width:200px}
 .list{border-bottom:2px solid var(--rule)}
+/* Handlelisten: kategoriene side om side i kolonner. En kategori deles ikke over to kolonner. */
+.shop-cols{columns:240px;column-gap:28px;padding:6px 28px 0}
+.shop-cat{break-inside:avoid;padding-bottom:8px}
+.shop-cols .cat{padding:6px 0 4px;font-size:22px}
+.shop-cols .item{padding:0;gap:0}
+.shop-cols .item label{min-height:44px;padding:3px 0;gap:10px}
+.shop-cols .item .txt{font-size:19px;line-height:1.2}
+.shop-cols .item .src{font-size:14px}
+.shop-cols .item input[type=checkbox]{width:26px;height:26px}
+.shop-cols .item .icon-btn{width:36px;height:44px;flex:none}
+.shop-cols .item .icon-btn svg{width:20px;height:20px}
 .r-row{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--rule);padding:16px 28px;min-height:72px}
 .r-title{display:block;font-size:24px;font-weight:500;overflow-wrap:anywhere}
 .r-meta{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:16px;color:var(--muted)}
@@ -138,15 +152,34 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .r-text p{font-size:20px;max-width:68ch}
 
 /* Tåler */
-.tol{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;padding:4px 28px 28px;align-items:start}
-.tol h2{font-size:30px;padding:15px 18px;border-radius:10px;margin-bottom:14px;letter-spacing:.01em}
-.tol .no h2{background:var(--red);color:#fff;box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 5px #fff}
-.tol .yes h2{background:var(--accent);color:var(--on-accent);box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 5px var(--on-accent)}
-.tol form{display:grid;gap:8px;margin-bottom:12px}
-.t-list{border-bottom:2px solid var(--rule)}
-.t-item{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--rule);padding:12px 4px;min-height:54px}
-.t-name{font-size:22px;font-weight:500;overflow-wrap:anywhere}
-.t-note{display:block;color:var(--muted);font-size:16px;overflow-wrap:anywhere}
+/* Tåler: de to listene under hverandre i full bredde, varegruppene side om side i kolonner. */
+.tol{display:grid;gap:34px;padding:4px 28px 28px}
+.tol h2{font-size:28px;padding-bottom:8px;margin-bottom:14px;color:var(--accent);border-bottom:3px solid var(--accent)}
+.tol .no h2{border-bottom-color:var(--red)}
+.tol form{display:grid;grid-template-columns:2fr 2fr minmax(150px,1.2fr) auto;gap:8px;margin-bottom:12px}
+.t-cols{columns:250px;column-gap:28px}
+.s-cols{column-gap:28px}
+.t-group{break-inside:avoid;padding-bottom:12px}
+.t-group h3{margin:0;padding:6px 0 5px;font-size:21px;color:var(--accent)}
+.t-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--rule);padding:7px 2px;min-height:48px;color:var(--ink)}
+.t-group .t-item:last-child{border-bottom:2px solid var(--rule)}
+.t-txt{flex:1;min-width:0}
+.t-name{display:block;font-size:20px;font-weight:500;line-height:1.2;overflow-wrap:anywhere}
+.t-note{display:block;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.t-item img{width:44px;height:44px;flex:none;object-fit:cover;border-radius:6px;background:var(--rule)}
+.t-item.big{min-height:46px;padding:6px 2px}
+.t-item.big .t-name{font:600 24px/1.15 var(--cond)}
+.t-item.big .t-note{font-size:16px}
+.t-item.big img{width:56px;height:56px}
+/* Bilder: velger, miniatyrer og visning */
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumbs:not(:empty){margin-bottom:12px}
+.thumb{position:relative;width:112px;height:112px;border-radius:8px;overflow:hidden;background:var(--rule)}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb .icon-btn{position:absolute;top:3px;right:3px;width:40px;height:40px;background:var(--surface);border-radius:8px}
+.viewer{display:grid;gap:14px}
+.viewer a{display:block}
+.viewer img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px}
 
 /* Bokmerker */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:4px 28px 28px}
@@ -155,6 +188,12 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .tile .b-title{font:600 28px/1.1 var(--cond);color:var(--accent);overflow-wrap:anywhere}
 .tile .b-host{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
 .tile .icon-btn{position:absolute;top:6px;right:6px}
+.tile .t-open{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:52px 18px 16px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left}
+.tile .b-tags{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.tile.has-img .t-open{justify-content:flex-start;padding:3px 3px 16px}
+.tile.has-img .t-img{display:block;width:100%;height:132px;object-fit:cover;border-radius:7px 7px 0 0;margin-bottom:10px;background:var(--rule)}
+.tile.has-img .b-title,.tile.has-img .b-host,.tile.has-img .b-tags{margin:0 15px}
+.tile.has-img .icon-btn{background:var(--surface);border-radius:8px}
 
 /* Oppsett */
 .block{padding:0 28px 28px;max-width:70ch}
@@ -169,6 +208,7 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .calc h2{font-size:26px;color:var(--accent);margin-bottom:10px}
 .p-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding:6px 0;border-top:2px solid var(--rule)}
 .p-row .who{flex:1;min-width:0;font-size:21px;font-weight:500;overflow-wrap:anywhere}
+.day-text{font-weight:500;min-height:46px;padding:6px 12px}
 .p-row .who small{display:block;font-size:15px;font-weight:400;color:var(--muted)}
 .p-sum{border-top:2px solid var(--rule);padding:14px 0;margin:0;font-size:20px}
 .p-sum b{font:600 34px/1 var(--cond);color:var(--accent);margin-right:8px}
@@ -184,13 +224,14 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .p-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0 4px;padding:12px 0;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
 .p-bar .who{font-weight:500;font-size:20px}
 .d-extra{display:block;font-size:15px;font-weight:400;color:var(--muted)}
-.day.today .d-extra{color:var(--yellow-ink)}
 .kid-row{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;margin-bottom:8px}
 .fac-row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;margin-bottom:8px;max-width:340px}
 .tpl-row{display:grid;grid-template-columns:minmax(0,1fr) 92px 76px 48px;gap:8px;align-items:center;margin-bottom:8px}
 input.num{text-align:right}
 
 /* Rettebank, ukeplan og historikk */
+.narrow-only{display:none}
+.btn:disabled{opacity:.45;cursor:default}
 .check{display:flex;align-items:center;gap:12px;min-height:50px;font-weight:500}
 .check.inrow{align-self:start;margin-top:30px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;align-items:start}
@@ -208,7 +249,6 @@ form.grid3{row-gap:8px}
 .rule-row .ctl{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .d-btns{display:flex;gap:8px;flex:none}
 .d-auto{margin-left:14px;font-size:15px;font-weight:400;color:var(--muted);white-space:nowrap}
-.day.today .d-auto{color:var(--yellow-ink)}
 .m-body > div:first-child > h3:first-child{margin-top:0}
 
 /* Hold skjermen på */
@@ -234,13 +274,10 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
 .side{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(460px,92vw);max-width:92vw;background:var(--enamel);animation:slide-in .18s ease-out}
 .side[open]{display:flex;flex-direction:column}
 @keyframes slide-in{from{transform:translateX(100%)}to{transform:none}}
-.s-head{display:flex;align-items:center;gap:8px;padding:18px 10px 18px 24px;background:var(--red);color:#fff;box-shadow:inset 0 0 0 4px var(--red),inset 0 0 0 6px #fff}
+.s-head{display:flex;align-items:center;gap:8px;padding:16px 10px 14px 24px;background:var(--surface);color:var(--accent);border-bottom:3px solid var(--accent)}
 .s-head h2{font-size:38px;margin-right:auto;letter-spacing:.01em}
-.s-head .icon-btn{color:#fff}
-.s-list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0}
-.s-list li{padding:14px 24px;border-bottom:2px solid var(--rule)}
-.s-list .n{display:block;font:600 30px/1.15 var(--cond);overflow-wrap:anywhere}
-.s-list .note{display:block;color:var(--muted);font-size:17px;overflow-wrap:anywhere}
+.s-head .icon-btn{color:var(--accent)}
+.s-body{flex:1;min-height:0;overflow:auto;padding:10px 24px 16px}
 .s-empty{padding:24px;flex:1;font-size:20px;color:var(--muted)}
 .s-foot{padding:14px 24px;border-top:2px solid var(--rule)}
 .toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(560px,calc(100vw - 24px));pointer-events:none}
@@ -256,8 +293,12 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
   .gear{display:inline-grid}
   .calc{grid-template-columns:minmax(0,1fr);padding-left:16px;padding-right:16px}
   .grid3{grid-template-columns:minmax(0,1fr)}
+  .wide-only{display:none}
+  .tol form{grid-template-columns:minmax(0,1fr)}
+  .narrow-only{display:inline-flex}
   .check.inrow{margin:0 0 12px}
   .staples{padding-left:16px;padding-right:16px}
+  .shop-cols{padding-left:16px;padding-right:16px}
   main{padding-bottom:112px}
   .top{padding:16px 16px 12px}
   .top h1{font-size:36px}
@@ -267,7 +308,7 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
   .wake{order:5;margin-left:auto;min-height:48px;padding:8px 12px;font-size:18px}
   .wake:not(.on){width:48px;padding:0;justify-content:center}
   .wake:not(.on) span{display:none}
-  .plate-no{font-size:20px;padding:12px 16px;min-height:48px}
+  .plate-no{font-size:18px;padding:8px 12px;min-height:48px}
   .notice{margin:0 16px 12px}
   .actions,.filter,.tol,.tiles,.empty-state,.block,.pad{padding-left:16px;padding-right:16px}
   .day{padding:0 16px}
@@ -275,6 +316,7 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
   .day .pick{grid-template-columns:104px minmax(0,1fr);gap:4px 12px}
   .d-name{font-size:23px}
   .d-dish{font-size:22px}
+  .day.today .d-dish:not(.none){font-size:24px}
   .see{width:48px;padding:0}
   .see span{display:none}
   .cat{padding:18px 16px 6px}
@@ -297,7 +339,7 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
       <div class="tools" id="tools"></div>
       <button class="wake" id="wakeBtn" type="button"></button>
       <a class="icon-btn gear" id="gear" href="#innstillinger" aria-label="Oppsett"></a>
-      <button class="plate-no" id="noBtn" type="button">Tåler ikke</button>
+      <button class="plate-no" id="noBtn" type="button"><span class="lbl">Allergier</span></button>
     </header>
     <div id="notice"></div>
     <div id="view"></div>
@@ -310,6 +352,7 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
 
 // ---------- Faste verdier ----------
 const KEY = 'kjokken.v1';
+const VERSION = 'Versjon 6, 29. desember 2026';
 const CATS = ['Frukt og grønt','Meieri og egg','Kjøtt','Fisk og sjømat','Brød og bakervarer','Tørrvarer og hermetikk','Frysevarer','Drikke','Husholdning','Annet'];
 const DAYS = ['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag'];
 const MONTHS = ['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
@@ -327,6 +370,8 @@ const CATEGORIES = ['Middag', 'Frokost og lunsj', 'Brød', 'Bakst', 'Dessert', '
 const TYPES = ['Kjøtt', 'Kylling', 'Fisk', 'Grøt', 'Vegetar', 'Annet'];
 const PLAN_TYPES = ['Kjøtt', 'Kylling', 'Fisk', 'Vegetar'];
 const DEF_COUNTS = {'Kjøtt':2, 'Kylling':1, 'Fisk':2, 'Vegetar':0};
+// Varegrupper i listen over hva som tåles og ikke tåles.
+const TOL_GROUPS = ['Frukt og bær', 'Grønnsaker', 'Kjøtt', 'Fisk og sjømat', 'Meieri og egg', 'Korn og bakst', 'Nøtter og frø', 'Dessert og søtt', 'Drikke', 'Krydder og sauser', 'Annet'];
 const PLAN_LABEL = {'Kjøtt':'kjøttdager', 'Kylling':'kyllingdager', 'Fisk':'fiskedager', 'Vegetar':'vegetardager'};
 const DEF_STAPLES = [];        // faste varer er personlige og legges inn i appen eller hentes fra en rettefil
 
@@ -352,14 +397,16 @@ const ICONS = {
 };
 
 // Varekategorier: rekkefølgen avgjør. "=" betyr helt ord, "$" betyr at ordet slutter slik.
+// Ord som slutter på «ost», «ris» eller «mel» uten å være ost, ris eller mel.
+const NOT_END = new Set(['boost','frost','kompost','post','kost','frokost','rost','trost','prost','gris','pris','gammel','kamel','himmel']);
 const RULES = [
   ['Frysevarer', ['frossen','frosne','fryst','iskrem','=is','fiskepinner','=pizza','grandiosa','pommes frites']],
-  ['Tørrvarer og hermetikk', ['kokosmelk','tomatpur','hermetisk','på boks','buljong','saus','peanøttsmør','eplemos','ketchup','havregryn','eggnudler','pulver','kraft','eddik','tørket','tørkede','potetgull','chips','snacks','potetmel','suppe','dressing','maismel','maisenna']],
+  ['Tørrvarer og hermetikk', ['kokosmelk','tomatpur','hermetisk','på boks','buljong','saus','peanøttsmør','=eplemos','ketchup','havregryn','eggnudler','pulver','kraft','eddik','tørket','tørkede','potetgull','chips','snacks','potetmel','suppe','dressing','maismel','maisenna']],
   ['Husholdning', ['dopapir','toalettpapir','tørkepapir','oppvask','vaskemiddel','såpe','sjampo','balsam','tannkrem','tannbørste','tanntråd','søppelpose','bakepapir','aluminiumsfolie','plastfolie','sølvpapir','brødpose','frysepose','bærepose','batteri','lyspære','stearinlys','telys','serviett','klut','svamp','skyllemiddel','deodorant','bleier','kattemat','hundemat','kattesand','zalo','klorin','matpapir','solkrem','håndkrem','fyrstikker','kaffefilter']],
-  ['Drikke', ['juice','brus','mineralvann','farris','kaffe','=te','tebrev','=øl','=vin','rødvin','hvitvin','saft','cola','=solo','=vann','iste','energidrikk','smoothie']],
+  ['Drikke', ['juice','brus','mineralvann','farris','kaffe','=te','tebrev','=øl','=vin','rødvin','hvitvin','saft','cola','=solo','=vann','iste','energidrikk','smoothie','$most']],
   ['Brød og bakervarer', ['brød','rundstykke','lompe','lefse','tortilla','pita','baguett','boller','toast','pizzabunn','ciabatta','croissant','kjeks','kavring']],
   ['Fisk og sjømat', ['laks','torsk','=sei','seifilet','seibiff','hyse','kveite','ørret','makrell','sild','reker','scampi','blåskjell','fisk','sjømat','krabbe','steinbit','skrei','røye','kamskjell','kaviar']],
-  ['Kjøtt', ['kjøtt','karbonade','kylling','svin','storfe','biff','bacon','pølse','skinke','lam','kotelett','ribbe','medister','entrecôte','indrefilet','ytrefilet','kalkun','andebryst','andelår','hjort','=elg','rein','salami','leverpostei','=bog','hamburger','burger','kjøttdeig','pålegg']],
+  ['Kjøtt', ['kjøtt','karbonade','kylling','svin','storfe','biff','bacon','pølse','skinke','lam','kotelett','ribbe','medister','entrecôte','indrefilet','ytrefilet','kalkun','andebryst','andelår','hjort','=elg','rein','salami','leverpostei','=bog','hamburger','burger','kjøttdeig','pålegg','=gris','grise']],
   ['Meieri og egg', ['melk','fløte','rømme','smør','=ost','$ost','oste','yoghurt','egg','kesam','fraîche','fraiche','margarin','skyr','kefir','parmesan','mozzarella','feta','cottage','mascarpone','biola','cheddar','jarlsberg','norvegia','halloumi','ricotta','=krem']],
   ['Frukt og grønt', ['potet','gulrot','gulrøtter','løk','purre','tomat','agurk','salat','paprika','brokkoli','blomkål','kål','spinat','sopp','sjampinjong','squash','aubergine','=mais','maiskolbe','erter','bønner','eple','banan','appelsin','sitron','lime','pære','druer','bær','avokado','ingefær','chili','persille','dill','koriander','basilikum','timian','rosmarin','urter','selleri','rødbet','reddik','ruccola','mango','ananas','melon','kiwi','klementin','nektarin','fersken','plomme','asparges','fennikel','pastinakk','nepe','frukt','grønnsak']],
   ['Tørrvarer og hermetikk', ['$mel','sukker','salt','pepper','$ris','pasta','spaghetti','makaroni','nudler','linser','kikerter','olje','krydder','gjær','natron','sjokolade','nøtter','mandler','rosin','müsli','musli','cornflakes','frokostblanding','gryn','honning','syltetøy','sennep','majones','taco','salsa','bulgur','couscous','quinoa','kanel','karri','oregano','kakao','sirup','lasagne','penne','fusilli','tagliatelle','hermetikk','pesto','oliven','kapers','kokos','vanilje','gelatin','melis','strøssel','popcorn','godteri','smågodt']]
@@ -434,13 +481,13 @@ function fmtLong(d){ return d.getDate() + '. ' + MONTHS_LONG[d.getMonth()]; }
 let storageOK = true, corrupt = false;
 function defTemplate(){ return DEF_TEMPLATE.map(([name, amount, unit]) => ({id:uid(), name, amount, unit})); }
 function newDish(o){
-  return Object.assign({id:uid(), title:'', url:'', cat:'Middag', type:'', raw:'', quick:false, yieldN:0, yieldU:'porsjoner', ingredients:'', steps:'', notes:'', variantId:'', variantP:1}, o);
+  return Object.assign({id:uid(), title:'', cat:'Middag', type:'', raw:'', tags:'', quick:false, cardId:'', yieldN:0, yieldU:'porsjoner', ingredients:'', steps:'', notes:'', variantId:'', variantP:1}, o);
 }
 function blank(){
   return {v:2, recipes:[], menu:{}, shopping:[], no:[], yes:[], bookmarks:[], catMemory:{},
-    settings:{recipients:'', lastBackup:null, backupSnooze:null, theme:'auto', adults:2, kids:[], factors:DEF_FACTORS.slice(), template:defTemplate(),
+    settings:{recipients:'', lastBackup:null, backupSnooze:null, theme:'auto', noLabel:'Allergier', adults:2, kids:[], factors:DEF_FACTORS.slice(), template:defTemplate(),
       staples:DEF_STAPLES.map(text => ({id:uid(), text})),
-      plan:{counts:Object.assign({}, DEF_COUNTS), weeks:2, free:true, rules:[], bags:{}}}};
+      plan:{counts:Object.assign({}, DEF_COUNTS), weeks:2, free:true, roll:true, done:[], rules:[], bags:{}}}};
 }
 function normalize(d){
   const b = blank();
@@ -450,7 +497,7 @@ function normalize(d){
   const num = (x, dflt) => typeof x === 'number' && isFinite(x) && x >= 0 ? x : dflt;
   b.recipes = arr(d.recipes).map(r => newDish({
     id:str(r.id) || uid(), title:str(r.title).trim() || 'Uten navn', url:safeUrl(str(r.url)),
-    cat:CATEGORIES.includes(r.cat) ? r.cat : 'Middag', type:TYPES.includes(r.type) ? r.type : '', raw:str(r.raw).trim().toLowerCase(), quick:!!r.quick,
+    cat:CATEGORIES.includes(r.cat) ? r.cat : 'Middag', type:TYPES.includes(r.type) ? r.type : '', raw:str(r.raw).trim().toLowerCase(), tags:str(r.tags).trim(), quick:!!r.quick, cardId:str(r.cardId),
     yieldN:Math.min(1000, num(r.yieldN, num(r.portions, 0))), yieldU:str(r.yieldU).trim() || 'porsjoner',   // «portions» er feltet fra første versjon
     ingredients:str(r.ingredients), steps:str(r.steps), notes:str(r.notes),
     variantId:str(r.variantId), variantP:Math.min(30, num(r.variantP, 1)) || 1}));
@@ -460,14 +507,29 @@ function normalize(d){
     const v = d.menu[k];
     if (!/^\d{4}-\d{2}-\d{2}$/.test(k) || !v || typeof v !== 'object') continue;
     const items = (Array.isArray(v.items) ? arr(v.items) : [v])      // første versjon lagret én rett rett på dagen
-      .map(it => ({rid:str(it.rid) || null, text:str(it.text), p:Math.min(30, num(it.p, 0)), v:!!it.v, type:TYPES.includes(it.type) ? it.type : '', raw:str(it.raw)}))
+      .map(it => ({rid:str(it.rid) || null, text:str(it.text), label:str(it.label).trim(), p:Math.min(30, num(it.p, 0)), v:!!it.v, type:TYPES.includes(it.type) ? it.type : '', raw:str(it.raw)}))
       .filter(it => it.rid || it.text).slice(0, 3);
     if (items.length) b.menu[k] = {items, g:Math.min(30, num(v.g, 0)), auto:!!v.auto};
   }
   b.shopping = arr(d.shopping).map(i => ({id:str(i.id) || uid(), text:str(i.text).trim(), cat:CATS.includes(i.cat) ? i.cat : 'Annet', done:!!i.done, src:str(i.src), key:str(i.key)})).filter(i => i.text);
-  const tol = x => arr(x).map(t => ({id:str(t.id) || uid(), name:str(t.name).trim(), note:str(t.note).trim()})).filter(t => t.name);
+  const files = x => arr(x).map(f => ({id:str(f.id), name:str(f.name), type:str(f.type), size:num(f.size, 0)})).filter(f => /^[\w-]{6,80}$/.test(f.id)).slice(0, 12);
+  const tol = x => arr(x).map(t => ({id:str(t.id) || uid(), name:str(t.name).trim(), note:str(t.note).trim(), group:TOL_GROUPS.includes(t.group) ? t.group : 'Annet', files:files(t.files)})).filter(t => t.name);
   b.no = tol(d.no); b.yes = tol(d.yes);
-  b.bookmarks = arr(d.bookmarks).map(m => ({id:str(m.id) || uid(), title:str(m.title).trim(), url:safeUrl(str(m.url))})).filter(m => m.url);
+  // Bokmerker er kort med én kilde: lenke, bilder eller PDF. Eldre bokmerker er lenker.
+  b.bookmarks = arr(d.bookmarks).map(m => {
+    const kind = ['link', 'image', 'pdf'].includes(m.kind) ? m.kind : 'link', url = kind === 'link' ? safeUrl(str(m.url)) : '';
+    return {id:str(m.id) || uid(), title:str(m.title).trim() || (url ? host(url) : 'Uten navn'), tags:str(m.tags).trim(), kind, url, files:kind === 'link' ? [] : files(m.files), added:str(m.added)};
+  }).filter(m => m.kind === 'link' ? m.url : m.files.length);
+  // Lenker som før lå på retten, flyttes til et bokmerke som retten peker på.
+  for (const r of b.recipes){
+    if (r.url){
+      let m = b.bookmarks.find(x => x.kind === 'link' && x.url === r.url);
+      if (!m){ m = {id:uid(), title:r.title, tags:'', kind:'link', url:r.url, files:[], added:''}; b.bookmarks.push(m); }
+      if (!r.cardId) r.cardId = m.id;
+    }
+    delete r.url;
+    if (r.cardId && !b.bookmarks.some(m => m.id === r.cardId)) r.cardId = '';
+  }
   if (d.catMemory && typeof d.catMemory === 'object') for (const k of Object.keys(d.catMemory)){
     if (k !== '__proto__' && CATS.includes(d.catMemory[k])) b.catMemory[k] = d.catMemory[k];
   }
@@ -477,6 +539,7 @@ function normalize(d){
   st.lastBackup = str(s.lastBackup) || null;
   st.backupSnooze = str(s.backupSnooze) || null;
   st.theme = ['auto', 'light', 'dark'].includes(s.theme) ? s.theme : 'auto';
+  st.noLabel = str(s.noLabel).trim().slice(0, 24) || 'Allergier';
   st.adults = Math.min(30, Math.round(num(s.adults, 2)));
   st.kids = arr(s.kids).map(k => ({id:str(k.id) || uid(), year:Math.round(num(k.year, 0))})).filter(k => k.year >= 1900 && k.year <= 2200);
   if (Array.isArray(s.factors) && s.factors.length === BANDS.length) st.factors = s.factors.map((f, i) => Math.min(3, num(f, DEF_FACTORS[i])));
@@ -487,6 +550,8 @@ function normalize(d){
   for (const t of PLAN_TYPES) st.plan.counts[t] = Math.min(7, Math.round(num(pc[t], DEF_COUNTS[t])));
   st.plan.weeks = Math.min(8, Math.max(1, Math.round(num(p.weeks, 2))));
   st.plan.free = p.free !== false;
+  st.plan.roll = p.roll !== false;
+  if (Array.isArray(p.done)) st.plan.done = p.done.filter(k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k)).slice(-80);
   st.plan.rules = arr(p.rules).map(x => ({id:str(x.id) || uid(), day:Math.round(num(x.day, 9)), rid:str(x.rid), w:Math.min(8, Math.round(num(x.w, 0))), only:x.only !== false}))
     .filter(x => x.day <= 6 && ids.has(x.rid));
   if (p.bags && typeof p.bags === 'object') for (let di = 0; di < 7; di++){
@@ -529,7 +594,7 @@ function guessCat(text){
   const name = normName(text);
   if (own(S.catMemory, name)) return S.catMemory[name];
   const tokens = name.split(/[^a-zæøåéèêüöäîôûñç]+/).filter(Boolean);
-  const hit = kw => kw[0] === '=' ? tokens.includes(kw.slice(1)) : kw[0] === '$' ? tokens.some(t => t.endsWith(kw.slice(1))) : name.includes(kw);
+  const hit = kw => kw[0] === '=' ? tokens.includes(kw.slice(1)) : kw[0] === '$' ? tokens.some(t => t.endsWith(kw.slice(1)) && !NOT_END.has(t)) : name.includes(kw);
   for (const [cat, kws] of RULES) if (kws.some(hit)) return cat;
   return 'Annet';
 }
@@ -558,17 +623,17 @@ function modal(opt){
   d.showModal();
   return d;
 }
-function confirmBox(title, message, okLabel, cls){
+function confirmBox(title, message, okLabel, cls, wait){
   return new Promise(resolve => {
     let ok = false;
+    const yes = h('button', {class:cls || 'btn danger fill', type:'button', onclick:() => { ok = true; d.close(); }}, okLabel);
     const d = modal({
       title, body:h('p', {text:message}),
-      actions:[
-        h('button', {class:'btn', type:'button', onclick:() => d.close()}, 'Avbryt'),
-        h('button', {class:cls || 'btn danger fill', type:'button', onclick:() => { ok = true; d.close(); }}, okLabel)
-      ],
+      actions:[h('button', {class:'btn', type:'button', onclick:() => d.close()}, 'Avbryt'), yes],
       onClose:() => resolve(ok)
     });
+    // Andre bekreftelse: knappen virker først etter et øyeblikk, så et dobbelttrykk ikke bekrefter to ganger.
+    if (wait){ yes.disabled = true; setTimeout(() => { yes.disabled = false; }, wait); }
   });
 }
 function field(label, control, hint){
@@ -674,26 +739,26 @@ function recipeText(r){
   if (ing.length) out.push('Ingredienser' + (r.yieldN ? ' til ' + yieldText(r, r.yieldN) : ''), ...ing.map(l => '- ' + l), '');
   if (r.steps.trim()) out.push('Fremgangsmåte', r.steps.trim(), '');
   if (r.notes.trim()) out.push('Notater', r.notes.trim(), '');
-  if (r.url) out.push('Nettside: ' + r.url);
+  const card = cardOf(r);
+  if (card && card.kind === 'link') out.push('Nettside: ' + card.url);
   return out.join('\n').trim();
 }
-function tolText(){
-  const part = (title, list) => [title, ...(list.length ? list.slice().sort(byName).map(t => '- ' + t.name + (t.note ? ' (' + t.note + ')' : '')) : ['(ingenting lagt inn)']), ''];
-  return [...part('Tåler ikke', S.no), ...part('Tåler', S.yes)].join('\n').trim();
-}
-
 // ---------- Ukemeny ----------
 let weekOffset = 0;
 function weekStart(){ return addDays(monday(new Date()), weekOffset * 7); }
 function recipeById(id){ return S.recipes.find(r => r.id === id) || null; }
 function scalesWithPeople(r){ return r.yieldN > 0 && /^porsjon/i.test(r.yieldU); }
-function hasRecipe(r){ return !!(r && (r.url || r.ingredients.trim() || r.steps.trim() || r.notes.trim())); }
-function menuItem(rid, text){ return {rid:rid || null, text:text || '', p:0, v:false, type:'', raw:''}; }
+function hasText(r){ return !!(r.ingredients.trim() || r.steps.trim() || r.notes.trim()); }
+function hasRecipe(r){ return !!(r && (cardOf(r) || hasText(r))); }
+// «Se oppskriften»: en skrevet oppskrift vises i appen. Ellers åpnes bokmerket retten peker på.
+function openDish(r, portions){ const card = cardOf(r); if (!hasText(r) && card) openCard(card); else showRecipe(r.id, portions); }
+function tagsOf(r){ return r ? r.tags.toLowerCase().split(/[,;]+/).map(t => t.trim()).filter(Boolean) : []; }
+function menuItem(rid, text){ return {rid:rid || null, text:text || '', label:'', p:0, v:false, type:'', raw:''}; }
 // En dag har inntil tre retter. Den første er hovedretten.
 function mealOf(key){
   const e = S.menu[key];
   if (!e) return null;
-  const items = e.items.map(it => { const recipe = it.rid ? recipeById(it.rid) : null; return {it, recipe, label:recipe ? recipe.title : it.text}; }).filter(x => x.label);
+  const items = e.items.map(it => { const recipe = it.rid ? recipeById(it.rid) : null; return {it, recipe, label:recipe ? it.label || recipe.title : it.text}; }).filter(x => x.label);       // label er dagens egen tekst, for eksempel Skinkepai for retten Pai
   if (!items.length) return null;
   return {items, recipe:items[0].recipe, label:items[0].label, g:e.g || 0, auto:!!e.auto};
 }
@@ -723,7 +788,7 @@ async function offerCleanup(keys){
   });
   if (!stale.length) return;
   const names = Array.from(new Set(stale.map(i => i.src).filter(Boolean)));
-  if (!await confirmBox('Fjerne varene til retten som ble byttet ut?', count(stale.length, 'vare', 'varer') + ' til ' + names.join(' og ') + ' ligger i handlelisten.', 'Fjern varene')) return;
+  if (!await confirmBox('Fjerne varene til retter som er tatt av menyen?', count(stale.length, 'vare', 'varer') + ' til ' + names.join(' og ') + ' ligger i handlelisten.', 'Fjern varene')) return;
   S.shopping = S.shopping.filter(i => !stale.includes(i));
   save(); render();
   toast('Fjernet ' + count(stale.length, 'vare', 'varer') + ' fra handlelisten.');
@@ -737,6 +802,7 @@ function viewWeek(view, tools){
     h('button', {class:'icon-btn bordered', type:'button', 'aria-label':'Neste uke', onclick:() => { weekOffset++; render(); }}, icon('right'))
   );
   if (weekOffset !== 0) tools.append(h('button', {class:'btn small', type:'button', onclick:() => { weekOffset = 0; render(); }}, 'Denne uka'));
+  tools.append(h('button', {class:'btn plan-week wide-only', type:'button', onclick:openPlanWeek}, icon('week'), 'Planlegg uka'));
   const rows = h('div', {class:'rows'});
   for (let i = 0; i < 7; i++){
     const date = addDays(start, i), key = ymd(date), m = mealOf(key), today = key === todayKey;
@@ -748,18 +814,36 @@ function viewWeek(view, tools){
     }
     rows.append(h('div', {class:'day' + (today ? ' today' : '')},
       h('button', {class:'pick', type:'button', onclick:() => pickMeal(date)},
-        h('span', {class:'d-when'}, h('span', {class:'d-name', text:DAYS[i]}), h('span', {class:'d-date', text:today ? 'I dag, ' + fmt(date) : fmt(date)})),
+        h('span', {class:'d-when'}, h('span', {class:'d-name', text:DAYS[i]}), h('span', {class:'d-date'}, today ? h('span', {class:'d-now', text:'I dag'}) : null, fmt(date))),
         dish),
-      m && m.items.some(x => hasRecipe(x.recipe)) ? h('span', {class:'d-btns'}, m.items.map((x, n) => hasRecipe(x.recipe) ? h('button', {class:'btn small see', type:'button', 'aria-label':'Se oppskriften på ' + x.label, onclick:() => showRecipe(x.recipe.id, itemPortions(m, n))}, icon('book'), h('span', {text:n ? 'Rett ' + (n + 1) : 'Se oppskriften'})) : null)) : null
+      m && m.items.some(x => hasRecipe(x.recipe)) ? h('span', {class:'d-btns'}, m.items.map((x, n) => hasRecipe(x.recipe) ? h('button', {class:'btn small see', type:'button', 'aria-label':'Se oppskriften på ' + x.label, onclick:() => openDish(x.recipe, itemPortions(m, n))}, icon('book'), h('span', {text:n ? 'Rett ' + (n + 1) : 'Se oppskriften'})) : null)) : null
     ));
   }
   view.append(rows, h('div', {class:'actions'},
-    h('button', {class:'btn primary', type:'button', onclick:generatePlan}, icon('week'), 'Lag ukeplan'),
-    h('button', {class:'btn', type:'button', onclick:reshuffleWeek}, 'Stokk om uka'),
-    h('button', {class:'btn', type:'button', onclick:weekToShop}, icon('basket'), 'Legg ukas ingredienser i handlelisten'),
+    h('button', {class:'btn plan-week narrow-only', type:'button', onclick:openPlanWeek}, icon('week'), 'Planlegg uka'),
+    h('button', {class:'btn primary', type:'button', onclick:weekToShop}, icon('basket'), 'Legg ukas ingredienser i handlelisten'),
+    h('button', {class:'btn', id:'plan-long', type:'button', onclick:generatePlan}, 'Lag plan for ' + count(S.settings.plan.weeks, 'uke', 'uker')),
     h('button', {class:'btn', type:'button', onclick:shareWeek}, icon('share'), 'Del ukemenyen'),
-    h('button', {class:'btn', type:'button', onclick:openHistory}, 'Historikk')
+    h('button', {class:'btn', type:'button', onclick:openHistory}, 'Historikk'),
+    h('button', {class:'btn danger', id:'clear-week', type:'button', onclick:clearWeek}, 'Tøm uka')
   ));
+}
+// Tømmer uka som vises, fra i dag og ut uka. Dager som er passert, står igjen som historikk.
+async function clearWeek(){
+  const ws = weekStart(), today = ymd(new Date()), nr = isoWeek(ws), keys = [];
+  for (let i = 0; i < 7; i++) keys.push(ymd(addDays(ws, i)));
+  if (keys[6] < today){ toast('Uka er passert. Dagene står igjen som historikk.'); return; }
+  const hit = keys.filter(k => k >= today && S.menu[k]);
+  if (!hit.length){ toast('Uke ' + nr + ' har ingen retter å fjerne.'); return; }
+  const own = hit.filter(k => !S.menu[k].auto).length, kept = keys.some(k => k < today && S.menu[k]);
+  if (!await confirmBox('Tømme uke ' + nr + '?', count(hit.length, 'dag', 'dager') + ' tømmes' + (own ? ', også ' + count(own, 'rett', 'retter') + ' dere har valgt selv' : '') + '.'
+    + (kept ? ' Dager som er passert, står igjen som historikk.' : '') + ' Uka blir stående tom til dere planlegger den på nytt.', 'Tøm uka')) return;
+  if (!await confirmBox('Er du helt sikker?', 'Uke ' + nr + ' tømmes nå. Det kan ikke angres.', 'Ja, tøm uke ' + nr, null, 700)) return;
+  for (const k of hit) delete S.menu[k];
+  markDone(ws);          // ellers ville langtidsplanen fylt uka igjen med en gang
+  save(); render();
+  await offerCleanup(keys);
+  toast('Uke ' + nr + ' er tømt.');
 }
 // Bytteforslag: på dager med dagregler vises de andre rettene for dagen, ellers retter av samme type med lik råvare først.
 function suggestionsFor(key, di){
@@ -805,14 +889,27 @@ function pickMeal(date){
     if (!m) mode = 'main';
     if (m){
       top.append(h('h3', {text:'Dagens retter'}));
-      m.items.forEach((x, n) => top.append(h('div', {class:'p-row'},
-        h('span', {class:'who'}, x.label, h('small', {text:n ? 'Rett ' + (n + 1) + (x.it.v ? ', fast variant' : '') : 'Hovedrett'})),
+      m.items.forEach((x, n) => {
+        const base = x.recipe ? x.recipe.title : '', role = n ? 'Rett ' + (n + 1) + (x.it.v ? ', fast variant' : '') : 'Hovedrett';
+        const small = h('small', {text:role + (x.it.label ? ', i rettelisten som ' + base : '')});
+        // Teksten kan endres for akkurat denne dagen. Retten bak er den samme.
+        const name = h('input', {type:'text', class:'day-text', value:x.label, autocomplete:'off', 'aria-label':'Tekst for ' + (n ? 'rett ' + (n + 1) : 'hovedretten') + ' denne dagen', onchange:() => {
+          const v = name.value.trim();
+          if (x.recipe){ x.it.label = v && v !== base ? v : ''; if (!v) name.value = base; }
+          else if (v) x.it.text = v; else name.value = x.it.text;
+          small.textContent = role + (x.it.label ? ', i rettelisten som ' + base : '');
+          e.auto = false; save(); dirty = true;
+        }});
+        top.append(h('div', {class:'p-row'},
+        h('span', {class:'who'}, name, small),
         n ? stepper(itemPortions(m, n), {min:0.5, max:30, step:0.5, label:'porsjoner av ' + x.label, onchange:v => { x.it.p = v; save(); dirty = true; }}) : null,
         h('button', {class:'icon-btn', type:'button', 'aria-label':'Fjern ' + x.label, onclick:() => {
           e.items.splice(e.items.indexOf(x.it), 1);
           if (!e.items.length) delete S.menu[key]; else e.auto = false;
           save(); dirty = true; draw(); drawList();
-        }}, icon('x')))));
+        }}, icon('x'))));
+      });
+      top.append(h('p', {class:'hint', style:'margin:8px 0 0', text:'Teksten kan endres for denne dagen, for eksempel fra Pai til Skinkepai.'}));
       top.append(h('div', {class:'seg', role:'group', 'aria-label':'Velg hva som skal skje', style:'margin:14px 0 4px'},
         h('button', {type:'button', 'aria-pressed':String(mode === 'main'), onclick:() => { mode = 'main'; draw(); }}, 'Bytt hovedrett'),
         h('button', {type:'button', 'aria-pressed':String(mode === 'extra'), onclick:() => { mode = 'extra'; draw(); }}, 'Legg til en rett til')));
@@ -913,7 +1010,7 @@ function pickDish(type, di, used, raws, served, avoid){
   const pool = dinnerPool().filter(r => r.type === type && !used.has(r.id));
   if (!pool.length) return null;
   const anyQuick = pool.some(r => r.quick), when = r => served.last[r.id] || '';
-  const score = r => (avoid.has(r.id) ? 8 : 0) + (served.near.has(r.id) ? 4 : 0) + (r.raw && raws.has(r.raw) ? 2 : 0) + (di <= 4 && anyQuick && !r.quick ? 1 : 0);
+  const score = r => (avoid.has(r.id) ? 8 : 0) + (served.near.has(r.id) ? 4 : 0) + (r.raw && raws.has(r.raw) ? 2 : 0) + (tagsOf(r).some(t => raws.has('#' + t)) ? 2 : 0) + (di <= 4 && anyQuick && !r.quick ? 1 : 0);
   const min = Math.min.apply(null, pool.map(score));
   const best = pool.filter(r => score(r) === min).sort((x, y) => when(x) < when(y) ? -1 : when(x) > when(y) ? 1 : 0);
   // Retter som aldri har stått på menyen går først. Ellers trekkes det blant de tre det er lengst siden sist.
@@ -921,7 +1018,7 @@ function pickDish(type, di, used, raws, served, avoid){
   return pick[Math.floor(Math.random() * pick.length)];
 }
 // Fyller ledige dager fra i dag og framover. Med reshuffle byttes også dagene ukeplanen selv har foreslått.
-function planWeek(ws, counts, reshuffle){
+function planWeek(ws, counts, reshuffle, prefer){
   const today = ymd(new Date()), P = S.settings.plan, res = {filled:0, missing:[], cut:0};
   const days = [];
   for (let i = 0; i < 7; i++) days.push({i, key:ymd(addDays(ws, i))});
@@ -930,11 +1027,11 @@ function planWeek(ws, counts, reshuffle){
     const e = S.menu[d.key];
     if (e && e.auto && d.key >= today){ prev[d.key] = e.items[0].rid; delete S.menu[d.key]; }
   }
-  const used = new Set(), raws = new Set(), have = {};
-  const seen = (rid, type, raw) => { if (rid) used.add(rid); if (type) have[type] = (have[type] || 0) + 1; if (raw) raws.add(raw); };
-  for (const d of days){ const m = mealOf(d.key); if (m){ seen(null, dishType(m.items[0]), dishRaw(m.items[0])); for (const x of m.items) if (x.recipe) used.add(x.recipe.id); } }
+  const used = new Set(), raws = new Set(), have = {};      // raws holder både råvarer og stikkord som alt står i uka
+  const seen = (rid, type, raw, tags) => { if (rid) used.add(rid); if (type) have[type] = (have[type] || 0) + 1; if (raw) raws.add(raw); for (const t of tags || []) raws.add('#' + t); };
+  for (const d of days){ const m = mealOf(d.key); if (m){ seen(null, dishType(m.items[0]), dishRaw(m.items[0]), tagsOf(m.items[0].recipe)); for (const x of m.items) if (x.recipe) used.add(x.recipe.id); } }
   const served = servedInfo(ws), avoid = new Set(Object.keys(prev).map(k => prev[k]).filter(Boolean));
-  const place = (d, r) => { setMainDish(d.key, menuItem(r.id), true); seen(r.id, r.type, r.raw); res.filled++; };
+  const place = (d, r) => { setMainDish(d.key, menuItem(r.id), true); seen(r.id, r.type, r.raw, tagsOf(r)); res.filled++; };
   const normal = [];
   for (const d of days){
     if (S.menu[d.key] || d.key < today) continue;
@@ -953,6 +1050,8 @@ function planWeek(ws, counts, reshuffle){
   // Fordel typene: én av hver i tur og orden, så ingen type tar alle plassene hvis det er trangt.
   const want = PLAN_TYPES.map(t => ({t, n:Math.max(0, (counts[t] || 0) - (have[t] || 0))}));
   const slots = [];
+  // Typer dere har endret for akkurat denne uka, får plass først hvis uka er trang.
+  if (prefer) for (const w of want) if (prefer.has(w.t)) while (w.n > 0 && slots.length < normal.length){ slots.push(w.t); w.n--; }
   for (let more = true; more && slots.length < normal.length;){
     more = false;
     for (const w of want) if (w.n > 0 && slots.length < normal.length){ slots.push(w.t); w.n--; more = true; }
@@ -978,43 +1077,76 @@ function planWeek(ws, counts, reshuffle){
   return res;
 }
 function planNote(missing){ return missing.length ? ' Det mangler retter av typen ' + missing.map(t => t.toLowerCase()).join(' og ') + '.' : ''; }
+// En uke som er behandlet, av langtidsplanen eller av dere selv, fylles ikke på nytt av seg selv.
+function markDone(ws){ const d = S.settings.plan.done, k = ymd(ws); if (!d.includes(k)) d.push(k); }
 function generatePlan(){
   const P = S.settings.plan, start = weekStart();
   if (!S.recipes.some(r => r.cat === 'Middag')){ toast('Rettebanken har ingen middager ennå. Legg inn retter under Oppskrifter først.'); return; }
   let filled = 0;
   const missing = [];
   for (let w = 0; w < P.weeks; w++){
-    const r = planWeek(addDays(start, w * 7), P.counts, false);
-    filled += r.filled;
+    const ws = addDays(start, w * 7), r = planWeek(ws, P.counts, false);
+    filled += r.filled; markDone(ws);
     for (const t of r.missing) if (!missing.includes(t)) missing.push(t);
   }
   save(); render();
-  toast((filled ? 'Fylte ' + count(filled, 'dag', 'dager') + ' i ' + count(P.weeks, 'uke', 'uker') + '.' : 'Ingen ledige dager å fylle. Bruk «Stokk om uka» for å bytte forslagene.') + planNote(missing));
+  toast((filled ? 'Fylte ' + count(filled, 'dag', 'dager') + ' i ' + count(P.weeks, 'uke', 'uker') + '.' : 'Ingen ledige dager å fylle. Bruk «Planlegg uka» for å bytte forslagene.') + planNote(missing));
 }
-function reshuffleWeek(){
-  const ws = weekStart(), today = ymd(new Date());
-  let open = 0;
-  for (let i = 0; i < 7; i++){ const k = ymd(addDays(ws, i)), e = S.menu[k]; if (k >= today && (!e || e.auto)) open++; }
-  if (!open){ toast('Uka har ingen dager som kan stokkes om. Dager dere har valgt selv og dager som er passert, røres ikke.'); return; }
-  const counts = Object.assign({}, S.settings.plan.counts);
+// Langtidsplanen ruller: uker innenfor planperioden som ikke er behandlet før, fylles uten at noen trykker.
+// Kalles hver gang siden tegnes, og gjør ingenting når alle ukene er behandlet.
+function rollPlan(){
+  const P = S.settings.plan;
+  if (!P.roll || !storageOK || !dinnerPool().some(r => r.type)) return null;
+  const first = monday(new Date()), res = {filled:0, missing:[]};
+  let changed = false;
+  for (let w = 0; w < P.weeks; w++){
+    const ws = addDays(first, w * 7);
+    if (P.done.includes(ymd(ws))) continue;
+    const r = planWeek(ws, P.counts, false);
+    res.filled += r.filled; markDone(ws); changed = true;
+    for (const t of r.missing) if (!res.missing.includes(t)) res.missing.push(t);
+  }
+  const keep = ymd(addDays(first, -7)), kept = P.done.filter(k => k >= keep);       // uker som er passert, trenger ikke huskes
+  if (kept.length !== P.done.length){ P.done = kept; changed = true; }
+  if (changed) save();
+  return res.filled || res.missing.length ? res : null;
+}
+// Én uke om gangen: gjelder uka som vises.
+function openPlanWeek(){
+  const ws = weekStart(), today = ymd(new Date()), P = S.settings.plan, keys = [];
+  let empty = 0, auto = 0, past = 0;
+  for (let i = 0; i < 7; i++){
+    const k = ymd(addDays(ws, i)), e = S.menu[k];
+    keys.push(k);
+    if (k < today) past++; else if (!e) empty++; else if (e.auto) auto++;
+  }
+  if (past === 7){ toast('Uka er passert og kan ikke planlegges.'); return; }
+  if (!S.recipes.some(r => r.cat === 'Middag')){ toast('Rettebanken har ingen middager ennå. Legg inn retter under Oppskrifter først.'); return; }
+  if (!empty && !auto){ toast('Alle dagene i uka er valgt av dere selv. Trykk på en dag for å bytte rett.'); return; }
+  const counts = Object.assign({}, P.counts);
   let d;
+  const run = async (reshuffle, done) => {
+    const prefer = new Set(PLAN_TYPES.filter(t => counts[t] !== P.counts[t]));
+    const r = planWeek(ws, counts, reshuffle, prefer);
+    markDone(ws); save(); d.close(); render();
+    if (reshuffle) await offerCleanup(keys);
+    // Sier bare fra om trang uke når fordelingen er endret her. Ellers er det støy midt i uka.
+    toast(done(r) + (r.cut && prefer.size ? ' Det var ikke plass til ' + count(r.cut, 'dag', 'dager') + ' av de andre ønskene.' : '') + planNote(r.missing));
+  };
   d = modal({
-    title:'Stokk om uke ' + isoWeek(ws),
+    title:'Planlegg uke ' + isoWeek(ws),
     body:[
-      h('p', {text:count(open, 'dag', 'dager') + ' får nytt forslag. Dager dere har valgt selv og dager som er passert, røres ikke.'}),
+      h('p', {text:count(empty, 'ledig dag', 'ledige dager') + ' og ' + count(auto, 'forslag', 'forslag') + (past ? ' fra i dag' : '') + '. Retter dere har valgt selv' + (past ? ', og dager som er passert,' : '') + ' røres ikke.'}),
       h('p', {class:'hint', text:'Fordelingen under gjelder bare denne uka.'}),
       PLAN_TYPES.filter(t => t !== 'Vegetar' || counts[t] > 0).map(t => h('div', {class:'p-row'}, h('span', {class:'who', text:t}),
-        stepper(counts[t], {min:0, max:7, step:1, label:PLAN_LABEL[t], onchange:v => { counts[t] = v; }})))
+        stepper(counts[t], {min:0, max:7, step:1, label:PLAN_LABEL[t], onchange:v => { counts[t] = v; }}))),
+      h('p', {class:'hint', style:'margin-top:14px', text:P.roll
+        ? 'Langtidsplanen fyller nye uker av seg selv, ' + count(P.weeks, 'uke', 'uker') + ' fram. En uke dere planlegger her, lar den være.'
+        : 'Langtidsplanen er slått av under Oppsett. Nye uker fylles bare når dere trykker.'})
     ],
     actions:[
-      h('button', {class:'btn', type:'button', onclick:() => d.close()}, 'Avbryt'),
-      h('button', {class:'btn primary', type:'button', onclick:async () => {
-        const r = planWeek(ws, counts, true), keys = [];
-        for (let i = 0; i < 7; i++) keys.push(ymd(addDays(ws, i)));
-        save(); d.close(); render();
-        await offerCleanup(keys);
-        toast('Uka er stokket om.' + (r.cut ? ' Det var ikke plass til ' + count(r.cut, 'dag', 'dager') + ' av ønskene.' : '') + planNote(r.missing));
-      }}, 'Stokk om')
+      auto ? h('button', {class:empty ? 'btn' : 'btn primary', type:'button', onclick:() => run(true, () => 'Uka er stokket om.')}, 'Stokk om forslagene') : null,
+      empty ? h('button', {class:'btn primary', type:'button', onclick:() => run(false, r => 'Fylte ' + count(r.filled, 'dag', 'dager') + ' i uke ' + isoWeek(ws) + '.')}, 'Fyll ledige dager') : null
     ]
   });
 }
@@ -1029,7 +1161,7 @@ function noDate(key){ const p = key.split('-'); return p[2] + '.' + p[1] + '.' +
 // Felt som starter med =, +, - eller @ ville blitt tolket som formler i Excel.
 function csvCell(s){ s = String(s); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[;"\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
 function downloadFile(name, text, type){
-  const url = URL.createObjectURL(new Blob([text], {type}));
+  const url = URL.createObjectURL(text instanceof Blob ? text : new Blob([text], {type}));
   const a = h('a', {href:url, download:name});
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
@@ -1083,10 +1215,10 @@ function viewShop(view){
     view.append(h('p', {class:'empty-state', style:'padding-top:24px', text:'Handlelisten er tom. Skriv inn en vare over, trykk på en fast vare, eller hent ukas ingredienser fra Ukemeny.'}));
     return;
   }
+  const cols = h('div', {class:'shop-cols'});
   for (const cat of CATS){
     const items = S.shopping.filter(i => i.cat === cat);
     if (!items.length) continue;
-    view.append(h('h2', {class:'cat', text:cat}));
     const box = h('div', {class:'list'});
     for (const it of items){
       const row = h('div', {class:'item' + (it.done ? ' done' : '')});
@@ -1097,8 +1229,9 @@ function viewShop(view){
       );
       box.append(row);
     }
-    view.append(box);
+    cols.append(h('section', {class:'shop-cat'}, h('h2', {class:'cat', text:cat}), box));
   }
+  view.append(cols);
   view.append(h('div', {class:'actions'},
     h('button', {class:'btn primary', type:'button', onclick:shareShop}, icon('share'), 'Send til telefonen'),
     h('button', {class:'btn', type:'button', onclick:() => {
@@ -1193,7 +1326,9 @@ function dishMeta(r){
   if (r.type) out.push(r.type);
   if (r.raw) out.push(r.raw);
   if (r.quick) out.push('Rask');
-  if (r.url) out.push('Lenke til ' + host(r.url));
+  if (r.tags) out.push(r.tags);
+  const card = cardOf(r);
+  if (card) out.push('Bokmerke: ' + cardSource(card));
   const n = lines(r.ingredients).length;
   if (n) out.push(count(n, 'ingrediens', 'ingredienser'));
   return out;
@@ -1218,7 +1353,7 @@ function viewRecipes(view, tools){
     list.replaceChildren();
     const q = rQuery.trim().toLowerCase();
     const rs = S.recipes.filter(r => (rFilter === 'alle' || r.cat === rFilter) &&
-      (!q || r.title.toLowerCase().includes(q) || r.ingredients.toLowerCase().includes(q) || r.raw.includes(q))).sort(byTitle);
+      (!q || r.title.toLowerCase().includes(q) || r.ingredients.toLowerCase().includes(q) || r.raw.includes(q) || r.tags.toLowerCase().includes(q))).sort(byTitle);
     if (!rs.length){ list.append(h('p', {class:'empty-state', style:'padding-top:20px', text:'Ingen oppskrifter passer. Endre søket eller velg «Alle».'})); return; }
     for (const r of rs) list.append(h('button', {class:'r-row', type:'button', onclick:() => showRecipe(r.id)},
       h('span', {class:'r-title', text:r.title}), h('span', {class:'r-meta'}, dishMeta(r).map(t => h('span', {text:t})))));
@@ -1255,7 +1390,7 @@ function quickAdd(){
 function showRecipe(id, portions){
   const r = recipeById(id);
   if (!r) return;
-  const ing = lines(r.ingredients), hp = householdPortions(), people = scalesWithPeople(r);
+  const ing = lines(r.ingredients), hp = householdPortions(), people = scalesWithPeople(r), card = cardOf(r);
   const step = people || !Number.isInteger(r.yieldN) ? 0.5 : 1;
   let d, target = r.yieldN > 0 ? (people && portions > 0 ? portions : people && r.cat === 'Middag' && hp > 0 ? hp : r.yieldN) : 0;
   const factor = () => r.yieldN > 0 && target > 0 ? target / r.yieldN : 1;
@@ -1266,7 +1401,8 @@ function showRecipe(id, portions){
     scaled.textContent = Math.abs(f - 1) > 0.001 ? 'Mengdene er regnet om fra ' + fmtNum(r.yieldN) + ' til ' + yieldText(r, target) + '.' : '';
   };
   const body = [h('div', {class:'r-actions'},
-    r.url ? h('a', {class:'btn primary', href:r.url, target:'_blank', rel:'noopener noreferrer'}, icon('ext'), 'Åpne nettsiden') : null,
+    card && card.kind === 'link' ? h('a', {class:'btn primary', href:card.url, target:'_blank', rel:'noopener noreferrer'}, icon('ext'), 'Åpne nettsiden') : null,
+    card && card.kind !== 'link' ? h('button', {class:'btn primary', type:'button', onclick:() => openCard(card)}, icon('book'), card.kind === 'pdf' ? 'Åpne PDF-en' : 'Vis bildene') : null,
     h('button', {class:'btn', type:'button', onclick:() => planRecipe(r)}, icon('week'), 'Legg i ukemenyen'),
     ing.length ? h('button', {class:'btn', type:'button', onclick:() => {
       const n = addIngredients(r, 'oppskrift', factor()); save(); render();
@@ -1274,7 +1410,7 @@ function showRecipe(id, portions){
     }}, icon('basket'), 'Legg ingrediensene i handlelisten') : null,
     h('button', {class:'btn', type:'button', onclick:() => shareBox('Del oppskriften', 'Oppskrift: ' + r.title, recipeText(r))}, icon('share'), 'Del')
   )];
-  const about = [r.cat, r.type, r.raw, r.quick ? 'rask' : '', r.url ? 'lenke til ' + host(r.url) : ''].filter(Boolean).join(', ');
+  const about = [r.cat, r.type, r.raw, r.tags, r.quick ? 'rask' : '', card ? 'bokmerke: ' + card.title : ''].filter(Boolean).join(', ');
   body.push(h('p', {class:'hint', text:about}));
   const variant = r.variantId ? recipeById(r.variantId) : null;
   if (variant) body.push(h('p', {class:'hint', text:'Fast variant: ' + variant.title + ', ' + fmtNum(r.variantP) + (r.variantP === 1 ? ' porsjon' : ' porsjoner') + '. Den følger med når retten legges i ukemenyen.'}));
@@ -1307,7 +1443,8 @@ function editRecipe(id){
     quick:h('input', {type:'checkbox', id:'r-quick', checked:!!(r && r.quick)}),
     variant:selectEl([['', 'Ingen']].concat(others.map(x => [x.id, x.title])), r ? r.variantId : '', {id:'r-variant'}),
     variantP:h('input', {type:'text', class:'num', id:'r-variantp', value:fmtNum(r ? r.variantP : 1), inputmode:'decimal', autocomplete:'off'}),
-    url:h('input', {type:'url', id:'r-url', value:r ? r.url : '', placeholder:'https://', autocomplete:'off', inputmode:'url'}),
+    card:selectEl([['', 'Ingen']].concat(S.bookmarks.slice().sort(byTitle).map(m => [m.id, m.title + ' (' + cardSource(m) + ')'])), r ? r.cardId : '', {id:'r-card'}),
+    tags:h('input', {type:'text', id:'r-tags', value:r ? r.tags : '', placeholder:'gryte, suppe, ovnsrett', autocomplete:'off', autocapitalize:'none'}),
     yieldN:h('input', {type:'text', class:'num', id:'r-yield', value:r && r.yieldN ? fmtNum(r.yieldN) : '', inputmode:'decimal', autocomplete:'off'}),
     yieldU:h('input', {type:'text', id:'r-unit', value:r ? r.yieldU : 'porsjoner', placeholder:'porsjoner, brød, stk', autocomplete:'off', autocapitalize:'none'}),
     ingredients:h('textarea', {rows:'7', id:'r-ingr', value:r ? r.ingredients : '', placeholder:'400 g kjøttdeig\n1 løk'}),
@@ -1315,7 +1452,7 @@ function editRecipe(id){
     notes:h('textarea', {rows:'3', id:'r-notes', value:r ? r.notes : ''})
   };
   const dinner = h('div', null,
-    h('div', {class:'grid3'}, field('Type', f.type, 'Brukes av ukeplanen.'), field('Råvare', f.raw, 'Valgfritt. Ukeplanen unngår samme råvare to ganger i en uke.'),
+    h('div', {class:'grid3'}, field('Type', f.type, 'Brukes av ukeplanen.'), field('Råvare', f.raw, 'Valgfritt og fritt. Skriv for eksempel torsk eller pølser. Ukeplanen unngår samme råvare to ganger i en uke.'),
       h('label', {class:'check inrow'}, f.quick, h('span', {text:'Rask rett, passer på hverdager'}))),
     h('div', {class:'grid3'}, field('Fast variant', f.variant, 'En rett som alltid følger med denne, for eksempel en egen utgave til én ved bordet.'), field('Porsjoner til varianten', f.variantP)),
     h('datalist', {id:'raw-list'}, raws.map(x => h('option', {value:x}))));
@@ -1324,9 +1461,7 @@ function editRecipe(id){
   const err = h('p', {class:'err', role:'alert'});
   let d;
   const doSave = () => {
-    const url = safeUrl(f.url.value);
-    if (f.url.value.trim() && !url){ err.textContent = 'Lenken er ikke en gyldig nettadresse. Lim inn hele adressen, eller la feltet stå tomt.'; f.url.focus(); return; }
-    const title = f.title.value.trim() || (url ? host(url) : '');
+    const title = f.title.value.trim();
     if (!title){ err.textContent = 'Gi oppskriften et navn.'; f.title.focus(); return; }
     let yieldN = 0;
     if (f.yieldN.value.trim()){
@@ -1336,7 +1471,7 @@ function editRecipe(id){
     const isDinner = f.cat.value === 'Middag';
     let variantP = parseNum(f.variantP.value);
     if (!(variantP > 0 && variantP <= 30)) variantP = 1;
-    const data = {title, url, cat:f.cat.value, type:isDinner ? f.type.value : '', raw:isDinner ? f.raw.value.trim().toLowerCase() : '', quick:isDinner && f.quick.checked,
+    const data = {title, cardId:f.card.value, tags:f.tags.value.trim(), cat:f.cat.value, type:isDinner ? f.type.value : '', raw:isDinner ? f.raw.value.trim().toLowerCase() : '', quick:isDinner && f.quick.checked,
       variantId:isDinner ? f.variant.value : '', variantP, yieldN, yieldU:f.yieldU.value.trim() || 'porsjoner',
       ingredients:f.ingredients.value.trim(), steps:f.steps.value.trim(), notes:f.notes.value.trim()};
     let rid = id;
@@ -1351,7 +1486,8 @@ function editRecipe(id){
       field('Navn', f.title),
       field('Kategori', f.cat),
       dinner,
-      field('Lenke til nettside', f.url, 'Valgfritt. Med lenke åpnes nettsiden med ett trykk fra oppskriften.'),
+      field('Stikkord', f.tags, 'Valgfritt. For eksempel gryte, suppe eller ovnsrett, med komma mellom. Søket finner dem, og ukeplanen unngår samme stikkord to ganger i en uke.'),
+      field('Bokmerke med oppskriften', f.card, 'Valgfritt. Lenker, bilder og PDF-er legges inn under Bokmerker. «Se oppskriften» i ukemenyen åpner bokmerket.'),
       h('div', {class:'grid3'}, field('Oppskriften gir', f.yieldN, 'Valgfritt. For eksempel 4 eller 1.'), field('Enhet', f.yieldU, 'Porsjoner regnes om til husstanden. Brød, stk og annet ganges opp selv.')),
       field('Ingredienser', f.ingredients, 'Valgfritt. Én ingrediens per linje, med mengden først. Linjene blir varer i handlelisten.'),
       field('Fremgangsmåte', f.steps),
@@ -1360,7 +1496,7 @@ function editRecipe(id){
     actions:[
       r ? h('button', {class:'btn danger left', type:'button', onclick:async () => {
         if (!await confirmBox('Slette oppskriften?', '«' + r.title + '» fjernes. Dager i ukemenyen beholder navnet på retten.', 'Slett oppskriften')) return;
-        for (const k of Object.keys(S.menu)) for (const it of S.menu[k].items) if (it.rid === r.id) Object.assign(it, {rid:null, text:r.title, type:r.type, raw:r.raw, v:false});
+        for (const k of Object.keys(S.menu)) for (const it of S.menu[k].items) if (it.rid === r.id) Object.assign(it, {rid:null, text:it.label || r.title, label:'', type:r.type, raw:r.raw, v:false});
         const P = S.settings.plan;
         for (const rule of P.rules) if (rule.rid === r.id) delete P.bags[rule.day];
         P.rules = P.rules.filter(rule => rule.rid !== r.id);
@@ -1441,6 +1577,27 @@ function viewCalc(view){
 }
 
 // ---------- Tåler ----------
+// ---------- Tåler og tåler ikke ----------
+// Varene sorteres på varegruppe og legges i kolonner. En vare kan ha bilder, for eksempel av pakken i butikken.
+const lastGroup = {no:'Annet', yes:'Annet'};       // siste valgte gruppe blir stående til neste vare
+function tolGroups(list, cls, item){
+  const box = h('div', {class:cls});
+  for (const g of TOL_GROUPS){
+    const items = list.filter(t => t.group === g).sort(byName);
+    if (items.length) box.append(h('section', {class:'t-group'}, h('h3', {text:g}), items.map(item)));
+  }
+  return box;
+}
+function tolItem(kind, t){
+  const b = h('button', {class:'t-item', type:'button', onclick:() => openTol(kind, t)},
+    h('span', {class:'t-txt'}, h('span', {class:'t-name', text:t.name}), t.note ? h('span', {class:'t-note', text:t.note}) : null));
+  if (t.files.length){
+    const img = h('img', {alt:'', title:count(t.files.length, 'bilde', 'bilder')});
+    b.append(img);
+    thumbUrl(t.files[0].id).then(u => { if (u) img.src = u; else img.remove(); });
+  }
+  return b;
+}
 function viewTol(view, tools){
   setTitle('Tåler');
   tools.append(h('button', {class:'btn', type:'button', onclick:() => shareBox('Del oversikten', 'Oversikt: tåler og tåler ikke', tolText())}, icon('share'), 'Del oversikten'));
@@ -1449,85 +1606,397 @@ function viewTol(view, tools){
 function tolSection(kind){
   const name = h('input', {type:'text', id:'tol-' + kind, placeholder:'Matvare eller ingrediens', autocomplete:'off', 'aria-label':'Matvare eller ingrediens'});
   const note = h('input', {type:'text', placeholder:'Merknad, valgfritt', autocomplete:'off', 'aria-label':'Merknad'});
-  const list = h('div', {class:'t-list'});
-  const items = S[kind].slice().sort(byName);
-  if (!items.length) list.append(h('p', {class:'hint', style:'padding:12px 4px;margin:0', text:kind === 'no' ? 'Ingenting lagt inn. Det du legger inn her vises i sidepanelet «Tåler ikke».' : 'Ingenting lagt inn.'}));
-  for (const t of items) list.append(h('button', {class:'t-item', type:'button', onclick:() => editTol(kind, t)},
-    h('span', {class:'t-name', text:t.name}), t.note ? h('span', {class:'t-note', text:t.note}) : null));
+  const group = selectEl(TOL_GROUPS, lastGroup[kind], {'aria-label':'Varegruppe'});
+  const items = S[kind];
   return h('section', {class:kind},
     h('h2', {text:kind === 'no' ? 'Tåler ikke' : 'Tåler'}),
     h('form', {onsubmit:e => {
       e.preventDefault();
       const n = name.value.trim();
       if (!n) return;
-      S[kind].push({id:uid(), name:n, note:note.value.trim()});
+      lastGroup[kind] = group.value;
+      S[kind].push({id:uid(), name:n, note:note.value.trim(), group:group.value, files:[]});
       save(); focusAfter = 'tol-' + kind; render();
-    }}, name, note, h('button', {class:'btn primary', type:'submit'}, icon('plus'), 'Legg til')),
-    list);
+    }}, name, note, group, h('button', {class:'btn primary', type:'submit'}, icon('plus'), 'Legg til')),
+    items.length ? tolGroups(items, 't-cols', t => tolItem(kind, t))
+      : h('p', {class:'hint', style:'padding:4px;margin:0', text:kind === 'no' ? 'Ingenting lagt inn. Det du legger inn her, vises i panelet bak knappen øverst til høyre.' : 'Ingenting lagt inn. Her kan du også legge inn bilder av varer som går bra.'}));
+}
+// Et trykk på en vare med bilder viser bildene. Uten bilder går det rett til endring.
+function openTol(kind, t){
+  if (!t.files.length){ editTol(kind, t); return; }
+  let d;
+  viewImages(t.name, t.files,
+    h('p', {class:'hint', text:[kind === 'no' ? 'Tåler ikke' : 'Tåler', t.group, t.note].filter(Boolean).join(', ')}),
+    [h('button', {class:'btn', type:'button', onclick:() => { d.close(); editTol(kind, t); }}, icon('edit'), 'Endre')]).then(x => { d = x; });
 }
 function editTol(kind, t){
-  const name = h('input', {type:'text', value:t.name, autocomplete:'off'});
-  const note = h('input', {type:'text', value:t.note, autocomplete:'off'});
+  const name = h('input', {type:'text', id:'t-name', value:t.name, autocomplete:'off'});
+  const note = h('input', {type:'text', id:'t-note', value:t.note, autocomplete:'off'});
+  const group = selectEl(TOL_GROUPS, t.group, {id:'t-group'});
+  const err = h('p', {class:'err', role:'alert'});
+  const pics = imagePicker(t.files, 6, err, 'Valgfritt. For eksempel et bilde av pakken, så er varen lett å kjenne igjen i butikken.');
   const other = kind === 'no' ? 'yes' : 'no';
-  let d;
-  const apply = () => { const n = name.value.trim(); if (!n){ toast('Skriv inn et navn.'); return false; } t.name = n; t.note = note.value.trim(); return true; };
+  let d, busy = false;
+  const apply = async () => {
+    if (busy || pics.busy()) return false;
+    const n = name.value.trim();
+    if (!n){ err.textContent = 'Skriv inn et navn.'; name.focus(); return false; }
+    busy = true;
+    let done;
+    try { done = await commitFiles(pics.files(), t.files); }
+    catch (e){ busy = false; err.textContent = 'Bildene fikk ikke plass på enheten. Rydd plass, eller bruk færre bilder.'; return false; }
+    Object.assign(t, {name:n, note:note.value.trim(), group:group.value, files:done.list});
+    for (const f of done.gone) dropFile(f.id);
+    return true;
+  };
   d = modal({
-    title:kind === 'no' ? 'Tåler ikke' : 'Tåler',
-    body:h('form', {onsubmit:e => { e.preventDefault(); if (apply()){ save(); d.close(); render(); } }}, field('Navn', name), field('Merknad', note)),
+    title:kind === 'no' ? 'Tåler ikke' : 'Tåler', cls:'wide',
+    body:h('form', {onsubmit:async e => { e.preventDefault(); if (await apply()){ save(); d.close(); render(); } }},
+      field('Navn', name), field('Merknad', note), field('Varegruppe', group),
+      h('div', {class:'field'}, h('span', {class:'lbl', text:'Bilder'}), pics.el), err),
     actions:[
-      h('button', {class:'btn danger left', type:'button', onclick:() => { S[kind] = S[kind].filter(x => x !== t); save(); d.close(); render(); }}, 'Slett'),
-      h('button', {class:'btn', type:'button', onclick:() => { if (!apply()) return; S[kind] = S[kind].filter(x => x !== t); S[other].push(t); save(); d.close(); render(); }}, kind === 'no' ? 'Flytt til «Tåler»' : 'Flytt til «Tåler ikke»'),
-      h('button', {class:'btn primary', type:'button', onclick:() => { if (apply()){ save(); d.close(); render(); } }}, 'Lagre')
-    ]
+      h('button', {class:'btn danger left', type:'button', onclick:() => {
+        S[kind] = S[kind].filter(x => x !== t); save();
+        for (const f of t.files) dropFile(f.id);
+        d.close(); render();
+      }}, 'Slett'),
+      h('button', {class:'btn', type:'button', onclick:async () => { if (!await apply()) return; S[kind] = S[kind].filter(x => x !== t); S[other].push(t); save(); d.close(); render(); }}, kind === 'no' ? 'Flytt til «Tåler»' : 'Flytt til «Tåler ikke»'),
+      h('button', {class:'btn primary', type:'button', onclick:async () => { if (await apply()){ save(); d.close(); render(); } }}, 'Lagre')
+    ],
+    onClose:() => pics.release()
   });
 }
+// Sidepanelet bak knappen øverst. Det blir bredere og får flere kolonner etter hvert som listen vokser.
 function openNoPanel(){
-  const d = h('dialog', {class:'side', 'aria-label':'Tåler ikke'});
-  const items = S.no.slice().sort(byName);
-  d.append(h('header', {class:'s-head'}, h('h2', {text:'Tåler ikke'}), h('button', {class:'icon-btn', type:'button', 'aria-label':'Lukk', onclick:() => d.close()}, icon('x'))));
-  if (items.length) d.append(h('ul', {class:'s-list'}, items.map(t => h('li', null, h('span', {class:'n', text:t.name}), t.note ? h('span', {class:'note', text:t.note}) : null))));
-  else d.append(h('p', {class:'s-empty', text:'Listen er tom. Legg inn det som ikke tåles under «Tåler».'}));
-  d.append(h('footer', {class:'s-foot'}, h('button', {class:'btn', type:'button', onclick:() => { d.close(); location.hash = '#taler'; }}, icon('edit'), 'Endre listen')));
+  const label = S.settings.noLabel;
+  const d = h('dialog', {class:'side', 'aria-label':label});
+  const row = t => {
+    const txt = h('span', {class:'t-txt'}, h('span', {class:'t-name', text:t.name}), t.note ? h('span', {class:'t-note', text:t.note}) : null);
+    if (!t.files.length) return h('div', {class:'t-item big'}, txt);
+    const img = h('img', {alt:'', title:count(t.files.length, 'bilde', 'bilder')});
+    thumbUrl(t.files[0].id).then(u => { if (u) img.src = u; else img.remove(); });
+    return h('button', {class:'t-item big', type:'button', 'aria-label':t.name + ', vis bilder', onclick:() => viewImages(t.name, t.files, t.note ? h('p', {class:'hint', text:t.note}) : null)}, txt, img);
+  };
+  const cols = S.no.length ? tolGroups(S.no, 's-cols', row) : null;
+  const body = cols ? h('div', {class:'s-body'}, cols) : h('p', {class:'s-empty', text:'Listen er tom. Legg inn det som ikke tåles under «Tåler».'});
+  d.append(h('header', {class:'s-head'}, h('h2', {text:label}), h('button', {class:'icon-btn', type:'button', 'aria-label':'Lukk', onclick:() => d.close()}, icon('x'))),
+    body,
+    h('footer', {class:'s-foot'}, h('button', {class:'btn', type:'button', onclick:() => { d.close(); location.hash = '#taler'; }}, icon('edit'), 'Endre listen')));
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
   d.addEventListener('close', () => d.remove());
   document.body.append(d);
   d.showModal();
+  if (cols){
+    // Prøv én kolonne først, og legg til kolonner til alt er synlig eller skjermen er full. Da ruller listen nedover.
+    const max = Math.max(1, Math.floor(window.innerWidth * 0.92 / 290));
+    for (let n = 1; n <= max; n++){
+      d.style.width = Math.min(window.innerWidth * 0.92, Math.max(460, n * 290 + 48)) + 'px';
+      cols.style.columnCount = n;
+      if (cols.offsetHeight <= body.clientHeight - 26) break;
+    }
+  }
+}
+function tolText(){
+  const part = (title, list) => {
+    const out = [title];
+    if (!list.length) out.push('(ingenting lagt inn)');
+    for (const g of TOL_GROUPS){
+      const items = list.filter(t => t.group === g).sort(byName);
+      if (items.length) out.push('', g, ...items.map(t => '- ' + t.name + (t.note ? ' (' + t.note + ')' : '')));
+    }
+    return out.concat(['']);
+  };
+  return [...part('Tåler ikke', S.no), ...part('Tåler', S.yes)].join('\n').trim();
 }
 
-// ---------- Bokmerker ----------
+// ---------- Filer til bokmerkene ----------
+// Bilder og PDF-er er for store for den vanlige lagringen og ligger i nettleserens database på enheten.
+let dbp = null;
+function fileDb(){
+  return dbp || (dbp = new Promise((res, rej) => {
+    const q = indexedDB.open('kjokken', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('files');
+    q.onsuccess = () => res(q.result);
+    q.onerror = () => rej(q.error);
+  }));
+}
+function fileTx(mode, fn){
+  return fileDb().then(db => new Promise((res, rej) => {
+    const tx = db.transaction('files', mode), q = fn(tx.objectStore('files'));
+    tx.oncomplete = () => res(q ? q.result : undefined);
+    tx.onerror = tx.onabort = () => rej(tx.error);
+  }));
+}
+const filePut = (id, blob) => fileTx('readwrite', s => s.put(blob, id));
+const fileGet = id => fileTx('readonly', s => s.get(id)).catch(() => null);
+const fileDel = id => fileTx('readwrite', s => s.delete(id)).catch(() => {});
+const fileClear = () => fileTx('readwrite', s => s.clear()).catch(() => {});
+const fileKeys = () => fileTx('readonly', s => s.getAllKeys()).catch(() => []);
+// Krymper et bilde til en lengste side på høyst max piksler. Hvit bunn, siden JPEG ikke har gjennomsiktighet.
+async function shrink(file, max, q){
+  const bmp = await createImageBitmap(file);
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(bmp.width * k)); c.height = Math.max(1, Math.round(bmp.height * k));
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+  if (bmp.close) bmp.close();
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('bilde')), 'image/jpeg', q));
+}
+const thumbs = new Map();
+async function thumbUrl(id){
+  if (thumbs.has(id)) return thumbs.get(id);
+  let b = await fileGet(id + '.t');
+  if (!b){                                   // mangler etter innhenting av en kopi: lag den på nytt fra bildet
+    const full = await fileGet(id);
+    if (!full) return '';
+    try { b = await shrink(full, 480, 0.7); await filePut(id + '.t', b); } catch (e){ return ''; }
+  }
+  const u = URL.createObjectURL(b);
+  thumbs.set(id, u);
+  return u;
+}
+function dropFile(id){
+  if (thumbs.has(id)){ URL.revokeObjectURL(thumbs.get(id)); thumbs.delete(id); }
+  return Promise.all([fileDel(id), fileDel(id + '.t')]);
+}
+function fmtSize(n){ return n >= 1048576 ? fmtNum(Math.round(n / 104857.6) / 10) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' kB'; }
+function isWord(f){ return /\.(docx?|odt|rtf|pages)$/i.test(f.name) || /word|opendocument\.text|rtf/.test(f.type); }
+const WORD_MSG = 'Word-filer kan ikke vises i appen. Lagre dokumentet som PDF og legg inn PDF-en, eller ta et bilde av siden.';
+
+// Felles bildevelger: ta bilde med kameraet eller velg fra enheten. Nye bilder lagres først når skjemaet lagres.
+function imagePicker(initial, max, err, hint){
+  let files = initial.map(f => Object.assign({}, f)), busy = false;
+  const box = h('div', {class:'picker'});
+  const add = async fs => {
+    err.textContent = '';
+    if (fs.some(isWord)){ err.textContent = WORD_MSG; return; }
+    busy = true; draw();
+    for (const f of fs){
+      if (files.length >= max){ err.textContent = 'Det er plass til inntil ' + max + ' bilder her.'; break; }
+      try {
+        const blob = await shrink(f, 1800, 0.82), thumb = await shrink(blob, 480, 0.7);
+        files.push({id:uid(), name:f.name || 'bilde.jpg', type:'image/jpeg', size:blob.size, blob, thumb, preview:URL.createObjectURL(thumb)});
+      } catch (e){ err.textContent = '«' + (f.name || 'Filen') + '» kunne ikke leses som bilde. Bruk JPG eller PNG.'; }
+    }
+    busy = false; draw();
+  };
+  const input = attrs => { const i = h('input', Object.assign({type:'file', accept:'image/*', hidden:true, onchange:async () => { const fs = Array.from(i.files); i.value = ''; if (fs.length) await add(fs); }}, attrs)); return i; };
+  const camera = input({class:'pick-camera', capture:'environment'}), images = input({class:'pick-images', multiple:true});
+  const draw = () => box.replaceChildren(
+    h('div', {class:'thumbs'}, files.map(f => {
+      const img = h('img', {alt:f.name});
+      if (f.preview) img.src = f.preview; else thumbUrl(f.id).then(u => { if (u) img.src = u; });
+      return h('div', {class:'thumb'}, img, h('button', {class:'icon-btn', type:'button', 'aria-label':'Fjern bildet ' + f.name, onclick:() => { files = files.filter(x => x !== f); draw(); }}, icon('x')));
+    })),
+    h('div', {class:'btn-row'}, h('button', {class:'btn', type:'button', disabled:busy, onclick:() => camera.click()}, 'Ta bilde'),
+      h('button', {class:'btn', type:'button', disabled:busy, onclick:() => images.click()}, 'Velg bilder')),
+    h('p', {class:'hint', text:busy ? 'Leser bildene …' : hint}), camera, images);
+  draw();
+  return {el:box, files:() => files, busy:() => busy, clear:() => { files = []; draw(); }, release:() => { for (const f of files) if (f.preview) URL.revokeObjectURL(f.preview); }};
+}
+// Skriver nye filer til enheten. Returnerer filene slik de skal stå i lagringen, og de som er tatt bort.
+async function commitFiles(now, before){
+  for (const f of now) if (f.blob){ await filePut(f.id, f.blob); if (f.thumb) await filePut(f.id + '.t', f.thumb); }
+  return {list:now.map(f => ({id:f.id, name:f.name, type:f.type, size:f.size})), gone:before.filter(f => !now.some(x => x.id === f.id))};
+}
+// Viser bilder i appen. Et trykk på bildet åpner det i full størrelse.
+async function viewImages(title, files, top, actions){
+  const urls = [], body = h('div', {class:'viewer'});
+  for (const f of files){
+    const blob = await fileGet(f.id);
+    if (!blob){ body.append(h('p', {class:'hint', text:'Et bilde mangler på denne enheten.'})); continue; }
+    const u = URL.createObjectURL(blob); urls.push(u);
+    body.append(h('a', {href:u, target:'_blank', rel:'noopener', 'aria-label':'Åpne bildet i full størrelse'}, h('img', {src:u, alt:title})));
+  }
+  if (urls.length) body.append(h('p', {class:'hint', text:'Trykk på et bilde for å åpne det i full størrelse.'}));
+  return modal({title, cls:'wide', body:[top || null, body], actions:actions || [], onClose:() => urls.forEach(u => URL.revokeObjectURL(u))});
+}
+// Alle filer appen holder rede på, til sikkerhetskopien.
+function allFiles(d){ return d.bookmarks.concat(d.no, d.yes).reduce((a, x) => a.concat(x.files || []), []); }
+
+// ---------- Bokmerker: oppskriftskort med lenke, bilde eller PDF ----------
+let mQuery = '';
+function cardById(id){ return id ? S.bookmarks.find(m => m.id === id) || null : null; }
+function cardOf(r){ return r ? cardById(r.cardId) : null; }
+function cardSource(m){ return m.kind === 'link' ? host(m.url) : m.kind === 'pdf' ? 'PDF' : count(m.files.length, 'bilde', 'bilder'); }
 function viewMarks(view, tools){
   setTitle('Bokmerker');
   tools.append(h('button', {class:'btn primary', type:'button', onclick:() => editMark(null)}, icon('plus'), 'Nytt bokmerke'));
   if (!S.bookmarks.length){
-    view.append(h('p', {class:'empty-state', text:'Ingen bokmerker ennå. Legg inn nettsidene dere bruker ofte, så åpnes de med ett trykk herfra.'}));
+    view.append(h('p', {class:'empty-state', text:'Ingen bokmerker ennå. Legg inn oppskriftene dere bruker: en lenke til en nettside, et bilde av en bokside eller en PDF. Hvert bokmerke blir et kort som åpnes med ett trykk.'}));
     return;
   }
-  view.append(h('div', {class:'tiles'}, S.bookmarks.slice().sort(byTitle).map(m => h('div', {class:'tile'},
-    h('a', {href:m.url, target:'_blank', rel:'noopener noreferrer'}, h('span', {class:'b-title', text:m.title}), h('span', {class:'b-host', text:host(m.url)})),
-    h('button', {class:'icon-btn', type:'button', 'aria-label':'Endre ' + m.title, onclick:() => editMark(m.id)}, icon('edit'))))));
-}
-function editMark(id){
-  const m = id ? S.bookmarks.find(x => x.id === id) : null;
-  const title = h('input', {type:'text', value:m ? m.title : '', autocomplete:'off'});
-  const url = h('input', {type:'url', value:m ? m.url : '', placeholder:'matprat.no', autocomplete:'off', inputmode:'url'});
-  const err = h('p', {class:'err', role:'alert'});
-  let d;
-  const doSave = () => {
-    const u = safeUrl(url.value);
-    if (!u){ err.textContent = 'Skriv inn en gyldig nettadresse, for eksempel matprat.no.'; url.focus(); return; }
-    const data = {title:title.value.trim() || host(u), url:u};
-    if (m) Object.assign(m, data); else S.bookmarks.push({id:uid(), ...data});
-    save(); d.close(); render();
+  const grid = h('div', {class:'tiles'});
+  const search = h('input', {type:'search', id:'m-search', value:mQuery, placeholder:'Søk i bokmerkene, for eksempel kylling', 'aria-label':'Søk i bokmerkene', oninput:() => { mQuery = search.value; draw(); }});
+  const draw = () => {
+    const words = mQuery.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = S.bookmarks.filter(m => { const hay = (m.title + ' ' + m.tags + ' ' + cardSource(m)).toLowerCase(); return words.every(w => hay.includes(w)); }).sort(byTitle);
+    grid.replaceChildren(...list.map(tile));
+    if (!list.length) grid.append(h('p', {class:'empty-state', style:'grid-column:1 / -1;padding:20px 0', text:'Ingen bokmerker passer med søket. Søket ser i navn og stikkord.'}));
   };
+  draw();
+  view.append(h('div', {class:'filter'}, search), grid);
+}
+function tile(m){
+  const text = [h('span', {class:'b-title', text:m.title}), h('span', {class:'b-host', text:cardSource(m)}), m.tags ? h('span', {class:'b-tags', text:m.tags}) : null];
+  const main = m.kind === 'link'
+    ? h('a', {href:m.url, target:'_blank', rel:'noopener noreferrer'}, text)
+    : h('button', {class:'t-open', type:'button', onclick:() => openCard(m)}, text);
+  if (m.kind === 'image' && m.files[0]){
+    const img = h('img', {class:'t-img', alt:''});
+    main.prepend(img);
+    thumbUrl(m.files[0].id).then(u => { if (u) img.src = u; else img.remove(); });
+  }
+  return h('div', {class:'tile' + (m.kind === 'image' ? ' has-img' : '')}, main,
+    h('button', {class:'icon-btn', type:'button', 'aria-label':'Endre ' + m.title, onclick:() => editMark(m.id)}, icon('edit')));
+}
+// Åpner kilden bak et kort. Lenker åpnes i ny fane, bilder vises i appen, og PDF-er åpnes i enhetens PDF-visning.
+async function openCard(m){
+  if (m.kind === 'link'){ window.open(m.url, '_blank', 'noopener'); return; }
+  if (m.kind === 'pdf'){
+    const f = m.files[0], blob = f ? await fileGet(f.id) : null;
+    if (!blob){ toast('Filen til «' + m.title + '» finnes ikke på denne enheten. Legg den inn på nytt under Bokmerker.'); return; }
+    const url = URL.createObjectURL(blob);
+    setTimeout(() => URL.revokeObjectURL(url), 600000);
+    if (window.open(url, '_blank')) return;
+    // Nettleseren slapp ikke vinduet gjennom: vis en vanlig lenke i stedet.
+    modal({title:m.title, body:[h('p', {text:(f.name || 'PDF') + ', ' + fmtSize(f.size)}),
+      h('div', {class:'btn-row'}, h('a', {class:'btn primary', href:url, target:'_blank', rel:'noopener'}, icon('ext'), 'Åpne PDF-en'),
+        h('a', {class:'btn', href:url, download:f.name || m.title + '.pdf'}, 'Last ned'))]});
+    return;
+  }
+  viewImages(m.title, m.files, m.tags ? h('p', {class:'hint', text:m.tags}) : null);
+}
+function editMark(id, after){
+  const m = id ? cardById(id) : null;
+  let kind = m ? m.kind : 'link', busy = false, d;
+  let doc = m && m.kind === 'pdf' ? m.files.map(f => Object.assign({}, f)) : [];
+  const title = h('input', {type:'text', id:'m-title', value:m ? m.title : '', autocomplete:'off'});
+  const tags = h('input', {type:'text', id:'m-tags', value:m ? m.tags : '', placeholder:'kylling, gryte, hverdag', autocomplete:'off', autocapitalize:'none'});
+  const url = h('input', {type:'url', id:'m-url', value:m && m.kind === 'link' ? m.url : '', placeholder:'matprat.no', autocomplete:'off', inputmode:'url'});
+  const err = h('p', {class:'err', role:'alert'}), src = h('div'), seg = h('div', {class:'seg', role:'group', 'aria-label':'Kilde'});
+  const pics = imagePicker(m && m.kind === 'image' ? m.files : [], 8, err, 'Bildene krympes og lagres på denne enheten. De tas med i sikkerhetskopien.');
+  const pdf = h('input', {type:'file', id:'m-pdf', accept:'application/pdf,.pdf', hidden:true, onchange:() => {
+    const f = pdf.files[0]; pdf.value = ''; err.textContent = '';
+    if (!f) return;
+    if (isWord(f)){ err.textContent = WORD_MSG; return; }
+    if (f.type !== 'application/pdf' && !/\.pdf$/i.test(f.name)){ err.textContent = 'Velg en PDF-fil.'; return; }
+    if (f.size > 40 * 1048576){ err.textContent = 'PDF-en er over 40 MB og er for stor for appen.'; return; }
+    doc = [{id:uid(), name:f.name || 'oppskrift.pdf', type:'application/pdf', size:f.size, blob:f}];
+    if (!title.value.trim()) title.value = (f.name || '').replace(/\.pdf$/i, '');
+    drawSrc();
+  }});
+  const drawSrc = () => {
+    seg.replaceChildren(...[['link', 'Lenke'], ['image', 'Bilde'], ['pdf', 'PDF']].map(([k, label]) =>
+      h('button', {type:'button', 'aria-pressed':String(kind === k), disabled:!!m && k !== kind, onclick:() => { if (kind !== k){ kind = k; err.textContent = ''; drawSrc(); } }}, label)));
+    src.replaceChildren();
+    if (kind === 'link') src.append(field('Adresse', url));
+    else if (kind === 'image') src.append(pics.el);
+    else src.append(doc[0] ? h('p', {id:'m-file', text:doc[0].name + ', ' + fmtSize(doc[0].size)}) : null,
+      h('div', {class:'btn-row'}, h('button', {class:'btn', type:'button', onclick:() => pdf.click()}, doc[0] ? 'Bytt PDF' : 'Velg PDF')),
+      h('p', {class:'hint', text:'PDF-en lagres på denne enheten og åpnes i enhetens PDF-visning. Word-filer må lagres som PDF først.'}));
+  };
+  drawSrc();
+  const doSave = async () => {
+    if (busy || pics.busy()) return;
+    const files = kind === 'image' ? pics.files() : kind === 'pdf' ? doc : [];
+    let data;
+    if (kind === 'link'){
+      const u = safeUrl(url.value);
+      if (!u){ err.textContent = 'Skriv inn en gyldig nettadresse, for eksempel matprat.no.'; url.focus(); return; }
+      data = {title:title.value.trim() || host(u), url:u};
+    } else {
+      if (!files.length){ err.textContent = kind === 'image' ? 'Legg til minst ett bilde.' : 'Velg en PDF-fil.'; return; }
+      if (!title.value.trim()){ err.textContent = 'Gi bokmerket et navn, så er det lett å finne igjen.'; title.focus(); return; }
+      data = {title:title.value.trim(), url:''};
+    }
+    busy = true;
+    let done;
+    try { done = await commitFiles(files, m ? m.files : []); }
+    catch (e){ busy = false; err.textContent = 'Filen fikk ikke plass på enheten. Rydd plass, eller bruk færre og mindre filer.'; return; }
+    Object.assign(data, {tags:tags.value.trim(), kind, files:done.list});
+    let card = m;
+    if (m) Object.assign(m, data); else { card = Object.assign({id:uid(), added:new Date().toISOString()}, data); S.bookmarks.push(card); }
+    if (!save()){ busy = false; return; }
+    for (const f of done.gone) dropFile(f.id);
+    d.close(); render();
+    toast('Bokmerket er lagret.');
+    if (after) after(card);
+  };
+  const used = m ? S.recipes.filter(r => r.cardId === m.id) : [];
   d = modal({
-    title:m ? 'Endre bokmerke' : 'Nytt bokmerke',
-    body:h('form', {onsubmit:e => { e.preventDefault(); doSave(); }}, field('Adresse', url), field('Navn', title, 'Valgfritt. Uten navn brukes nettstedets adresse.'), err),
+    title:m ? 'Endre bokmerke' : 'Nytt bokmerke', cls:'wide',
+    body:[h('form', {onsubmit:e => { e.preventDefault(); doSave(); }},
+      field('Navn', title, kind === 'link' ? 'Valgfritt for lenker. Uten navn brukes nettstedets adresse.' : null),
+      field('Stikkord', tags, 'Valgfritt. Søket ser i navn og stikkord.'),
+      h('div', {class:'field'}, h('span', {class:'lbl', text:'Kilde'}), seg), src, err, pdf),
+      m ? h('p', {class:'hint', text:used.length ? 'Brukes av ' + used.map(r => r.title).join(', ') + '.' : 'Ingen rett peker på dette bokmerket ennå.'}) : null],
     actions:[
-      m ? h('button', {class:'btn danger left', type:'button', onclick:() => { S.bookmarks = S.bookmarks.filter(x => x !== m); save(); d.close(); render(); }}, 'Slett bokmerket') : null,
+      m ? h('button', {class:'btn danger left', type:'button', onclick:async () => {
+        if (!await confirmBox('Slette bokmerket?', '«' + m.title + '» fjernes' + (m.files.length ? ', sammen med filene som hører til' : '') + '.', 'Slett bokmerket')) return;
+        for (const r of S.recipes) if (r.cardId === m.id) r.cardId = '';
+        S.bookmarks = S.bookmarks.filter(x => x !== m); save();
+        for (const f of m.files) dropFile(f.id);
+        d.close(); render(); toast('Bokmerket er slettet.');
+      }}, 'Slett bokmerket') : null,
+      m && !used.length ? h('button', {class:'btn', type:'button', onclick:() => {
+        const dish = newDish({title:m.title, cardId:m.id}); S.recipes.push(dish); save(); d.close(); render(); editRecipe(dish.id);
+      }}, 'Lag rett av bokmerket') : null,
       h('button', {class:'btn', type:'button', onclick:() => d.close()}, 'Avbryt'),
       h('button', {class:'btn primary', type:'button', onclick:doSave}, 'Lagre bokmerket')
-    ]
+    ],
+    onClose:() => pics.release()
   });
+}
+
+// ---------- Sikkerhetskopi med filer ----------
+function blobToBase64(blob){
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onerror = () => rej(fr.error); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.readAsDataURL(blob); });
+}
+async function exportData(){
+  S.settings.lastBackup = new Date().toISOString();
+  S.settings.backupSnooze = null;
+  save();
+  // Kopien bygges i biter, så store bilder ikke må ligge i minnet som én lang tekst.
+  const parts = ['{"app":"kjokken","version":2,"exported":' + JSON.stringify(S.settings.lastBackup) + ',"data":' + JSON.stringify(S) + ',"files":{'];
+  let n = 0, missing = 0;
+  for (const f of allFiles(S)){
+    const blob = await fileGet(f.id);
+    if (!blob){ missing++; continue; }
+    parts.push((n++ ? ',' : '') + JSON.stringify(f.id) + ':{"type":' + JSON.stringify(f.type) + ',"data":"', await blobToBase64(blob), '"}');
+  }
+  parts.push('}}');
+  downloadFile('kjokken-sikkerhetskopi-' + ymd(new Date()) + '.json', new Blob(parts, {type:'application/json'}), 'application/json');
+  render();
+  toast('Sikkerhetskopien er laget' + (n ? ', med ' + count(n, 'bilde eller PDF', 'bilder og PDF-er') : '') + '. Se etter filen i Nedlastinger.' + (missing ? ' ' + count(missing, 'fil', 'filer') + ' manglet på enheten.' : ''));
+}
+function importData(f){
+  const fr = new FileReader();
+  fr.onerror = () => toast('Filen kunne ikke leses.');
+  fr.onload = async () => {
+    let parsed = null;
+    try { parsed = JSON.parse(fr.result); } catch (e) {}
+    if (parsed && parsed.app === 'kjokken' && parsed.type === 'retter'){ importDishes(parsed); return; }
+    if (!parsed || parsed.app !== 'kjokken' || !parsed.data || typeof parsed.data !== 'object'){ toast('Filen er ikke en sikkerhetskopi eller rettefil fra denne appen.'); return; }
+    if (!await confirmBox('Erstatte alt med sikkerhetskopien?', 'Det som ligger i appen nå, byttes ut med innholdet i filen. Det gjelder også bilder og PDF-er.', 'Erstatt innholdet')) return;
+    const next = normalize(parsed.data), src = parsed.files && typeof parsed.files === 'object' ? parsed.files : {};
+    await fileClear();
+    for (const u of thumbs.values()) URL.revokeObjectURL(u);
+    thumbs.clear();
+    let lost = 0;
+    for (const fl of allFiles(next)){
+      const e = own(src, fl.id) ? src[fl.id] : null;
+      try {
+        if (!e || typeof e.data !== 'string') throw new Error('mangler');
+        const blob = await (await fetch('data:' + (fl.type === 'application/pdf' ? 'application/pdf' : 'image/jpeg') + ';base64,' + e.data)).blob();
+        await filePut(fl.id, blob);
+      } catch (err){ lost++; }
+    }
+    S = next;
+    if (save()){ corrupt = false; applyTheme(); render(); toast('Sikkerhetskopien er hentet inn.' + (lost ? ' ' + count(lost, 'fil', 'filer') + ' fulgte ikke med.' : '')); }
+  };
+  fr.readAsText(f);
 }
 
 // ---------- Oppsett ----------
@@ -1615,6 +2084,7 @@ function viewSettings(view){
     h('section', {class:'block'}, h('h2', {text:'Deling på e-post'}),
       field('E-postadresser til familien', rec, 'Brukes som mottakere når du deler oppskrifter, ukemeny, handleliste eller oversikten over hva som tåles. Skill flere adresser med komma.')),
     themeSection(),
+    labelSection(),
     h('section', {class:'block'}, h('h2', {text:'Sikkerhetskopi'}),
       h('p', {text:'Alt du legger inn lagres bare i nettleseren på denne enheten. Slettes nettleserdataene, forsvinner innholdet. En sikkerhetskopi er en fil du kan hente inn igjen, også på en annen enhet.'}),
       h('p', {class:'hint', text:last && !isNaN(last) ? 'Siste sikkerhetskopi: ' + last.getDate() + '. ' + MONTHS_LONG[last.getMonth()] + ' ' + last.getFullYear() : 'Du har ikke tatt sikkerhetskopi ennå.'}),
@@ -1622,41 +2092,20 @@ function viewSettings(view){
         h('button', {class:'btn primary', type:'button', onclick:exportData}, 'Last ned sikkerhetskopi'),
         h('button', {class:'btn', type:'button', onclick:() => file.click()}, 'Hent inn sikkerhetskopi'), file),
       status),
+    h('section', {class:'block'}, h('h2', {text:'Om appen'}),
+      h('p', {id:'version', text:VERSION + '.'}),
+      /^https?:$/.test(location.protocol)
+        ? h('div', {class:'btn-row'}, h('button', {class:'btn', type:'button', onclick:checkUpdate}, 'Se etter ny versjon'))
+        : h('p', {class:'hint', text:'Appen er åpnet som en fil på enheten. Da oppdateres den ved å åpne en nyere fil, og innholdet følger ikke med til nettadressen uten sikkerhetskopi.'})),
     h('section', {class:'block'}, h('h2', {text:'Slett alt'}),
-      h('p', {text:'Fjerner oppskrifter, ukemeny, historikk, handleliste, bokmerker, oppsett og oversikten over hva som tåles fra denne enheten.'}),
+      h('p', {text:'Fjerner oppskrifter, ukemeny, historikk, handleliste, bokmerker med bilder og PDF-er, oppsett og oversikten over hva som tåles fra denne enheten.'}),
       h('button', {class:'btn danger', type:'button', onclick:async () => {
         if (!await confirmBox('Slette alt innhold?', 'Dette kan ikke angres. Ta en sikkerhetskopi først hvis du vil kunne hente innholdet tilbake.', 'Slett alt')) return;
+        await fileClear(); for (const u of thumbs.values()) URL.revokeObjectURL(u); thumbs.clear();
         S = blank(); save(); applyTheme(); render(); toast('Alt innhold er slettet.');
       }}, 'Slett alt innhold'))
   );
 }
-function exportData(){
-  S.settings.lastBackup = new Date().toISOString();
-  S.settings.backupSnooze = null;
-  save();
-  const blob = new Blob([JSON.stringify({app:'kjokken', version:1, exported:S.settings.lastBackup, data:S}, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = h('a', {href:url, download:'kjokken-sikkerhetskopi-' + ymd(new Date()) + '.json'});
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-  render();
-  toast('Sikkerhetskopien er laget. Se etter filen i Nedlastinger.');
-}
-function importData(f){
-  const fr = new FileReader();
-  fr.onerror = () => toast('Filen kunne ikke leses.');
-  fr.onload = async () => {
-    let parsed = null;
-    try { parsed = JSON.parse(fr.result); } catch (e) {}
-    if (parsed && parsed.app === 'kjokken' && parsed.type === 'retter'){ importDishes(parsed); return; }
-    if (!parsed || parsed.app !== 'kjokken' || !parsed.data || typeof parsed.data !== 'object'){ toast('Filen er ikke en sikkerhetskopi eller rettefil fra denne appen.'); return; }
-    if (!await confirmBox('Erstatte alt med sikkerhetskopien?', 'Det som ligger i appen nå, byttes ut med innholdet i filen.', 'Erstatt innholdet')) return;
-    S = normalize(parsed.data);
-    if (save()){ corrupt = false; applyTheme(); render(); toast('Sikkerhetskopien er hentet inn.'); }
-  };
-  fr.readAsText(f);
-}
-
 // ---------- Utseende, ukeplan-oppsett, påminnelse og rettefil ----------
 function applyTheme(){
   const t = S.settings.theme, root = document.documentElement;
@@ -1673,17 +2122,27 @@ function themeSection(){
   drawTheme();
   return h('section', {class:'block'}, h('h2', {text:'Utseende'}), h('p', {text:'Automatisk følger innstillingen på enheten.'}), themeSeg);
 }
+function labelSection(){
+  const st = S.settings;
+  const input = h('input', {type:'text', id:'no-label', value:st.noLabel, maxlength:'24', autocomplete:'off', onchange:() => { st.noLabel = input.value.trim().slice(0, 24) || 'Allergier'; input.value = st.noLabel; save(); drawNoBtn(); }});
+  return h('section', {class:'block'}, h('h2', {text:'Allergiknappen'}),
+    field('Tekst på knappen', input, 'Knappen står øverst til høyre på alle sider og åpner listen over det som ikke tåles. Teksten lagres bare på denne enheten.'));
+}
+function drawNoBtn(){ $('#noBtn .lbl').textContent = S.settings.noLabel; }
 function planSections(){
   const st = S.settings, P = st.plan, out = [];
   const free = h('input', {type:'checkbox', id:'plan-free', checked:P.free, onchange:() => { P.free = free.checked; save(); }});
+  const roll = h('input', {type:'checkbox', id:'plan-roll', checked:P.roll, onchange:() => { P.roll = roll.checked; save(); }});
   out.push(h('section', {class:'block'}, h('h2', {text:'Ukeplan'}),
     h('p', {text:'Hvor mange dager i uka hver type skal ha når appen lager ukeplan. Retter fra dagreglene teller med.'}),
     h('div', {style:'max-width:380px'},
       PLAN_TYPES.map(t => h('div', {class:'p-row'}, h('span', {class:'who', text:t}),
         stepper(P.counts[t], {min:0, max:7, step:1, label:PLAN_LABEL[t], onchange:v => { P.counts[t] = v; save(); }}))),
-      h('div', {class:'p-row'}, h('span', {class:'who'}, 'Uker fram', h('small', {text:'Så mange uker fyller «Lag ukeplan».'})),
+      h('div', {class:'p-row'}, h('span', {class:'who'}, 'Uker fram', h('small', {text:'Så langt fram rekker langtidsplanen.'})),
         stepper(P.weeks, {min:1, max:8, step:1, label:'uker fram', onchange:v => { P.weeks = v; save(); }}))),
-    h('label', {class:'check', style:'margin-top:10px'}, free, h('span', {text:'Ledige dager trekker fra retter av typen Annet'}))));
+    h('label', {class:'check', style:'margin-top:10px'}, roll, h('span', {text:'Langtidsplanen ruller: nye uker fylles av seg selv'})),
+    h('p', {class:'hint', style:'margin:0 0 6px 46px', text:'Uker dere har planlagt selv, og retter dere har valgt selv, røres ikke.'}),
+    h('label', {class:'check'}, free, h('span', {text:'Ledige dager trekker fra retter av typen Annet'}))));
 
   const dinners = S.recipes.filter(r => r.cat === 'Middag').sort(byTitle);
   const rulesBox = h('div'), warn = h('p', {class:'err'});
@@ -1753,7 +2212,13 @@ async function importDishes(p){
     const cat = CATEGORIES.includes(x.cat) ? x.cat : 'Middag';
     const n = typeof x.yieldN === 'number' && x.yieldN > 0 && x.yieldN <= 1000 ? x.yieldN : 0;
     S.recipes.push(newDish({title:txt(x.title), cat, type:cat === 'Middag' && TYPES.includes(x.type) ? x.type : '', raw:cat === 'Middag' ? txt(x.raw).toLowerCase() : '', quick:cat === 'Middag' && !!x.quick,
-      url:safeUrl(txt(x.url)), yieldN:n, yieldU:txt(x.yieldU) || 'porsjoner', ingredients:txt(x.ingredients), steps:txt(x.steps), notes:txt(x.notes)}));
+      tags:txt(x.tags), yieldN:n, yieldU:txt(x.yieldU) || 'porsjoner', ingredients:txt(x.ingredients), steps:txt(x.steps), notes:txt(x.notes)}));
+    const link = safeUrl(txt(x.url));
+    if (link){
+      let m = S.bookmarks.find(b => b.kind === 'link' && b.url === link);
+      if (!m){ m = {id:uid(), title:txt(x.title), tags:'', kind:'link', url:link, files:[], added:new Date().toISOString()}; S.bookmarks.push(m); }
+      S.recipes[S.recipes.length - 1].cardId = m.id;
+    }
   }
   const P = S.settings.plan;
   let nr = 0, ns = 0;
@@ -1765,10 +2230,35 @@ async function importDishes(p){
     delete P.bags[x.day]; nr++;
   }
   for (const t of staples) if (!S.settings.staples.some(s => s.text.toLowerCase() === t.toLowerCase())){ S.settings.staples.push({id:uid(), text:t}); ns++; }
+  if (fresh.length) P.done = [];        // med nye retter får langtidsplanen fylle ledige dager på nytt
   // Rett etter en innhenting er det ingen grunn til å mase om sikkerhetskopi.
   if (!S.settings.lastBackup && !S.settings.backupSnooze) S.settings.backupSnooze = new Date(Date.now() + 7 * 864e5).toISOString();
   save(); render();
   toast('La til ' + count(fresh.length, 'rett', 'retter') + ', ' + count(nr, 'dagregel', 'dagregler') + ' og ' + count(ns, 'fast vare', 'faste varer') + '.');
+}
+
+// ---------- Ny versjon ----------
+let updateReady = false;
+function updateNotice(){
+  return h('div', {class:'notice info'}, h('span', {text:'En ny versjon av appen er hentet.'}),
+    h('button', {class:'btn small primary', type:'button', onclick:() => location.reload()}, 'Last inn nå'));
+}
+async function checkUpdate(){
+  try {
+    const res = await fetch('index.html?sjekk=' + Date.now(), {cache:'no-store'});
+    const m = res.ok && (await res.text()).match(/const VERSION = '([^']+)'/);
+    if (!m) throw new Error('ingen versjon');
+    if (m[1] === VERSION){ toast('Du har nyeste versjon.'); return; }
+    if (window.caches) await Promise.all((await caches.keys()).map(k => caches.delete(k)));
+    location.reload();
+  } catch (e){ toast('Fikk ikke sett etter ny versjon. Det krever nett.'); }
+}
+function watchUpdates(){
+  const sw = navigator.serviceWorker;
+  // Når en ny versjon tar over, sier appen fra i stedet for å laste om midt i noe.
+  if (sw.controller) sw.addEventListener('controllerchange', () => { updateReady = true; if (!topDialog()) render(); });
+  // Veggbrettet står på i dagevis: se etter ny versjon noen ganger i døgnet.
+  setInterval(() => { sw.getRegistration().then(r => r && r.update()).catch(() => {}); }, 6 * 3600 * 1000);
 }
 
 // ---------- Hold skjermen på ----------
@@ -1868,13 +2358,18 @@ function render(){
   if (!storageOK) notice.append(h('p', {class:'notice', text:'Nettleseren lar ikke appen lagre. Det du legger inn forsvinner når siden lukkes. Åpne appen i Chrome uten inkognitomodus.'}));
   else if (corrupt) notice.append(h('p', {class:'notice', text:'Det lagrede innholdet kunne ikke leses og er lagt til side. Hent inn en sikkerhetskopi under Oppsett.'}));
   else if (backupDue()) notice.append(backupNotice());
+  drawNoBtn();
+  const rolled = rollPlan();
+  if (updateReady) notice.append(updateNotice());
   v.render(view, tools);
   renderedDay = ymd(new Date());
+  if (rolled) toast((rolled.filled ? 'Langtidsplanen fylte ' + count(rolled.filled, 'dag', 'dager') + '.' : 'Langtidsplanen fikk ikke fylt noe.') + planNote(rolled.missing));
   if (focusAfter){ const el = document.getElementById(focusAfter); focusAfter = null; if (el) el.focus(); }
 }
 function boot(){
   const nav = $('#nav');
   for (const v of VIEWS) nav.append(h('a', {href:'#' + v.id, 'data-id':v.id, class:v.push ? 'push' : null}, icon(v.icon), v.label));
+  $('#noBtn').prepend(icon('no'));
   $('#noBtn').addEventListener('click', openNoPanel);
   $('#gear').append(icon('gear'));
   $('#wakeBtn').addEventListener('click', openWake);
@@ -1892,7 +2387,7 @@ function boot(){
   document.addEventListener('visibilitychange', () => { if (!document.hidden){ tick(); wakeTick(); } });
   render();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(() => {}); watchUpdates(); }
 }
 boot();
 })();
