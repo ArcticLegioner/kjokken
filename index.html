@@ -43,6 +43,7 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--enamel);color:var(--ink);font:400 18px/1.45 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 button,input,textarea,select{font:inherit;color:inherit}
+[hidden]{display:none !important}
 button{cursor:pointer;touch-action:manipulation}
 h1,h2,h3{font-family:var(--cond);font-weight:600;line-height:1.1;margin:0}
 p{margin:0 0 12px}
@@ -177,6 +178,10 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .thumb{position:relative;width:112px;height:112px;border-radius:8px;overflow:hidden;background:var(--rule)}
 .thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .thumb .icon-btn{position:absolute;top:3px;right:3px;width:40px;height:40px;background:var(--surface);border-radius:8px}
+/* Kort med skrevet oppskrift: tekst og bilder side om side på brede skjermer */
+.card-view{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 28px;align-items:start}
+.card-view.solo{grid-template-columns:minmax(0,1fr)}
+.card-view h3:first-child{margin-top:8px}
 .viewer{display:grid;gap:14px}
 .viewer a{display:block}
 .viewer img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px}
@@ -190,7 +195,7 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .tile .icon-btn{position:absolute;top:6px;right:6px}
 .tile .t-open{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:52px 18px 16px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left}
 .tile .b-tags{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
-.tile.has-img .t-open{justify-content:flex-start;padding:3px 3px 16px}
+.tile.has-img .t-open,.tile.has-img a{justify-content:flex-start;padding:3px 3px 16px}
 .tile.has-img .t-img{display:block;width:100%;height:132px;object-fit:cover;border-radius:7px 7px 0 0;margin-bottom:10px;background:var(--rule)}
 .tile.has-img .b-title,.tile.has-img .b-host,.tile.has-img .b-tags{margin:0 15px}
 .tile.has-img .icon-btn{background:var(--surface);border-radius:8px}
@@ -198,7 +203,8 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 /* Oppsett */
 .block{padding:0 28px 28px;max-width:70ch}
 .block h2{font-size:28px;color:var(--accent);margin-bottom:10px}
-.block .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.block .btn-row{margin:12px 0}
 
 /* Mengder og husstand */
 .gear{display:none;order:2}
@@ -279,7 +285,9 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
 .s-head .icon-btn{color:var(--accent)}
 .s-body{flex:1;min-height:0;overflow:auto;padding:10px 24px 16px}
 .s-empty{padding:24px;flex:1;font-size:20px;color:var(--muted)}
-.s-foot{padding:14px 24px;border-top:2px solid var(--rule)}
+.s-foot{display:flex;flex-wrap:wrap;gap:10px;padding:14px 24px;border-top:2px solid var(--rule)}
+.tol-doc h3{margin:0 0 4px;font-size:22px;color:var(--accent)}
+.tol-doc .hint{margin:0 0 10px}
 .toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(560px,calc(100vw - 24px));pointer-events:none}
 .toast{background:var(--ink);color:var(--enamel);padding:14px 18px;border-radius:8px;font-weight:500}
 
@@ -294,6 +302,7 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
   .calc{grid-template-columns:minmax(0,1fr);padding-left:16px;padding-right:16px}
   .grid3{grid-template-columns:minmax(0,1fr)}
   .wide-only{display:none}
+  .card-view{grid-template-columns:minmax(0,1fr)}
   .tol form{grid-template-columns:minmax(0,1fr)}
   .narrow-only{display:inline-flex}
   .check.inrow{margin:0 0 12px}
@@ -352,7 +361,7 @@ dialog::backdrop{background:rgba(6,11,34,.6)}
 
 // ---------- Faste verdier ----------
 const KEY = 'kjokken.v1';
-const VERSION = 'Versjon 6, 29. desember 2026';
+const VERSION = 'Versjon 7, 29. desember 2026';
 const CATS = ['Frukt og grønt','Meieri og egg','Kjøtt','Fisk og sjømat','Brød og bakervarer','Tørrvarer og hermetikk','Frysevarer','Drikke','Husholdning','Annet'];
 const DAYS = ['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag'];
 const MONTHS = ['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
@@ -485,7 +494,7 @@ function newDish(o){
 }
 function blank(){
   return {v:2, recipes:[], menu:{}, shopping:[], no:[], yes:[], bookmarks:[], catMemory:{},
-    settings:{recipients:'', lastBackup:null, backupSnooze:null, theme:'auto', noLabel:'Allergier', adults:2, kids:[], factors:DEF_FACTORS.slice(), template:defTemplate(),
+    settings:{recipients:'', lastBackup:null, backupSnooze:null, theme:'auto', noLabel:'Allergier', noDoc:null, adults:2, kids:[], factors:DEF_FACTORS.slice(), template:defTemplate(),
       staples:DEF_STAPLES.map(text => ({id:uid(), text})),
       plan:{counts:Object.assign({}, DEF_COUNTS), weeks:2, free:true, roll:true, done:[], rules:[], bags:{}}}};
 }
@@ -517,14 +526,15 @@ function normalize(d){
   b.no = tol(d.no); b.yes = tol(d.yes);
   // Bokmerker er kort med én kilde: lenke, bilder eller PDF. Eldre bokmerker er lenker.
   b.bookmarks = arr(d.bookmarks).map(m => {
-    const kind = ['link', 'image', 'pdf'].includes(m.kind) ? m.kind : 'link', url = kind === 'link' ? safeUrl(str(m.url)) : '';
-    return {id:str(m.id) || uid(), title:str(m.title).trim() || (url ? host(url) : 'Uten navn'), tags:str(m.tags).trim(), kind, url, files:kind === 'link' ? [] : files(m.files), added:str(m.added)};
-  }).filter(m => m.kind === 'link' ? m.url : m.files.length);
+    const kind = ['link', 'image', 'pdf', 'text'].includes(m.kind) ? m.kind : 'link', url = kind === 'link' ? safeUrl(str(m.url)) : '';
+    return {id:str(m.id) || uid(), title:str(m.title).trim() || (url ? host(url) : 'Uten navn'), tags:str(m.tags).trim(), kind, url, files:kind === 'image' || kind === 'pdf' ? files(m.files) : [], cover:files([m.cover])[0] || null, added:str(m.added),
+      ingredients:str(m.ingredients), steps:str(m.steps), yieldN:Math.min(1000, num(m.yieldN, 0)), yieldU:str(m.yieldU).trim() || 'porsjoner'};
+  }).filter(m => m.kind === 'link' ? m.url : m.kind === 'text' ? m.ingredients.trim() || m.steps.trim() : m.files.length);
   // Lenker som før lå på retten, flyttes til et bokmerke som retten peker på.
   for (const r of b.recipes){
     if (r.url){
       let m = b.bookmarks.find(x => x.kind === 'link' && x.url === r.url);
-      if (!m){ m = {id:uid(), title:r.title, tags:'', kind:'link', url:r.url, files:[], added:''}; b.bookmarks.push(m); }
+      if (!m){ m = {id:uid(), title:r.title, tags:'', kind:'link', url:r.url, files:[], cover:null, added:'', ingredients:'', steps:'', yieldN:0, yieldU:'porsjoner'}; b.bookmarks.push(m); }
       if (!r.cardId) r.cardId = m.id;
     }
     delete r.url;
@@ -540,6 +550,7 @@ function normalize(d){
   st.backupSnooze = str(s.backupSnooze) || null;
   st.theme = ['auto', 'light', 'dark'].includes(s.theme) ? s.theme : 'auto';
   st.noLabel = str(s.noLabel).trim().slice(0, 24) || 'Allergier';
+  st.noDoc = files([s.noDoc])[0] || null;          // komplett liste som PDF, lagret på enheten
   st.adults = Math.min(30, Math.round(num(s.adults, 2)));
   st.kids = arr(s.kids).map(k => ({id:str(k.id) || uid(), year:Math.round(num(k.year, 0))})).filter(k => k.year >= 1900 && k.year <= 2200);
   if (Array.isArray(s.factors) && s.factors.length === BANDS.length) st.factors = s.factors.map((f, i) => Math.min(3, num(f, DEF_FACTORS[i])));
@@ -750,8 +761,15 @@ function recipeById(id){ return S.recipes.find(r => r.id === id) || null; }
 function scalesWithPeople(r){ return r.yieldN > 0 && /^porsjon/i.test(r.yieldU); }
 function hasText(r){ return !!(r.ingredients.trim() || r.steps.trim() || r.notes.trim()); }
 function hasRecipe(r){ return !!(r && (cardOf(r) || hasText(r))); }
+function cardText(m){ return !!(m && (m.ingredients.trim() || m.steps.trim())); }
+// Retten bruker sin egen tekst. Står den tom, brukes ingredienser og fremgangsmåte fra bokmerket den peker på.
+function withCard(r){
+  const c = cardOf(r);
+  if (!r || hasText(r) || !cardText(c)) return r;
+  return Object.assign({}, r, {ingredients:c.ingredients, steps:c.steps, yieldN:c.yieldN || r.yieldN, yieldU:c.yieldN ? c.yieldU : r.yieldU, fromCard:true});
+}
 // «Se oppskriften»: en skrevet oppskrift vises i appen. Ellers åpnes bokmerket retten peker på.
-function openDish(r, portions){ const card = cardOf(r); if (!hasText(r) && card) openCard(card); else showRecipe(r.id, portions); }
+function openDish(r, portions){ const card = cardOf(r); if (!hasText(withCard(r)) && card) openCard(card); else showRecipe(r.id, portions); }
 function tagsOf(r){ return r ? r.tags.toLowerCase().split(/[,;]+/).map(t => t.trim()).filter(Boolean) : []; }
 function menuItem(rid, text){ return {rid:rid || null, text:text || '', label:'', p:0, v:false, type:'', raw:''}; }
 // En dag har inntil tre retter. Den første er hovedretten.
@@ -952,9 +970,10 @@ function weekToShop(){
     const key = ymd(addDays(start, i)), m = mealOf(key);
     if (!m) continue;
     m.items.forEach((x, n) => {
-      if (!x.recipe || !lines(x.recipe.ingredients).length){ skipped++; return; }
+      const r = withCard(x.recipe);
+      if (!r || !lines(r.ingredients).length){ skipped++; return; }
       const want = itemPortions(m, n);
-      used++; added += addIngredients(x.recipe, key, scalesWithPeople(x.recipe) && want > 0 ? want / x.recipe.yieldN : 1);
+      used++; added += addIngredients(r, key, scalesWithPeople(r) && want > 0 ? want / r.yieldN : 1);
     });
   }
   if (!used && !skipped){ toast('Uka har ingen retter ennå.'); return; }
@@ -1329,7 +1348,7 @@ function dishMeta(r){
   if (r.tags) out.push(r.tags);
   const card = cardOf(r);
   if (card) out.push('Bokmerke: ' + cardSource(card));
-  const n = lines(r.ingredients).length;
+  const n = lines(withCard(r).ingredients).length;
   if (n) out.push(count(n, 'ingrediens', 'ingredienser'));
   return out;
 }
@@ -1388,7 +1407,7 @@ function quickAdd(){
 }
 // portions gis når oppskriften åpnes fra en dag i ukemenyen, der antallet er regnet ut for den dagen.
 function showRecipe(id, portions){
-  const r = recipeById(id);
+  const r = withCard(recipeById(id));
   if (!r) return;
   const ing = lines(r.ingredients), hp = householdPortions(), people = scalesWithPeople(r), card = cardOf(r);
   const step = people || !Number.isInteger(r.yieldN) ? 0.5 : 1;
@@ -1426,6 +1445,7 @@ function showRecipe(id, portions){
   if (ing.length && !r.yieldN) body.push(h('p', {class:'hint', text:'Legg inn hva oppskriften gir under «Endre», så kan mengdene regnes om.'}));
   if (r.steps.trim()) body.push(h('h3', {text:'Fremgangsmåte'}), h('div', {class:'r-text'}, lines(r.steps).map(l => h('p', {text:l}))));
   if (r.notes.trim()) body.push(h('h3', {text:'Notater'}), h('div', {class:'r-text'}, lines(r.notes).map(l => h('p', {text:l}))));
+  if (r.fromCard) body.push(h('p', {class:'hint', style:'margin-top:16px', text:'Ingredienser og fremgangsmåte er hentet fra bokmerket «' + card.title + '».'}));
   if (!ing.length) body.push(h('p', {class:'hint', style:'margin-top:16px', text:'Retten har ingen ingredienser. Legg dem inn under «Endre» hvis den skal fylle handlelisten.'}));
   d = modal({title:r.title, cls:'wide', body, actions:[
     h('button', {class:'btn', type:'button', onclick:() => { d.close(); editRecipe(r.id); }}, icon('edit'), 'Endre')
@@ -1487,7 +1507,7 @@ function editRecipe(id){
       field('Kategori', f.cat),
       dinner,
       field('Stikkord', f.tags, 'Valgfritt. For eksempel gryte, suppe eller ovnsrett, med komma mellom. Søket finner dem, og ukeplanen unngår samme stikkord to ganger i en uke.'),
-      field('Bokmerke med oppskriften', f.card, 'Valgfritt. Lenker, bilder og PDF-er legges inn under Bokmerker. «Se oppskriften» i ukemenyen åpner bokmerket.'),
+      field('Bokmerke med oppskriften', f.card, 'Valgfritt. Lenker, bilder, PDF-er og skrevne oppskrifter legges inn under Bokmerker. Har bokmerket ingredienser, brukes de til handleliste og omregning når feltene under står tomme.'),
       h('div', {class:'grid3'}, field('Oppskriften gir', f.yieldN, 'Valgfritt. For eksempel 4 eller 1.'), field('Enhet', f.yieldU, 'Porsjoner regnes om til husstanden. Brød, stk og annet ganges opp selv.')),
       field('Ingredienser', f.ingredients, 'Valgfritt. Én ingrediens per linje, med mengden først. Linjene blir varer i handlelisten.'),
       field('Fremgangsmåte', f.steps),
@@ -1601,7 +1621,34 @@ function tolItem(kind, t){
 function viewTol(view, tools){
   setTitle('Tåler');
   tools.append(h('button', {class:'btn', type:'button', onclick:() => shareBox('Del oversikten', 'Oversikt: tåler og tåler ikke', tolText())}, icon('share'), 'Del oversikten'));
-  view.append(h('div', {class:'tol'}, tolSection('no'), tolSection('yes')));
+  view.append(h('div', {class:'tol'}, tolSection('no'), tolDoc(), tolSection('yes')));
+}
+// Vedlegg: en komplett liste som PDF, i tillegg til listen som føres i appen. Åpnes fra panelet bak knappen øverst.
+function tolDoc(){
+  const st = S.settings, f = st.noDoc;
+  const input = h('input', {type:'file', id:'tol-doc', accept:'application/pdf,.pdf', hidden:true, onchange:async () => {
+    const x = input.files[0]; input.value = '';
+    if (!x) return;
+    if (isWord(x)){ toast(WORD_MSG); return; }
+    if (x.type !== 'application/pdf' && !/\.pdf$/i.test(x.name)){ toast('Velg en PDF-fil.'); return; }
+    if (x.size > 40 * 1048576){ toast('PDF-en er over 40 MB og er for stor for appen.'); return; }
+    const nf = {id:uid(), name:x.name || 'liste.pdf', type:'application/pdf', size:x.size};
+    try { await filePut(nf.id, x); } catch (e){ toast('Filen fikk ikke plass på enheten.'); return; }
+    const old = st.noDoc;
+    st.noDoc = nf; save();
+    if (old) dropFile(old.id);
+    render(); toast('Vedlegget er lagret på denne enheten.');
+  }});
+  return h('section', {class:'tol-doc'}, h('h3', {text:'Komplett liste som PDF'}),
+    h('p', {class:'hint', id:'tol-doc-info', text:f ? f.name + ', ' + fmtSize(f.size) + '. Åpnes fra panelet bak knappen øverst til høyre.' : 'Valgfritt vedlegg i tillegg til listen over. Det lagres bare på denne enheten og åpnes fra panelet bak knappen øverst til høyre.'}),
+    h('div', {class:'btn-row'},
+      f ? h('button', {class:'btn', type:'button', onclick:() => openPdfFile(st.noLabel, f)}, icon('ext'), 'Åpne') : null,
+      h('button', {class:'btn', type:'button', onclick:() => input.click()}, f ? 'Bytt PDF' : 'Velg PDF'),
+      f ? h('button', {class:'btn danger', type:'button', onclick:async () => {
+        if (!await confirmBox('Fjerne vedlegget?', '«' + f.name + '» fjernes fra denne enheten.', 'Fjern vedlegget')) return;
+        st.noDoc = null; save(); dropFile(f.id); render(); toast('Vedlegget er fjernet.');
+      }}, 'Fjern') : null),
+    input);
 }
 function tolSection(kind){
   const name = h('input', {type:'text', id:'tol-' + kind, placeholder:'Matvare eller ingrediens', autocomplete:'off', 'aria-label':'Matvare eller ingrediens'});
@@ -1681,7 +1728,9 @@ function openNoPanel(){
   const body = cols ? h('div', {class:'s-body'}, cols) : h('p', {class:'s-empty', text:'Listen er tom. Legg inn det som ikke tåles under «Tåler».'});
   d.append(h('header', {class:'s-head'}, h('h2', {text:label}), h('button', {class:'icon-btn', type:'button', 'aria-label':'Lukk', onclick:() => d.close()}, icon('x'))),
     body,
-    h('footer', {class:'s-foot'}, h('button', {class:'btn', type:'button', onclick:() => { d.close(); location.hash = '#taler'; }}, icon('edit'), 'Endre listen')));
+    h('footer', {class:'s-foot'},
+      S.settings.noDoc ? h('button', {class:'btn primary', type:'button', onclick:() => openPdfFile(label, S.settings.noDoc)}, icon('ext'), 'Åpne komplett liste') : null,
+      h('button', {class:'btn', type:'button', onclick:() => { d.close(); location.hash = '#taler'; }}, icon('edit'), 'Endre listen')));
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
   d.addEventListener('close', () => d.remove());
   document.body.append(d);
@@ -1772,6 +1821,7 @@ function imagePicker(initial, max, err, hint){
     err.textContent = '';
     if (fs.some(isWord)){ err.textContent = WORD_MSG; return; }
     busy = true; draw();
+    if (max === 1){ fs = fs.slice(0, 1); files = []; }        // ett bilde: det nye erstatter det gamle
     for (const f of fs){
       if (files.length >= max){ err.textContent = 'Det er plass til inntil ' + max + ' bilder her.'; break; }
       try {
@@ -1782,7 +1832,7 @@ function imagePicker(initial, max, err, hint){
     busy = false; draw();
   };
   const input = attrs => { const i = h('input', Object.assign({type:'file', accept:'image/*', hidden:true, onchange:async () => { const fs = Array.from(i.files); i.value = ''; if (fs.length) await add(fs); }}, attrs)); return i; };
-  const camera = input({class:'pick-camera', capture:'environment'}), images = input({class:'pick-images', multiple:true});
+  const camera = input({class:'pick-camera', capture:'environment'}), images = input(max === 1 ? {class:'pick-images'} : {class:'pick-images', multiple:true});
   const draw = () => box.replaceChildren(
     h('div', {class:'thumbs'}, files.map(f => {
       const img = h('img', {alt:f.name});
@@ -1790,7 +1840,7 @@ function imagePicker(initial, max, err, hint){
       return h('div', {class:'thumb'}, img, h('button', {class:'icon-btn', type:'button', 'aria-label':'Fjern bildet ' + f.name, onclick:() => { files = files.filter(x => x !== f); draw(); }}, icon('x')));
     })),
     h('div', {class:'btn-row'}, h('button', {class:'btn', type:'button', disabled:busy, onclick:() => camera.click()}, 'Ta bilde'),
-      h('button', {class:'btn', type:'button', disabled:busy, onclick:() => images.click()}, 'Velg bilder')),
+      h('button', {class:'btn', type:'button', disabled:busy, onclick:() => images.click()}, max === 1 ? 'Velg bilde' : 'Velg bilder')),
     h('p', {class:'hint', text:busy ? 'Leser bildene …' : hint}), camera, images);
   draw();
   return {el:box, files:() => files, busy:() => busy, clear:() => { files = []; draw(); }, release:() => { for (const f of files) if (f.preview) URL.revokeObjectURL(f.preview); }};
@@ -1800,31 +1850,35 @@ async function commitFiles(now, before){
   for (const f of now) if (f.blob){ await filePut(f.id, f.blob); if (f.thumb) await filePut(f.id + '.t', f.thumb); }
   return {list:now.map(f => ({id:f.id, name:f.name, type:f.type, size:f.size})), gone:before.filter(f => !now.some(x => x.id === f.id))};
 }
-// Viser bilder i appen. Et trykk på bildet åpner det i full størrelse.
-async function viewImages(title, files, top, actions){
-  const urls = [], body = h('div', {class:'viewer'});
+// Bygger bildene til visning. Et trykk på bildet åpner det i full størrelse.
+async function imageNodes(title, files){
+  const urls = [], el = h('div', {class:'viewer'});
   for (const f of files){
     const blob = await fileGet(f.id);
-    if (!blob){ body.append(h('p', {class:'hint', text:'Et bilde mangler på denne enheten.'})); continue; }
+    if (!blob){ el.append(h('p', {class:'hint', text:'Et bilde mangler på denne enheten.'})); continue; }
     const u = URL.createObjectURL(blob); urls.push(u);
-    body.append(h('a', {href:u, target:'_blank', rel:'noopener', 'aria-label':'Åpne bildet i full størrelse'}, h('img', {src:u, alt:title})));
+    el.append(h('a', {href:u, target:'_blank', rel:'noopener', 'aria-label':'Åpne bildet i full størrelse'}, h('img', {src:u, alt:title})));
   }
-  if (urls.length) body.append(h('p', {class:'hint', text:'Trykk på et bilde for å åpne det i full størrelse.'}));
-  return modal({title, cls:'wide', body:[top || null, body], actions:actions || [], onClose:() => urls.forEach(u => URL.revokeObjectURL(u))});
+  if (urls.length) el.append(h('p', {class:'hint', text:'Trykk på et bilde for å åpne det i full størrelse.'}));
+  return {el, release:() => urls.forEach(u => URL.revokeObjectURL(u))};
+}
+async function viewImages(title, files, top, actions){
+  const pics = await imageNodes(title, files);
+  return modal({title, cls:'wide', body:[top || null, pics.el], actions:actions || [], onClose:pics.release});
 }
 // Alle filer appen holder rede på, til sikkerhetskopien.
-function allFiles(d){ return d.bookmarks.concat(d.no, d.yes).reduce((a, x) => a.concat(x.files || []), []); }
+function allFiles(d){ return d.bookmarks.concat(d.no, d.yes).reduce((a, x) => a.concat(x.files || [], x.cover ? [x.cover] : []), d.settings.noDoc ? [d.settings.noDoc] : []); }
 
 // ---------- Bokmerker: oppskriftskort med lenke, bilde eller PDF ----------
 let mQuery = '';
 function cardById(id){ return id ? S.bookmarks.find(m => m.id === id) || null : null; }
 function cardOf(r){ return r ? cardById(r.cardId) : null; }
-function cardSource(m){ return m.kind === 'link' ? host(m.url) : m.kind === 'pdf' ? 'PDF' : count(m.files.length, 'bilde', 'bilder'); }
+function cardSource(m){ return m.kind === 'link' ? host(m.url) : m.kind === 'pdf' ? 'PDF' : m.kind === 'text' ? 'Skrevet' : count(m.files.length, 'bilde', 'bilder'); }
 function viewMarks(view, tools){
   setTitle('Bokmerker');
   tools.append(h('button', {class:'btn primary', type:'button', onclick:() => editMark(null)}, icon('plus'), 'Nytt bokmerke'));
   if (!S.bookmarks.length){
-    view.append(h('p', {class:'empty-state', text:'Ingen bokmerker ennå. Legg inn oppskriftene dere bruker: en lenke til en nettside, et bilde av en bokside eller en PDF. Hvert bokmerke blir et kort som åpnes med ett trykk.'}));
+    view.append(h('p', {class:'empty-state', text:'Ingen bokmerker ennå. Legg inn oppskriftene dere bruker: en lenke til en nettside, et bilde av en bokside, en PDF eller en oppskrift dere skriver inn. Hvert bokmerke blir et kort som åpnes med ett trykk.'}));
     return;
   }
   const grid = h('div', {class:'tiles'});
@@ -1840,33 +1894,58 @@ function viewMarks(view, tools){
 }
 function tile(m){
   const text = [h('span', {class:'b-title', text:m.title}), h('span', {class:'b-host', text:cardSource(m)}), m.tags ? h('span', {class:'b-tags', text:m.tags}) : null];
-  const main = m.kind === 'link'
+  const main = m.kind === 'link' && !cardText(m)
     ? h('a', {href:m.url, target:'_blank', rel:'noopener noreferrer'}, text)
     : h('button', {class:'t-open', type:'button', onclick:() => openCard(m)}, text);
-  if (m.kind === 'image' && m.files[0]){
+  const pic = m.cover || (m.kind === 'image' ? m.files[0] : null);
+  if (pic){
     const img = h('img', {class:'t-img', alt:''});
     main.prepend(img);
-    thumbUrl(m.files[0].id).then(u => { if (u) img.src = u; else img.remove(); });
+    thumbUrl(pic.id).then(u => { if (u) img.src = u; else img.remove(); });
   }
-  return h('div', {class:'tile' + (m.kind === 'image' ? ' has-img' : '')}, main,
+  return h('div', {class:'tile' + (pic ? ' has-img' : '')}, main,
     h('button', {class:'icon-btn', type:'button', 'aria-label':'Endre ' + m.title, onclick:() => editMark(m.id)}, icon('edit')));
 }
-// Åpner kilden bak et kort. Lenker åpnes i ny fane, bilder vises i appen, og PDF-er åpnes i enhetens PDF-visning.
+// Åpner et kort. Har det skrevet tekst, vises teksten i appen sammen med kilden. Ellers åpnes kilden direkte:
+// lenker i ny fane, bilder i appen og PDF-er i enhetens PDF-visning.
 async function openCard(m){
+  if (cardText(m)) return viewCard(m);
   if (m.kind === 'link'){ window.open(m.url, '_blank', 'noopener'); return; }
-  if (m.kind === 'pdf'){
-    const f = m.files[0], blob = f ? await fileGet(f.id) : null;
-    if (!blob){ toast('Filen til «' + m.title + '» finnes ikke på denne enheten. Legg den inn på nytt under Bokmerker.'); return; }
-    const url = URL.createObjectURL(blob);
-    setTimeout(() => URL.revokeObjectURL(url), 600000);
-    if (window.open(url, '_blank')) return;
-    // Nettleseren slapp ikke vinduet gjennom: vis en vanlig lenke i stedet.
-    modal({title:m.title, body:[h('p', {text:(f.name || 'PDF') + ', ' + fmtSize(f.size)}),
-      h('div', {class:'btn-row'}, h('a', {class:'btn primary', href:url, target:'_blank', rel:'noopener'}, icon('ext'), 'Åpne PDF-en'),
-        h('a', {class:'btn', href:url, download:f.name || m.title + '.pdf'}, 'Last ned'))]});
-    return;
-  }
+  if (m.kind === 'pdf') return openPdf(m);
   viewImages(m.title, m.files, m.tags ? h('p', {class:'hint', text:m.tags}) : null);
+}
+function openPdf(m){ return openPdfFile(m.title, m.files[0]); }
+async function openPdfFile(title, f){
+  const m = {title}, blob = f ? await fileGet(f.id) : null;
+  if (!blob){ toast('Filen til «' + title + '» finnes ikke på denne enheten. Legg den inn på nytt.'); return; }
+  const url = URL.createObjectURL(blob);
+  setTimeout(() => URL.revokeObjectURL(url), 600000);
+  if (window.open(url, '_blank')) return;
+  // Nettleseren slapp ikke vinduet gjennom: vis en vanlig lenke i stedet.
+  modal({title:m.title, body:[h('p', {text:(f.name || 'PDF') + ', ' + fmtSize(f.size)}),
+    h('div', {class:'btn-row'}, h('a', {class:'btn primary', href:url, target:'_blank', rel:'noopener'}, icon('ext'), 'Åpne PDF-en'),
+      h('a', {class:'btn', href:url, download:f.name || m.title + '.pdf'}, 'Last ned'))]});
+}
+// Kort med skrevet oppskrift: teksten kan leses uten å zoome, med bildene ved siden av.
+async function viewCard(m){
+  const shown = m.kind === 'image' ? m.files : m.cover ? [m.cover] : [];
+  const ing = lines(m.ingredients), pics = shown.length ? await imageNodes(m.title, shown) : null;
+  let d;
+  const text = h('div', {class:'c-text'},
+    ing.length ? [h('h3', {text:'Ingredienser' + (m.yieldN ? ' til ' + yieldText(m, m.yieldN) : '')}), h('ul', {class:'r-ingr'}, ing.map(l => h('li', {text:l})))] : null,
+    m.steps.trim() ? [h('h3', {text:'Fremgangsmåte'}), h('div', {class:'r-text'}, lines(m.steps).map(l => h('p', {text:l})))] : null);
+  d = modal({title:m.title, cls:'wide', body:[
+    h('div', {class:'r-actions'},
+      m.kind === 'link' ? h('a', {class:'btn primary', href:m.url, target:'_blank', rel:'noopener noreferrer'}, icon('ext'), 'Åpne nettsiden') : null,
+      m.kind === 'pdf' ? h('button', {class:'btn primary', type:'button', onclick:() => openPdf(m)}, icon('ext'), 'Åpne PDF-en') : null,
+      ing.length ? h('button', {class:'btn', type:'button', onclick:() => {
+        const n = addIngredients({id:m.id, title:m.title, ingredients:m.ingredients}, 'bokmerke', 1); save(); render();
+        toast(n ? 'La til ' + count(n, 'vare', 'varer') + ' i handlelisten.' : 'Ingrediensene ligger allerede i handlelisten.');
+      }}, icon('basket'), 'Legg ingrediensene i handlelisten') : null),
+    h('p', {class:'hint', text:[cardSource(m), m.tags].filter(Boolean).join(', ')}),
+    h('div', {class:'card-view' + (pics ? '' : ' solo')}, text, pics ? pics.el : null)],
+    actions:[h('button', {class:'btn', type:'button', onclick:() => { d.close(); editMark(m.id); }}, icon('edit'), 'Endre')],
+    onClose:() => { if (pics) pics.release(); }});
 }
 function editMark(id, after){
   const m = id ? cardById(id) : null;
@@ -1875,8 +1954,14 @@ function editMark(id, after){
   const title = h('input', {type:'text', id:'m-title', value:m ? m.title : '', autocomplete:'off'});
   const tags = h('input', {type:'text', id:'m-tags', value:m ? m.tags : '', placeholder:'kylling, gryte, hverdag', autocomplete:'off', autocapitalize:'none'});
   const url = h('input', {type:'url', id:'m-url', value:m && m.kind === 'link' ? m.url : '', placeholder:'matprat.no', autocomplete:'off', inputmode:'url'});
-  const err = h('p', {class:'err', role:'alert'}), src = h('div'), seg = h('div', {class:'seg', role:'group', 'aria-label':'Kilde'});
+  const ingr = h('textarea', {rows:'6', id:'m-ingr', value:m ? m.ingredients : '', placeholder:'400 g torskefilet\n3 dl melk'});
+  const steps = h('textarea', {rows:'6', id:'m-steps', value:m ? m.steps : ''});
+  const yN = h('input', {type:'text', class:'num', id:'m-yield', value:m && m.yieldN ? fmtNum(m.yieldN) : '', inputmode:'decimal', autocomplete:'off'});
+  const yU = h('input', {type:'text', id:'m-unit', value:m ? m.yieldU : 'porsjoner', placeholder:'porsjoner, brød, stk', autocomplete:'off', autocapitalize:'none'});
+  const err = h('p', {class:'err', role:'alert'}), src = h('div', {id:'m-src'}), seg = h('div', {class:'seg', role:'group', 'aria-label':'Kilde'});
   const pics = imagePicker(m && m.kind === 'image' ? m.files : [], 8, err, 'Bildene krympes og lagres på denne enheten. De tas med i sikkerhetskopien.');
+  const cover = imagePicker(m && m.cover ? [m.cover] : [], 1, err, 'Valgfritt. Vises på kortet i oversikten, for eksempel et bilde av retten.');
+  const coverBox = h('div', {class:'field', id:'m-cover'}, h('span', {class:'lbl', text:'Forsidebilde'}), cover.el);
   const pdf = h('input', {type:'file', id:'m-pdf', accept:'application/pdf,.pdf', hidden:true, onchange:() => {
     const f = pdf.files[0]; pdf.value = ''; err.textContent = '';
     if (!f) return;
@@ -1888,38 +1973,47 @@ function editMark(id, after){
     drawSrc();
   }});
   const drawSrc = () => {
-    seg.replaceChildren(...[['link', 'Lenke'], ['image', 'Bilde'], ['pdf', 'PDF']].map(([k, label]) =>
-      h('button', {type:'button', 'aria-pressed':String(kind === k), disabled:!!m && k !== kind, onclick:() => { if (kind !== k){ kind = k; err.textContent = ''; drawSrc(); } }}, label)));
+    seg.replaceChildren(...[['link', 'Lenke'], ['image', 'Bilde'], ['pdf', 'PDF'], ['text', 'Bare tekst']].map(([k, label]) =>
+      h('button', {type:'button', 'aria-pressed':String(kind === k), onclick:() => { if (kind !== k){ kind = k; err.textContent = ''; drawSrc(); } }}, label)));
     src.replaceChildren();
+    coverBox.hidden = kind === 'image';          // med bilder som kilde er det første bildet forsiden
     if (kind === 'link') src.append(field('Adresse', url));
     else if (kind === 'image') src.append(pics.el);
+    else if (kind === 'text') src.append(h('p', {class:'hint', text:'Uten lenke, bilde eller PDF. Skriv oppskriften i feltene under.'}));
     else src.append(doc[0] ? h('p', {id:'m-file', text:doc[0].name + ', ' + fmtSize(doc[0].size)}) : null,
       h('div', {class:'btn-row'}, h('button', {class:'btn', type:'button', onclick:() => pdf.click()}, doc[0] ? 'Bytt PDF' : 'Velg PDF')),
       h('p', {class:'hint', text:'PDF-en lagres på denne enheten og åpnes i enhetens PDF-visning. Word-filer må lagres som PDF først.'}));
   };
   drawSrc();
   const doSave = async () => {
-    if (busy || pics.busy()) return;
+    if (busy || pics.busy() || cover.busy()) return;
     const files = kind === 'image' ? pics.files() : kind === 'pdf' ? doc : [];
+    const written = {ingredients:ingr.value.trim(), steps:steps.value.trim(), yieldN:0, yieldU:yU.value.trim() || 'porsjoner'};
+    if (yN.value.trim()){
+      written.yieldN = parseNum(yN.value);
+      if (!(written.yieldN > 0 && written.yieldN <= 1000)){ err.textContent = 'Antallet oppskriften gir, må være et tall større enn 0.'; yN.focus(); return; }
+    }
     let data;
     if (kind === 'link'){
       const u = safeUrl(url.value);
       if (!u){ err.textContent = 'Skriv inn en gyldig nettadresse, for eksempel matprat.no.'; url.focus(); return; }
       data = {title:title.value.trim() || host(u), url:u};
     } else {
-      if (!files.length){ err.textContent = kind === 'image' ? 'Legg til minst ett bilde.' : 'Velg en PDF-fil.'; return; }
+      if (kind === 'text' && !written.ingredients && !written.steps){ err.textContent = 'Skriv inn ingredienser eller fremgangsmåte.'; ingr.focus(); return; }
+      if (kind !== 'text' && !files.length){ err.textContent = kind === 'image' ? 'Legg til minst ett bilde.' : 'Velg en PDF-fil.'; return; }
       if (!title.value.trim()){ err.textContent = 'Gi bokmerket et navn, så er det lett å finne igjen.'; title.focus(); return; }
       data = {title:title.value.trim(), url:''};
     }
     busy = true;
     let done;
-    try { done = await commitFiles(files, m ? m.files : []); }
+    let front;
+    try { done = await commitFiles(files, m ? m.files : []); front = await commitFiles(kind === 'image' ? [] : cover.files(), m && m.cover ? [m.cover] : []); }
     catch (e){ busy = false; err.textContent = 'Filen fikk ikke plass på enheten. Rydd plass, eller bruk færre og mindre filer.'; return; }
-    Object.assign(data, {tags:tags.value.trim(), kind, files:done.list});
+    Object.assign(data, written, {tags:tags.value.trim(), kind, files:done.list, cover:front.list[0] || null});
     let card = m;
     if (m) Object.assign(m, data); else { card = Object.assign({id:uid(), added:new Date().toISOString()}, data); S.bookmarks.push(card); }
     if (!save()){ busy = false; return; }
-    for (const f of done.gone) dropFile(f.id);
+    for (const f of done.gone.concat(front.gone)) dropFile(f.id);
     d.close(); render();
     toast('Bokmerket er lagret.');
     if (after) after(card);
@@ -1928,16 +2022,22 @@ function editMark(id, after){
   d = modal({
     title:m ? 'Endre bokmerke' : 'Nytt bokmerke', cls:'wide',
     body:[h('form', {onsubmit:e => { e.preventDefault(); doSave(); }},
-      field('Navn', title, kind === 'link' ? 'Valgfritt for lenker. Uten navn brukes nettstedets adresse.' : null),
+      field('Navn', title, 'For lenker kan navnet stå tomt. Da brukes nettstedets adresse.'),
       field('Stikkord', tags, 'Valgfritt. Søket ser i navn og stikkord.'),
-      h('div', {class:'field'}, h('span', {class:'lbl', text:'Kilde'}), seg), src, err, pdf),
+      h('div', {class:'field'}, h('span', {class:'lbl', text:'Kilde'}), seg), src, coverBox,
+      h('h3', {text:'Skrevet oppskrift'}),
+      h('p', {class:'hint', style:'margin:0 0 12px', text:'Valgfritt. Da kan oppskriften leses uten å zoome i et bilde, og ingrediensene kan legges i handlelisten.'}),
+      field('Ingredienser', ingr, 'Én ingrediens per linje, med mengden først.'),
+      field('Fremgangsmåte', steps),
+      h('div', {class:'grid3'}, field('Oppskriften gir', yN, 'Valgfritt. For eksempel 4.'), field('Enhet', yU)),
+      err, pdf),
       m ? h('p', {class:'hint', text:used.length ? 'Brukes av ' + used.map(r => r.title).join(', ') + '.' : 'Ingen rett peker på dette bokmerket ennå.'}) : null],
     actions:[
       m ? h('button', {class:'btn danger left', type:'button', onclick:async () => {
-        if (!await confirmBox('Slette bokmerket?', '«' + m.title + '» fjernes' + (m.files.length ? ', sammen med filene som hører til' : '') + '.', 'Slett bokmerket')) return;
+        if (!await confirmBox('Slette bokmerket?', '«' + m.title + '» fjernes' + (m.files.length || m.cover ? ', sammen med filene som hører til' : '') + '.', 'Slett bokmerket')) return;
         for (const r of S.recipes) if (r.cardId === m.id) r.cardId = '';
         S.bookmarks = S.bookmarks.filter(x => x !== m); save();
-        for (const f of m.files) dropFile(f.id);
+        for (const f of m.files.concat(m.cover ? [m.cover] : [])) dropFile(f.id);
         d.close(); render(); toast('Bokmerket er slettet.');
       }}, 'Slett bokmerket') : null,
       m && !used.length ? h('button', {class:'btn', type:'button', onclick:() => {
@@ -1946,7 +2046,7 @@ function editMark(id, after){
       h('button', {class:'btn', type:'button', onclick:() => d.close()}, 'Avbryt'),
       h('button', {class:'btn primary', type:'button', onclick:doSave}, 'Lagre bokmerket')
     ],
-    onClose:() => pics.release()
+    onClose:() => { pics.release(); cover.release(); }
   });
 }
 
@@ -2216,7 +2316,7 @@ async function importDishes(p){
     const link = safeUrl(txt(x.url));
     if (link){
       let m = S.bookmarks.find(b => b.kind === 'link' && b.url === link);
-      if (!m){ m = {id:uid(), title:txt(x.title), tags:'', kind:'link', url:link, files:[], added:new Date().toISOString()}; S.bookmarks.push(m); }
+      if (!m){ m = {id:uid(), title:txt(x.title), tags:'', kind:'link', url:link, files:[], cover:null, added:new Date().toISOString(), ingredients:'', steps:'', yieldN:0, yieldU:'porsjoner'}; S.bookmarks.push(m); }
       S.recipes[S.recipes.length - 1].cardId = m.id;
     }
   }

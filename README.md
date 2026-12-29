@@ -30,12 +30,14 @@ Under Oppskrifter ligger alle retter. En rett trenger bare et navn. Ingredienser
 
 ## Bokmerker
 
-Hvert bokmerke er et kort med navn, stikkord og én kilde: en lenke til en nettside, ett eller flere bilder, eller en PDF. Bilder kan tas rett med kameraet, for eksempel av en bokside. Søket ser i navn og stikkord.
+Hvert bokmerke er et kort med navn, stikkord og en kilde: en lenke til en nettside, ett eller flere bilder, en PDF eller bare tekst. Bilder kan tas rett med kameraet, for eksempel av en bokside. Søket ser i navn og stikkord.
 
 - Lenker åpnes i en ny fane, bilder vises i appen, og PDF-er åpnes i enhetens PDF-visning.
+- Alle bokmerker kan få et forsidebilde som vises på kortet i oversikten, også lenker og PDF-er.
+- Ingredienser og fremgangsmåte kan skrives inn på bokmerket. Da vises teksten ved siden av bildet, så oppskriften kan leses uten å zoome.
 - Word-filer kan ikke vises. Lagre dokumentet som PDF, eller ta et bilde av siden.
 - En rett kan peke på et bokmerke. Da åpner «Se oppskriften» i ukemenyen bokmerket.
-- Bare ingredienser som er skrevet inn på retten, kan fylle handlelisten og regnes om til husstanden.
+- Ingredienser som er skrevet inn, på retten eller på bokmerket den peker på, fyller handlelisten og regnes om til husstanden. Rettens egne ingredienser går foran.
 - Bilder og PDF-er lagres på enheten og tas med i sikkerhetskopien.
 
 ## Ukeplan
@@ -78,7 +80,7 @@ En rettefil er en JSON-fil som legger til retter, dagregler og faste varer uten 
 
 ## Tåler og tåler ikke
 
-Varene sorteres på varegruppe og ligger i kolonner. En vare kan ha bilder, for eksempel av pakken i butikken. Knappen øverst til høyre åpner listen over det som ikke tåles, og teksten på knappen velges under Oppsett.
+Varene sorteres på varegruppe og ligger i kolonner. En vare kan ha bilder, for eksempel av pakken i butikken. Knappen øverst til høyre åpner listen over det som ikke tåles, og teksten på knappen velges under Oppsett. En komplett liste kan i tillegg legges inn som PDF-vedlegg og åpnes fra samme panel.
 
 ## Mengder og husstand
 
