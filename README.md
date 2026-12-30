@@ -53,6 +53,7 @@ Under Oppsett velges hvor mange dager i uka som skal være kjøtt, kylling og fi
 - «Tøm uka» fjerner rettene fra i dag og ut uka, etter to bekreftelser. Dager som er passert, står igjen som historikk, og uka blir stående tom til den planlegges på nytt.
 - Retter dere har valgt selv, og dager som er passert, røres aldri av planleggeren.
 - Trykk på en dag for å bytte rett. Dager med dagregler viser de andre rettene for dagen som forslag.
+- Søket på en dag ser i retter og bokmerker, på navn, stikkord og råvare. Et bokmerke som velges, lagres som en rett i rettebanken og peker på bokmerket. Uten type teller den ikke som kjøtt, kylling eller fisk, og trekkes ikke av ukeplanen. Sett type på retten under Oppskrifter hvis den skal med.
 - Teksten på dagens rett kan endres for den ene dagen, for eksempel fra Pai til Skinkepai.
 - En dag kan ha inntil tre retter, hver med sitt antall porsjoner.
 - Planen unngår samme rett og samme råvare to ganger i en uke, og lar retter gå på omgang.
@@ -97,7 +98,7 @@ Mengdene regnes ut fra husstanden under Oppsett: antall voksne og fødselsår fo
 
 ## Hold skjermen på
 
-Knappen «Skjerm på» holder skjermen tent i 1, 3 eller 5 timer. Den virker bare mens appen vises på skjermen, og krever en nettleser som støtter skjermlås, for eksempel Chrome på Android.
+Knappen «Skjerm på» holder skjermen tent i 1, 3, 5, 12 eller 24 timer, eller et eget antall timer under «Velg selv» (1 til 48). Den virker bare mens appen vises på skjermen, og krever en nettleser som støtter skjermlås, for eksempel Chrome på Android.
 
 ## Utseende og hvilevisning
 
