@@ -26,6 +26,9 @@ Under Oppskrifter ligger alle retter. En rett trenger bare et navn. Ingredienser
 - Stikkord beskriver formen på retten, for eksempel gryte, suppe eller ovnsrett. Søket finner dem, og ukeplanen unngår samme stikkord to ganger i en uke.
 - «Oppskriften gir» er et antall og en enhet, for eksempel 4 porsjoner eller 1 brød. Porsjoner regnes om til husstanden. Andre enheter ganges opp med knappene ×2 og ×3 eller med pluss og minus, og hele ganger gir nøyaktige mengder.
 - En middag kan ha en fast variant, en annen rett som alltid følger med som rett nummer to.
+- En middag kan ha en sesong, fra en måned til en annen. Utenfor sesongen trekkes den ikke av ukeplanen, men den kan fortsatt velges for hånd.
+- En middag kan merkes som favoritt eller «ikke igjen», på retten eller med tommel opp og ned på dager som er passert i ukemenyen. Favoritter kommer litt oftere. Retter merket «ikke igjen» trekkes ikke av ukeplanen.
+- En middag kan merkes «må tines». Da minner appen om å ta den opp av fryseren fra klokka 12 dagen før, og fram til klokka 17 samme dag. «Gjort» fjerner påminnelsen.
 - «Legg inn flere» er for å skrive inn mange retter raskt.
 
 ## Bokmerker
@@ -58,6 +61,10 @@ Under Oppsett velges hvor mange dager i uka som skal være kjøtt, kylling og fi
 
 Varene sorteres i kategorier, og på brede skjermer ligger kategoriene side om side i kolonner. Kategorien gjettes ut fra navnet og kan endres med blyanten. Appen husker valget til neste gang.
 
+- Like varer vises som én rad med summen, for eksempel 2 løk og 1 løk som 3 løk. Gram og kilo, og desiliter og liter, regnes sammen. Blyanten på en slik rad viser varene den består av.
+- «QR-kode til telefonen» viser en kode som telefonens kamera kan lese. Listen åpnes da i appen på telefonen, klar til å krysse av. Listen ligger i selve koden, etter `#` i adressen, og sendes ikke til noen server. Telefonen får en kopi: det som krysses av der, krysses ikke av på brettet.
+- «Send som tekst» deler listen som vanlig tekst, for eksempel i en melding.
+
 ## Historikk
 
 «Historikk» i ukemenyen viser dato og middagsrett bakover i tid. Listen kan lastes ned som en fil som åpnes i Excel, eller deles som tekst.
@@ -82,6 +89,8 @@ En rettefil er en JSON-fil som legger til retter, dagregler og faste varer uten 
 
 Varene sorteres på varegruppe og ligger i kolonner. En vare kan ha bilder, for eksempel av pakken i butikken. Knappen øverst til høyre åpner listen over det som ikke tåles, og teksten på knappen velges under Oppsett. En komplett liste kan i tillegg legges inn som PDF-vedlegg og åpnes fra samme panel.
 
+Ingredienser i oppskrifter og bokmerker som står på listen over det som ikke tåles, får et lite merke med navnet fra listen. Det kommer ingen varsler. Merkingen sammenligner bare ord: den kan både overse noe og merke noe som ligner, så den erstatter ikke å lese ingredienslisten. Står noe mer presist på listen over det som tåles, merkes linjen ikke. Merkingen kan slås av under Oppsett.
+
 ## Mengder og husstand
 
 Mengdene regnes ut fra husstanden under Oppsett: antall voksne og fødselsår for barn. Aldersfaktorene bygger på Helsedirektoratets referanseverdier for energibehov, og alle tall kan endres i appen.
@@ -90,13 +99,22 @@ Mengdene regnes ut fra husstanden under Oppsett: antall voksne og fødselsår fo
 
 Knappen «Skjerm på» holder skjermen tent i 1, 3 eller 5 timer. Den virker bare mens appen vises på skjermen, og krever en nettleser som støtter skjermlås, for eksempel Chrome på Android.
 
-## Utseende
+## Utseende og hvilevisning
 
 Under Oppsett velges lyst eller mørkt utseende, eller automatisk etter innstillingen på enheten.
+
+Når et brett har stått urørt i 2, 5 eller 15 minutter, vises klokka og middagen i dag og i morgen på en rolig flate. Et trykk på skjermen tar deg tilbake. Hvilevisningen vises ikke på telefon, og kan slås av under Oppsett. Den holder ikke skjermen tent selv. Bruk «Skjerm på» til det.
 
 ## Sikkerhetskopi
 
 Under Oppsett kan innholdet lastes ned som en fil og hentes inn igjen, også på en annen enhet. Filen tar med bilder og PDF-er. Slettes nettleserdataene på brettet, forsvinner innholdet. Appen minner om sikkerhetskopi når det er gått mer enn 30 dager siden sist.
+
+### Daglig kopi
+
+- Appen tar selv vare på innholdet slik det var første gang den ble brukt hver dag, sju dager tilbake. «Gå tilbake til en tidligere dag» under Oppsett setter innholdet tilbake, og det kan angres. Disse kopiene har ikke med bilder og PDF-er som er slettet etterpå.
+- «Velg mappe» lar appen skrive en fullstendig sikkerhetskopi til en mappe på enheten, én fil per dag innholdet er endret, mens appen er åpen. De sju siste filene beholdes, og andre filer i mappen røres ikke. Det krever en nettleser som kan skrive til mapper, for eksempel Chrome 132 eller nyere på Android. Noen nettlesere ber om tilgang til mappen på nytt etter en omstart. Da sier appen fra, og «Gi tilgang» er nok.
+- Begge deler ligger på samme enhet som appen. De hjelper mot feil og sletting, ikke mot at enheten går i stykker eller blir borte. Last ned en sikkerhetskopi og legg den et annet sted av og til.
+- Sikkerhetskopier inneholder alt som er lagt inn, også bilder og PDF-vedlegg. Oppbevar dem deretter.
 
 ## Oppdatere appen
 
@@ -108,4 +126,4 @@ Last opp nye versjoner av filene til repoet. Brettet henter den nye versjonen ne
 - `manifest.webmanifest`, `sw.js` – gjør at appen kan installeres og åpnes uten nett
 - `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` – appikon
 
-Skriftene Barlow og Barlow Condensed er lisensiert under SIL Open Font License 1.1.
+Skriftene Barlow og Barlow Condensed er lisensiert under SIL Open Font License 1.1. QR-koden lages med qrcode-generator av Kazuhiko Arase, under MIT-lisensen. Lisensteksten står i `index.html`.
