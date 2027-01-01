@@ -65,6 +65,19 @@ Varene sorteres i kategorier, og på brede skjermer ligger kategoriene side om s
 - Like varer vises som én rad med summen, for eksempel 2 løk og 1 løk som 3 løk. Gram og kilo, og desiliter og liter, regnes sammen. Blyanten på en slik rad viser varene den består av.
 - «QR-kode til telefonen» viser en kode som telefonens kamera kan lese. Listen åpnes da i appen på telefonen, klar til å krysse av. Listen ligger i selve koden, etter `#` i adressen, og sendes ikke til noen server. Telefonen får en kopi: det som krysses av der, krysses ikke av på brettet.
 - «Send som tekst» deler listen som vanlig tekst, for eksempel i en melding.
+- Legges samme vare til for hånd en gang til, eller trykkes samme faste vare to ganger, økes antallet: Rømme blir 2 rømme. Varer som kom fra en rett, røres ikke.
+- «Tøm listen» tømmer med ett trykk når alt er krysset av. Står noe igjen uten kryss, spør appen om noe ikke ble handlet. Kryss av det som skal stå igjen til neste handel. For varer som telles i stykk eller pakker, velges hvor mange som mangler: av 2 rømme kan 1 bli stående. «Fjern avkryssede» fjerner bare det som er krysset av.
+
+## Lager
+
+Oversikt over det som står på lager, for eksempel i kjeller, fryser eller bod.
+
+- Hver vare har et antall på lager, et antall for fullt lager, og kan ha et sted. Varer med samme sted vises samlet.
+- Rutene viser fullt lager. Et trykk på en rute krysser ut én enhet. Et trykk på en utkrysset rute legger én tilbake. «Ta ut flere» tar flere på én gang. Varer med mer enn 12 i fullt lager vises med tall og knapper i stedet for ruter.
+- «Fyll opp» setter varen tilbake til fullt lager.
+- «Lite igjen ved» er grensen for når varen merkes. Da kan den legges i handlelisten, med antallet som mangler opp til fullt lager. «Legg det som er lite i handlelisten» tar alle på én gang.
+- «Varetelling» går gjennom alle varene, så antallene kan rettes etter det som faktisk står der. Datoen for siste varetelling står øverst i Lager.
+- Lageret ligger på enheten det føres på, som resten av innholdet. Telefonen og brettet har hvert sitt.
 
 ## Historikk
 
@@ -102,7 +115,7 @@ Knappen «Skjerm på» holder skjermen tent i 1, 3, 5, 12 eller 24 timer, eller 
 
 ## Utseende og hvilevisning
 
-Under Oppsett velges lyst eller mørkt utseende, eller automatisk etter innstillingen på enheten.
+Under Oppsett velges lyst eller mørkt utseende, eller automatisk etter innstillingen på enheten. Fargen velges samme sted: blå, grønn, plomme eller honning. Hver farge har en lys og en mørk utgave.
 
 Når et brett har stått urørt i 2, 5 eller 15 minutter, vises klokka og middagen i dag og i morgen på en rolig flate. Et trykk på skjermen tar deg tilbake. Hvilevisningen vises ikke på telefon, og kan slås av under Oppsett. Den holder ikke skjermen tent selv. Bruk «Skjerm på» til det.
 
