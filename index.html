@@ -160,9 +160,17 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .shop-cols .item input[type=checkbox]{width:26px;height:26px}
 .shop-cols .item .icon-btn{width:36px;height:44px;flex:none}
 .shop-cols .item .icon-btn svg{width:20px;height:20px}
-.r-row{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--rule);padding:16px 28px;min-height:72px}
-.r-title{display:block;font-size:24px;font-weight:500;overflow-wrap:anywhere}
-.r-meta{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:16px;color:var(--muted)}
+.r-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.r-tools input{flex:1 1 240px;max-width:420px}
+.r-cols{columns:236px;column-gap:28px;padding:0 28px 28px}
+.r-h{display:flex;align-items:baseline;gap:10px;margin:0;padding:10px 0 5px;font:600 22px/1.1 var(--cond);color:var(--accent);break-after:avoid}
+.r-h small{font:500 16px/1 var(--cond);color:var(--muted)}
+.r-row{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid var(--rule);padding:6px 0 7px;min-height:48px;break-inside:avoid}
+.r-title{display:block;font-size:20px;font-weight:500;line-height:1.2;overflow-wrap:anywhere}
+.r-meta{display:block;font-size:14.5px;line-height:1.3;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-meta span + span::before{content:", "}
+.r-meta:empty{display:none}
+.table-row{border-top:0;margin:0 0 6px;padding-top:0}
 .r-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
 .r-ingr{margin:0;padding-left:22px;font-size:20px}
 .r-ingr li{padding:3px 0}
@@ -221,26 +229,23 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .block h2{font-size:28px;color:var(--accent);margin-bottom:10px}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px}
 .st-head p{margin:0 0 12px;color:var(--muted);font-size:18px}
-.st-cols{columns:340px;column-gap:32px;padding:10px 28px 28px}
-.st-place{break-inside:avoid-column;padding-bottom:14px}
-.st-h{margin:0;padding:6px 0 6px;font:600 24px/1.1 var(--cond);color:var(--accent)}
-.st-item{break-inside:avoid;padding:10px 0 12px;border-top:2px solid var(--rule)}
-.st-top{display:flex;align-items:center;gap:10px}
-.st-name{flex:1;min-width:0;font-size:21px;font-weight:500;overflow-wrap:anywhere}
-.st-n{font:600 20px/1 var(--cond);color:var(--muted);white-space:nowrap}
-.st-flag{display:inline-block;margin-left:10px;padding:2px 8px 3px;border-radius:5px;background:var(--yellow);color:var(--yellow-ink);font:600 15px/1.1 var(--cond);vertical-align:2px;white-space:nowrap}
-.st-boxes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.st-box{position:relative;width:40px;height:40px;flex:none;padding:0;border:2px solid var(--accent);border-radius:6px;background:var(--surface)}
-.st-box.out{border-color:var(--rule);background:none}
-.st-box.out::before,.st-box.out::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:2px;margin:-1px 0 0 -13px;background:var(--muted);transform:rotate(45deg)}
-.st-box.out::after{transform:rotate(-45deg)}
-.st-num{margin:8px 0 2px}
-.st-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
-.st-acts:empty{display:none}
-.st-note{font-size:15px;color:var(--muted)}
-.take-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.st-cols{columns:250px;column-gap:32px;padding:6px 28px 28px}
+.st-place{padding-bottom:14px;break-inside:avoid-column}      /* et sted holdes samlet i én kolonne når det får plass */
+.st-h{margin:0;padding:8px 0 6px;font:600 22px/1.1 var(--cond);color:var(--accent);break-after:avoid}
+.st-row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:6px 0;border:0;border-top:2px solid var(--rule);background:none;text-align:left;break-inside:avoid}
+.st-name{flex:1;min-width:0;font-size:20px;font-weight:500;overflow-wrap:anywhere}
+.st-n{font:500 17px/1 var(--cond);color:var(--muted);white-space:nowrap}
+.st-n b{font:600 24px/1 var(--cond);color:var(--ink)}
+.st-flag{flex:none;padding:2px 8px 3px;border-radius:5px;background:var(--yellow);color:var(--yellow-ink);font:600 15px/1.1 var(--cond);white-space:nowrap}
+.st-info{margin:0 0 6px;color:var(--muted)}
+.st-big{display:flex;justify-content:center;padding:10px 0 16px}
+.st-big .stepper{gap:18px}
+.st-big .stepper button{width:68px;height:68px}
+.st-big .stepper output{min-width:96px;font-size:56px}
+.st-note{font-size:16px;color:var(--muted);align-self:center}
+.take-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin:0 0 14px}
 .take-opts:empty{display:none}
-.take-opts .btn{min-height:64px;font-size:26px}
+.take-opts .btn{min-height:56px;font-size:21px}
 .st-count{columns:340px;column-gap:32px}
 .st-count section{break-inside:avoid-column;padding-bottom:10px}
 .st-count h3{margin:8px 0 2px}
@@ -2755,7 +2760,7 @@ var qrcode = function() {
 
 // ---------- Faste verdier ----------
 const KEY = 'kjokken.v1';
-const VERSION = 'Versjon 10, 1. januar 2027';
+const VERSION = 'Versjon 11, 1. januar 2027';
 const CATS = ['Frukt og grønt','Meieri og egg','Kjøtt','Fisk og sjømat','Brød og bakervarer','Tørrvarer og hermetikk','Frysevarer','Drikke','Husholdning','Annet'];
 const DAYS = ['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag'];
 const MONTHS = ['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
@@ -2892,8 +2897,8 @@ function newDish(o){
   return Object.assign({id:uid(), title:'', cat:'Middag', type:'', raw:'', tags:'', quick:false, cardId:'', yieldN:0, yieldU:'porsjoner', ingredients:'', steps:'', notes:'', variantId:'', variantP:1, thaw:false, rate:0, seaFrom:0, seaTo:0}, o);
 }
 function blank(){
-  return {v:2, recipes:[], menu:{}, shopping:[], stock:[], no:[], yes:[], bookmarks:[], catMemory:{},
-    settings:{recipients:'', lastBackup:null, backupSnooze:null, theme:'auto', noLabel:'Allergier', noDoc:null, noMark:true, rest:5, wakeOwn:8, color:'blue', stockCount:null, thawDone:[], autoDir:'', autoDay:'', autoSig:'', autoLast:'', adults:2, kids:[], factors:DEF_FACTORS.slice(), template:defTemplate(),
+  return {v:2, recipes:[], menu:{}, table:{}, shopping:[], stock:[], no:[], yes:[], bookmarks:[], catMemory:{},
+    settings:{recipients:'', lastBackup:null, backupSnooze:null, theme:'auto', noLabel:'Allergier', noDoc:null, noMark:true, rest:5, wakeOwn:8, full:false, color:'blue', stockCount:null, thawDone:[], autoDir:'', autoDay:'', autoSig:'', autoLast:'', adults:2, kids:[], factors:DEF_FACTORS.slice(), template:defTemplate(),
       staples:DEF_STAPLES.map(text => ({id:uid(), text})),
       plan:{counts:Object.assign({}, DEF_COUNTS), weeks:2, free:true, roll:true, done:[], rules:[], bags:{}}}};
 }
@@ -2921,7 +2926,13 @@ function normalize(d){
     const items = (Array.isArray(v.items) ? arr(v.items) : [v])      // første versjon lagret én rett rett på dagen
       .map(it => ({rid:str(it.rid) || null, text:str(it.text), label:str(it.label).trim(), p:Math.min(30, num(it.p, 0)), v:!!it.v, type:TYPES.includes(it.type) ? it.type : '', raw:str(it.raw)}))
       .filter(it => it.rid || it.text).slice(0, 3);
-    if (items.length) b.menu[k] = {items, g:Math.min(30, num(v.g, 0)), auto:!!v.auto};
+    if (items.length) b.menu[k] = {items, g:0, auto:!!v.auto};
+    if (items.length && num(v.g, 0) > 0) b.table[k] = Math.min(30, v.g);      // gjester fra eldre versjoner
+  }
+  // Flere eller færre voksenporsjoner enn husstanden på enkeltdager: gjester er pluss, noen borte er minus.
+  if (d.table && typeof d.table === 'object') for (const k of Object.keys(d.table)){
+    const v = d.table[k];
+    if (/^\d{4}-\d{2}-\d{2}$/.test(k) && typeof v === 'number' && isFinite(v) && v && Math.abs(v) <= 30) b.table[k] = Math.round(v * 2) / 2;
   }
   b.shopping = arr(d.shopping).map(i => ({id:str(i.id) || uid(), text:str(i.text).trim(), cat:CATS.includes(i.cat) ? i.cat : 'Annet', done:!!i.done, src:str(i.src), key:str(i.key)})).filter(i => i.text);
   const files = x => arr(x).map(f => ({id:str(f.id), name:str(f.name), type:str(f.type), size:num(f.size, 0)})).filter(f => /^[\w-]{6,80}$/.test(f.id)).slice(0, 12);
@@ -2960,6 +2971,7 @@ function normalize(d){
   st.rest = [0, 2, 5, 15].includes(s.rest) ? s.rest : 5;
   st.wakeOwn = Number.isInteger(s.wakeOwn) && s.wakeOwn >= 1 && s.wakeOwn <= 48 ? s.wakeOwn : 8;
   st.color = ['blue', 'green', 'plum', 'amber'].includes(s.color) ? s.color : 'blue';
+  st.full = s.full === true;
   st.stockCount = s.stockCount && typeof s.stockCount.t === 'string' ? {t:s.stockCount.t, changed:int(s.stockCount.changed, 0, 999, 0)} : null;
   if (Array.isArray(s.thawDone)) st.thawDone = s.thawDone.filter(k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k)).slice(-6);
   st.autoDir = str(s.autoDir).slice(0, 80); st.autoDay = str(s.autoDay); st.autoSig = str(s.autoSig); st.autoLast = str(s.autoLast);
@@ -3190,9 +3202,16 @@ function mealOf(key){
   if (!e) return null;
   const items = e.items.map(it => { const recipe = it.rid ? recipeById(it.rid) : null; return {it, recipe, label:recipe ? it.label || recipe.title : it.text}; }).filter(x => x.label);       // label er dagens egen tekst, for eksempel Skinkepai for retten Pai
   if (!items.length) return null;
-  return {items, recipe:items[0].recipe, label:items[0].label, g:e.g || 0, auto:!!e.auto};
+  return {items, recipe:items[0].recipe, label:items[0].label, g:S.table[key] || 0, auto:!!e.auto};
 }
 // Tilleggsretter har sitt eget antall porsjoner. Hovedretten får resten av husstanden og gjestene.
+function dayPortions(key){ return Math.max(0, householdPortions() + (S.table[key] || 0)); }
+function tableText(key){
+  const dlt = S.table[key] || 0;
+  if (!dlt) return '';
+  if (dayPortions(key) <= 0) return 'Ingen til bords';
+  return fmtNum(Math.abs(dlt)) + (dlt > 0 ? ' flere til bords' : ' færre til bords');
+}
 function itemPortions(m, i){
   const own1 = x => x.it.p > 0 ? x.it.p : 1;
   if (i > 0) return own1(m.items[i]);
@@ -3236,11 +3255,12 @@ function viewWeek(view, tools){
   const rows = h('div', {class:'rows'});
   for (let i = 0; i < 7; i++){
     const date = addDays(start, i), key = ymd(date), m = mealOf(key), today = key === todayKey;
-    const dish = h('span', {class:'d-dish' + (m ? '' : ' none')}, m ? m.label : 'Velg middag');
+    const tbl = tableText(key), nobody = tbl === 'Ingen til bords';
+    const dish = h('span', {class:'d-dish' + (m ? '' : ' none')}, m ? m.label : nobody ? 'Ingen til bords' : 'Velg middag');
+    if (tbl && (m || !nobody)) dish.append(h('span', {class:'d-extra d-table', text:m ? tbl : '(' + tbl + ')'}));
     if (m){
       if (m.auto) dish.append(h('span', {class:'d-auto', text:'Forslag'}));
       m.items.slice(1).forEach((x, n) => { const p = itemPortions(m, n + 1); dish.append(h('span', {class:'d-extra', text:'+ ' + x.label + ', ' + fmtNum(p) + (p === 1 ? ' porsjon' : ' porsjoner')})); });
-      if (m.g) dish.append(h('span', {class:'d-extra', text:'+ ' + fmtNum(m.g) + (m.g === 1 ? ' gjest' : ' gjester')}));
     }
     rows.append(h('div', {class:'day' + (today ? ' today' : '')},
       h('button', {class:'pick', type:'button', onclick:() => pickMeal(date)},
@@ -3290,7 +3310,6 @@ function suggestionsFor(key, di){
 function pickMeal(date){
   const key = ymd(date), di = dayIndex(date);
   let d, mode = 'main', dirty = false, query = '';
-  let g = S.menu[key] ? S.menu[key].g || 0 : 0;
   const top = h('div'), list = h('div', {class:'pick-list'});
   const choose = it => {
     const e = S.menu[key];
@@ -3301,7 +3320,6 @@ function pickMeal(date){
       return;
     }
     setMainDish(key, it, false);      // et eget valg røres ikke av «Stokk om uka»
-    S.menu[key].g = g;
     save(); done();
   };
   const done = () => { dirty = false; d.close(); render(); offerCleanup([key]); };
@@ -3374,13 +3392,20 @@ function pickMeal(date){
   const input = h('input', {type:'text', placeholder:'Skriv en rett, for eksempel Rester', autocomplete:'off', 'aria-label':'Rett'});
   const form = h('form', {class:'inline', style:'margin-top:14px', onsubmit:e => { e.preventDefault(); const t = input.value.trim(); if (t) choose(menuItem(null, t)); }},
     input, h('button', {class:'btn primary', type:'submit'}, 'Lagre retten'));
-  const guests = h('div', {class:'p-row', style:'border-top:0;margin-top:10px'},
-    h('span', {class:'who'}, 'Gjester denne dagen', h('small', {text:'Regnes som voksenporsjoner. Et barn kan settes som en halv.'})),
-    stepper(g, {min:0, max:30, step:0.5, label:'gjester', onchange:v => { g = v; if (S.menu[key]){ S.menu[key].g = v; save(); dirty = true; } }}));
+  // Antall voksne til bords denne dagen. Gjelder også før middagen er valgt, så en dag borte kan føres i god tid.
+  const adults = S.settings.adults, tableHint = h('small');
+  const drawHint = () => { tableHint.textContent = 'Husstanden har ' + fmtNum(adults) + (adults === 1 ? ' voksen' : ' voksne') + '. Færre når noen er borte, flere med gjester. Et barn kan regnes som en halv.'
+    + (dayPortions(key) <= 0 ? ' Med ingen til bords planlegges det ingen middag denne dagen.' : ''); };
+  const guests = h('div', {class:'p-row table-row'}, h('span', {class:'who'}, 'Voksne til bords denne dagen', tableHint),
+    stepper(Math.max(0, adults + (S.table[key] || 0)), {min:0, max:30, step:0.5, label:'voksne til bords', onchange:v => {
+      if (v === adults) delete S.table[key]; else S.table[key] = v - adults;
+      save(); dirty = true; drawHint();
+    }}));
+  drawHint();
   const search = h('input', {type:'search', placeholder:'Søk i retter og bokmerker', 'aria-label':'Søk i retter og bokmerker', style:'margin-bottom:8px', oninput:() => { query = search.value; drawList(); }});
   d = modal({
     title:DAYS[di] + ' ' + fmtLong(date), cls:'wide',
-    body:[top, form, guests, h('h3', {text:'Eller velg en rett'}), search, list],
+    body:[guests, top, form, h('h3', {text:'Eller velg en rett'}), search, list],
     actions:[S.menu[key] ? h('button', {class:'btn danger', type:'button', onclick:() => { delete S.menu[key]; save(); done(); }}, 'Tøm dagen') : null],
     onClose:() => { if (dirty){ render(); offerCleanup([key]); } }
   });
@@ -3490,7 +3515,7 @@ function planWeek(ws, counts, reshuffle, prefer){
   const place = (d, r) => { setMainDish(d.key, menuItem(r.id), true); seen(r.id, r.type, r.raw, tagsOf(r)); res.filled++; };
   const normal = [];
   for (const d of days){
-    if (S.menu[d.key] || d.key < today) continue;
+    if (S.menu[d.key] || d.key < today || dayPortions(d.key) <= 0) continue;      // ingen til bords: ingen middag planlegges
     const rules = rulesFor(d.i).filter(r => r.w > 0);
     if (!rules.length){ normal.push(d); continue; }
     let rid;
@@ -3804,7 +3829,7 @@ function viewRecipes(view, tools){
   }
   const cats = ['alle'].concat(CATEGORIES.filter(c => S.recipes.some(r => r.cat === c)));
   if (!cats.includes(rFilter)) rFilter = 'alle';
-  const list = h('div', {class:'list'});
+  const list = h('div', {class:'r-cols'});
   const search = h('input', {type:'search', value:rQuery, placeholder:'Søk i oppskriftene', 'aria-label':'Søk i oppskriftene', oninput:() => { rQuery = search.value; draw(); }});
   const pills = h('div', {class:'pills', role:'group', 'aria-label':'Kategori'});
   const drawPills = () => pills.replaceChildren(...cats.map(c =>
@@ -3815,11 +3840,19 @@ function viewRecipes(view, tools){
     const rs = S.recipes.filter(r => (rFilter === 'alle' || r.cat === rFilter) &&
       (!q || r.title.toLowerCase().includes(q) || r.ingredients.toLowerCase().includes(q) || r.raw.includes(q) || r.tags.toLowerCase().includes(q))).sort(byTitle);
     if (!rs.length){ list.append(h('p', {class:'empty-state', style:'padding-top:20px', text:'Ingen oppskrifter passer. Endre søket eller velg «Alle».'})); return; }
-    for (const r of rs) list.append(h('button', {class:'r-row', type:'button', onclick:() => showRecipe(r.id)},
-      h('span', {class:'r-title', text:r.title}), h('span', {class:'r-meta'}, dishMeta(r).map(t => h('span', {text:t})))));
+    // Alle: samlet etter kategori. Middag: samlet etter type. Ellers én liste.
+    const groupOf = r => rFilter === 'alle' ? r.cat : rFilter === 'Middag' ? r.type || 'Uten type' : '';
+    const order = rFilter === 'alle' ? CATEGORIES : rFilter === 'Middag' ? TYPES.concat('Uten type') : [''];
+    for (const g of order){
+      const part = rs.filter(r => groupOf(r) === g);
+      if (!part.length) continue;
+      if (g) list.append(h('h3', {class:'r-h'}, g, h('small', {text:String(part.length)})));
+      for (const r of part) list.append(h('button', {class:'r-row', type:'button', onclick:() => showRecipe(r.id)},
+        h('span', {class:'r-title', text:r.title}), h('span', {class:'r-meta'}, dishMeta(r).filter(t => t !== g).map(t => h('span', {text:t})))));
+    }
   };
   drawPills(); draw();
-  view.append(h('div', {class:'filter'}, search), h('div', {class:'filter'}, pills), list);
+  view.append(h('div', {class:'filter r-tools'}, search, pills), list);
 }
 // Mange retter på kort tid: navn og Enter. Kategori, type og råvare blir stående til neste rett.
 function quickAdd(){
@@ -4703,7 +4736,7 @@ const snapPut = (k, v) => fileTx('readwrite', s => s.put(v, k), 'snaps');
 const snapGet = k => fileTx('readonly', s => s.get(k), 'snaps').catch(() => null);
 const snapDel = k => fileTx('readwrite', s => s.delete(k), 'snaps').catch(() => {});
 const snapKeys = () => fileTx('readonly', s => s.getAllKeys(), 'snaps').catch(() => []);
-const DEVICE_KEYS = ['autoDir', 'autoDay', 'autoSig', 'autoLast'];        // hører til enheten, ikke til innholdet
+const DEVICE_KEYS = ['autoDir', 'autoDay', 'autoSig', 'autoLast', 'full'];        // hører til enheten, ikke til innholdet
 let snapDay = '', dirNeeds = false, dirFailed = false, autoBusy = false, autoTried = 0;
 function hasContent(){ return !!(S.recipes.length || Object.keys(S.menu).length || S.shopping.length || S.stock.length || S.no.length || S.yes.length || S.bookmarks.length); }
 // Én kopi av innholdet per dag, tatt første gang appen er i bruk den dagen. De sju siste beholdes.
@@ -4920,6 +4953,26 @@ function hideRest(){
   if (!topDialog()) render();
   armRest();
 }
+// ---------- Fullskjerm ----------
+// Skjuler statuslinjen og knappene til enheten. Nettleseren krever en berøring, så appen går i fullskjerm ved første trykk.
+function inFull(){ return !!document.fullscreenElement || matchMedia('(display-mode: fullscreen)').matches; }
+function canFull(){ return typeof document.documentElement.requestFullscreen === 'function'; }
+function goFull(){
+  if (!canFull() || inFull()) return Promise.resolve(false);
+  try { return document.documentElement.requestFullscreen({navigationUI:'hide'}).then(() => true, () => false); } catch (e){ return Promise.resolve(false); }
+}
+function fullOnTouch(){ if (S.settings.full && !inFull() && !topDialog()) goFull(); }
+function fullSection(){
+  const st = S.settings, seg = h('div', {class:'seg', id:'full-seg', role:'group', 'aria-label':'Fullskjerm'});
+  const draw = () => seg.replaceChildren(
+    h('button', {type:'button', 'aria-pressed':String(!st.full), onclick:() => { st.full = false; save(); draw(); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); }}, 'Av'),
+    h('button', {type:'button', 'aria-pressed':String(st.full), onclick:() => { st.full = true; save(); draw(); goFull(); }}, 'På'));
+  draw();
+  return [h('h3', {text:'Fullskjerm'}),
+    h('p', {text:canFull() ? 'Skjuler statuslinjen øverst og knappene nederst på enheten. Appen går i fullskjerm ved første trykk etter at den er åpnet. Sveip inn fra kanten for å få linjene fram igjen.'
+      : 'Denne nettleseren lar ikke appen gå i fullskjerm selv.'}),
+    canFull() ? seg : null];
+}
 function restSection(){
   const st = S.settings;
   const seg = h('div', {class:'seg', id:'rest-seg', role:'group', 'aria-label':'Hvilevisning'});
@@ -4982,7 +5035,7 @@ function flagNote(){
 }
 
 // ---------- Lager: varer som står i kjeller, fryser eller bod ----------
-// Hver vare har et antall på lager og et antall for fullt lager. Rutene viser fullt lager, og en rute krysses ut for hver enhet som tas ut.
+// Hver vare har et antall på lager og et antall for fullt lager. Oversikten er tett, og et trykk på varen åpner den for å justere antallet.
 function stockLow(x){ return x.n === 0 || (x.min > 0 && x.n <= x.min); }
 // «Melk» blir «melk» etter et tall. Navn med flere store bokstaver, som merkenavn, står som de er.
 function lowerFirst(t){ return /[A-ZÆØÅ]/.test(t.slice(1)) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
@@ -5003,50 +5056,40 @@ function stockToShop(list){
   toast(n ? 'La ' + count(n, 'vare', 'varer') + ' i handlelisten.' : 'Det sto allerede i handlelisten.');
 }
 function stockPlaces(){ return Array.from(new Set(S.stock.map(x => x.place))).sort((a, b) => !a - !b || coll.compare(a, b)); }   // varer uten sted kommer sist
-function takeMany(x){
-  let d, own = Math.min(x.n, 10);
-  const go = k => { d.close(); x.n = Math.max(0, x.n - k); save(); render(); toast('Tok ut ' + k + ' ' + lowerFirst(x.name) + '. ' + (x.n ? x.n + ' igjen.' : 'Nå er det tomt.')); };
-  const opts = [];
-  for (let k = 2; k <= Math.min(x.n, 9); k++) opts.push(h('button', {class:'btn primary', type:'button', onclick:() => go(k)}, String(k)));
-  d = modal({title:'Ta ut flere: ' + x.name, body:[
-    h('p', {text:'Det står ' + x.n + ' på lager. Hvor mange tar du ut?'}),
-    h('div', {class:'take-opts'}, opts),
-    x.n > 9 ? h('div', {class:'p-row'}, h('span', {class:'who', text:'Annet antall'}),
-      stepper(own, {min:2, max:x.n, step:1, label:'antall', onchange:v => { own = v; }}),
-      h('button', {class:'btn primary', id:'take-own', type:'button', onclick:() => go(own)}, 'Ta ut')) : null
-  ], actions:[h('button', {class:'btn', id:'take-all', type:'button', onclick:() => go(x.n)}, 'Ta ut alle ' + x.n)]});
-}
-function stockBoxes(x){
-  const total = Math.max(x.full, x.n);
-  // Store antall vises med tall og knapper i stedet for ruter.
-  if (total > 12) return h('div', {class:'st-num'}, stepper(x.n, {min:0, max:99, step:1, label:'på lager av ' + x.name, onchange:v => { x.n = v; save(); render(); }}));
-  const box = h('div', {class:'st-boxes', role:'group', 'aria-label':x.name + ': ' + x.n + ' av ' + total}), gone = total - x.n;
-  for (let i = 0; i < total; i++){
-    const out = i < gone;
-    box.append(h('button', {type:'button', class:'st-box' + (out ? ' out' : ''), 'aria-label':out ? 'Legg tilbake én ' + x.name : 'Ta ut én ' + x.name,
-      onclick:() => { x.n = Math.max(0, Math.min(99, x.n + (out ? 1 : -1))); save(); render(); }}));
-  }
-  return box;
-}
-function stockItem(x){
+function stockRow(x){
   const total = Math.max(x.full, x.n), low = stockLow(x);
-  return h('div', {class:'st-item'},
-    h('div', {class:'st-top'},
-      h('span', {class:'st-name'}, x.name, low ? h('span', {class:'st-flag', text:x.n === 0 ? 'Tomt' : 'Lite igjen'}) : null),
-      h('span', {class:'st-n', text:x.n + ' av ' + total}),
-      h('button', {class:'icon-btn', type:'button', 'aria-label':'Endre ' + x.name, onclick:() => editStock(x)}, icon('edit'))),
-    stockBoxes(x),
-    h('div', {class:'st-acts'},
-      x.n >= 2 ? h('button', {class:'btn small', type:'button', 'aria-label':'Ta ut flere ' + x.name, onclick:() => takeMany(x)}, 'Ta ut flere') : null,
-      x.n < x.full ? h('button', {class:'btn small', type:'button', 'aria-label':'Fyll opp ' + x.name, onclick:() => { x.n = x.full; save(); render(); toast(x.name + ' er fylt opp til ' + x.full + '.'); }}, 'Fyll opp') : null,
-      low ? (stockOnList(x) ? h('span', {class:'st-note', text:'Står i handlelisten'})
-        : h('button', {class:'btn small', type:'button', 'aria-label':'Legg ' + x.name + ' i handlelisten', onclick:() => stockToShop([x])}, 'Til handlelisten')) : null));
+  return h('button', {class:'st-row', type:'button', onclick:() => openStock(x)},
+    h('span', {class:'st-name', text:x.name}),
+    low ? h('span', {class:'st-flag', text:x.n === 0 ? 'Tomt' : 'Lite igjen'}) : null,
+    h('span', {class:'st-n'}, h('b', {text:String(x.n)}), ' av ' + total));
+}
+// Ett trykk på varen åpner den: juster antallet, ta ut flere, fyll opp eller endre varen.
+function openStock(x){
+  let d, dirty = false;
+  const info = h('p', {class:'st-info'}), quick = h('div', {class:'take-opts'}), acts = h('div', {class:'btn-row'});
+  const set = v => { x.n = Math.max(0, Math.min(99, v)); save(); dirty = true; };
+  const st = stepper(x.n, {min:0, max:99, step:1, label:'på lager', onchange:v => { set(v); draw(); }});
+  const take = k => { set(x.n - k); d.close(); toast('Tok ut ' + k + ' ' + lowerFirst(x.name) + '. ' + (x.n ? x.n + ' igjen.' : 'Nå er det tomt.')); };
+  const draw = () => {
+    const low = stockLow(x);
+    info.textContent = (x.place ? x.place + '. ' : '') + 'Fullt lager er ' + x.full + '.' + (low ? (x.n ? ' Lite igjen.' : ' Tomt.') : '');
+    quick.replaceChildren(...[2, 3, 4, 5, 6].filter(k => k <= x.n).map(k => h('button', {class:'btn', type:'button', onclick:() => take(k)}, 'Ta ut ' + k)));
+    acts.replaceChildren();
+    if (x.n < x.full) acts.append(h('button', {class:'btn', id:'st-fill', type:'button', onclick:() => { set(x.full); st.set(x.n); draw(); }}, 'Fyll opp til ' + x.full));
+    if (low) acts.append(stockOnList(x) ? h('span', {class:'st-note', text:'Står i handlelisten'})
+      : h('button', {class:'btn', id:'st-shop', type:'button', onclick:() => { stockToShop([x]); draw(); }}, icon('basket'), 'Til handlelisten'));
+  };
+  draw();
+  d = modal({title:x.name, body:[info, h('div', {class:'st-big'}, st), quick, acts],
+    actions:[h('button', {class:'btn', id:'st-edit', type:'button', onclick:() => { d.close(); editStock(x); }}, icon('edit'), 'Endre varen'),
+      h('button', {class:'btn primary', id:'st-done', type:'button', onclick:() => d.close()}, 'Ferdig')],
+    onClose:() => { if (dirty) render(); }});
 }
 function viewStock(view, tools){
   setTitle('Lager');
   tools.append(h('button', {class:'btn primary', type:'button', onclick:() => editStock(null)}, icon('plus'), 'Ny vare'));
   if (!S.stock.length){
-    view.append(h('p', {class:'empty-state', text:'Ingen varer på lager ennå. Legg inn det dere har stående, for eksempel i kjeller, fryser eller bod, med antall. Kryss ut en rute hver gang noe hentes.'}));
+    view.append(h('p', {class:'empty-state', text:'Ingen varer på lager ennå. Legg inn det dere har stående, for eksempel i kjeller, fryser eller bod, med antall. Trykk på en vare for å justere antallet når noe hentes.'}));
     return;
   }
   const sc = S.settings.stockCount, at = sc ? new Date(sc.t) : null, low = S.stock.filter(x => stockLow(x) && !stockOnList(x));
@@ -5060,7 +5103,7 @@ function viewStock(view, tools){
   const places = stockPlaces(), cols = h('div', {class:'st-cols'});
   for (const pl of places){
     const sec = h('section', {class:'st-place'}, places.length > 1 || pl ? h('h3', {class:'st-h', text:pl || 'Uten sted'}) : null);
-    for (const x of S.stock.filter(y => y.place === pl).sort(byName)) sec.append(stockItem(x));
+    for (const x of S.stock.filter(y => y.place === pl).sort(byName)) sec.append(stockRow(x));
     cols.append(sec);
   }
   view.append(cols);
@@ -5086,7 +5129,7 @@ function editStock(x){
   };
   d = modal({title:isNew ? 'Ny vare på lager' : 'Endre vare', body:[
     field('Vare', name),
-    h('div', {class:'p-row'}, h('span', {class:'who'}, 'Fullt lager', h('small', {text:'Så mange er det når lageret er fylt opp. Rutene viser dette antallet.'})), fullSt),
+    h('div', {class:'p-row'}, h('span', {class:'who'}, 'Fullt lager', h('small', {text:'Så mange er det når lageret er fylt opp.'})), fullSt),
     h('div', {class:'p-row'}, h('span', {class:'who'}, 'På lager nå'), nSt),
     h('div', {class:'p-row'}, h('span', {class:'who'}, 'Lite igjen ved', h('small', {text:'Varen merkes når det er så mange igjen. 0 betyr først når det er tomt.'})), minSt),
     field('Sted', place, 'Valgfritt. Varer med samme sted vises samlet.'),
@@ -5318,7 +5361,7 @@ function themeSection(){
     h('button', {type:'button', 'data-color':id, 'aria-pressed':String(st.color === id), onclick:() => { st.color = id; save(); applyTheme(); drawColor(); }}, h('span', {class:'dot', style:'background:' + dot}), label)));
   drawColor();
   return h('section', {class:'block'}, h('h2', {text:'Utseende'}), h('p', {text:'Automatisk følger innstillingen på enheten.'}), themeSeg,
-    h('h3', {text:'Farge'}), h('p', {text:'Fargen gjelder hele appen, også i mørkt utseende.'}), colorBox, restSection());
+    h('h3', {text:'Farge'}), h('p', {text:'Fargen gjelder hele appen, også i mørkt utseende.'}), colorBox, fullSection(), restSection());
 }
 function labelSection(){
   const st = S.settings;
@@ -5615,6 +5658,7 @@ function boot(){
   dailySnapshot(); autoBackup();
   for (const ev of ['pointerdown', 'keydown', 'wheel']) window.addEventListener(ev, armRest, {passive:true, capture:true});
   window.addEventListener('resize', armRest);
+  window.addEventListener('click', fullOnTouch, true);
   armRest();
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(() => {}); watchUpdates(); }

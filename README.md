@@ -31,6 +31,8 @@ Under Oppskrifter ligger alle retter. En rett trenger bare et navn. Ingredienser
 - En middag kan merkes «må tines». Da minner appen om å ta den opp av fryseren fra klokka 12 dagen før, og fram til klokka 17 samme dag. «Gjort» fjerner påminnelsen.
 - «Legg inn flere» er for å skrive inn mange retter raskt.
 
+Rettelisten vises i kolonner. Under «Alle» er rettene samlet etter kategori, og under «Middag» etter type.
+
 ## Bokmerker
 
 Hvert bokmerke er et kort med navn, stikkord og en kilde: en lenke til en nettside, ett eller flere bilder, en PDF eller bare tekst. Bilder kan tas rett med kameraet, for eksempel av en bokside. Søket ser i navn og stikkord.
@@ -53,6 +55,7 @@ Under Oppsett velges hvor mange dager i uka som skal være kjøtt, kylling og fi
 - «Tøm uka» fjerner rettene fra i dag og ut uka, etter to bekreftelser. Dager som er passert, står igjen som historikk, og uka blir stående tom til den planlegges på nytt.
 - Retter dere har valgt selv, og dager som er passert, røres aldri av planleggeren.
 - Trykk på en dag for å bytte rett. Dager med dagregler viser de andre rettene for dagen som forslag.
+- «Voksne til bords denne dagen» står øverst når en dag åpnes, også før middagen er valgt. Sett færre når noen er borte og flere når dere får gjester. Oppskriften og handlelisten regnes om for den dagen. Med ingen til bords planlegger ukeplanen ingen middag den dagen.
 - Søket på en dag ser i retter og bokmerker, på navn, stikkord og råvare. Et bokmerke som velges, lagres som en rett i rettebanken og peker på bokmerket. Uten type teller den ikke som kjøtt, kylling eller fisk, og trekkes ikke av ukeplanen. Sett type på retten under Oppskrifter hvis den skal med.
 - Teksten på dagens rett kan endres for den ene dagen, for eksempel fra Pai til Skinkepai.
 - En dag kan ha inntil tre retter, hver med sitt antall porsjoner.
@@ -73,8 +76,8 @@ Varene sorteres i kategorier, og på brede skjermer ligger kategoriene side om s
 Oversikt over det som står på lager, for eksempel i kjeller, fryser eller bod.
 
 - Hver vare har et antall på lager, et antall for fullt lager, og kan ha et sted. Varer med samme sted vises samlet.
-- Rutene viser fullt lager. Et trykk på en rute krysser ut én enhet. Et trykk på en utkrysset rute legger én tilbake. «Ta ut flere» tar flere på én gang. Varer med mer enn 12 i fullt lager vises med tall og knapper i stedet for ruter.
-- «Fyll opp» setter varen tilbake til fullt lager.
+- Oversikten viser varene tett i kolonner, med antall på lager og fullt lager. Et trykk på en vare åpner den: pluss og minus justerer antallet, «Ta ut 2» til «Ta ut 6» tar flere på én gang.
+- «Fyll opp» setter varen tilbake til fullt lager. «Endre varen» endrer navn, fullt lager, grense og sted.
 - «Lite igjen ved» er grensen for når varen merkes. Da kan den legges i handlelisten, med antallet som mangler opp til fullt lager. «Legg det som er lite i handlelisten» tar alle på én gang.
 - «Varetelling» går gjennom alle varene, så antallene kan rettes etter det som faktisk står der. Datoen for siste varetelling står øverst i Lager.
 - Lageret ligger på enheten det føres på, som resten av innholdet. Telefonen og brettet har hvert sitt.
@@ -116,6 +119,8 @@ Knappen «Skjerm på» holder skjermen tent i 1, 3, 5, 12 eller 24 timer, eller 
 ## Utseende og hvilevisning
 
 Under Oppsett velges lyst eller mørkt utseende, eller automatisk etter innstillingen på enheten. Fargen velges samme sted: blå, grønn, plomme eller honning. Hver farge har en lys og en mørk utgave.
+
+«Fullskjerm» under Oppsett skjuler statuslinjen øverst og knappene nederst på enheten. Nettleseren krever en berøring, så appen går i fullskjerm ved første trykk etter at den er åpnet. Valget gjelder bare enheten det slås på.
 
 Når et brett har stått urørt i 2, 5 eller 15 minutter, vises klokka og middagen i dag og i morgen på en rolig flate. Et trykk på skjermen tar deg tilbake. Hvilevisningen vises ikke på telefon, og kan slås av under Oppsett. Den holder ikke skjermen tent selv. Bruk «Skjerm på» til det.
 
