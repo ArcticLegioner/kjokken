@@ -40,9 +40,22 @@ Rettelisten vises i kolonner. Under «Alle» er rettene samlet etter kategori, o
 - Varer merket «har vi som regel» legges ikke i handlelisten fra oppskrifter. Det samme gjelder varer som står i Lager med mer enn grensen for lite igjen. Meldingen sier hva som ble hoppet over. Går dere tom, legger dere varen i handlelisten selv.
 - Tilberedning etter komma, som «løk, finhakket», følger ikke med til handlelisten.
 - Desiliter og gram legges ikke sammen. Appen sier fra i oppskriften når en vare ellers er ført i en annen type mål.
+- Vann regnes som «har vi som regel» når det kommer inn fra en oppskrift.
 - En vare står i varelisten én gang. Enheten der er bare forslaget, og hver rad i en oppskrift kan ha sin egen enhet.
 - Kopper regnes om til desiliter på vei til handlelisten, med 2,5 dl per kopp, så de legges sammen med resten. Oppskriften viser det kilden sier. «Cups» leses som kopper.
 - I handlelisten åpner blyanten på en vare knappen «Har vi som regel». Den merker varen i varelisten og tar den ut av listen, også der den står under flere retter.
+
+### Bytteliste
+
+«Bytteliste» under Oppskrifter, Varer holder faste bytter for husstanden: en vare i en oppskrift byttes med en annen. Byttet legges i handlelisten i stedet for varen, med samme mengde, og oppskriften viser «Bytt til …» på linjen. Navnet må være likt varen i oppskriften. Merkingen mot listen over det som ikke tåles, sjekker byttet og ikke den opprinnelige varen. En liste fra fil under Tåler kan ta med bytter i feltet `swaps`, med `from` og `to`.
+
+### Rester
+
+En middag kan merkes «Gir rester». Ukeplanen setter da «Rester av …» dagen etter, når den dagen er ledig og ikke har egne dagregler. Etter et eget valg tilbyr appen det samme med ett trykk. Dagen med retten lages med dobbel porsjon, også i handlelisten, så lenge «Rester» står dagen etter. Byttes retten, fjernes «Rester». I en rettefil settes det med `"left": true`.
+
+### Kokemodus
+
+«Lag nå» i en oppskrift viser den over hele skjermen: ingrediensene til venstre, regnet om og med bytter, og ett trinn om gangen til høyre. Tider i teksten, som «15–20 minutter» eller «1,5 time», blir tidtakerknapper. For et spenn brukes den korteste tiden, og «+5 min» forlenger. En ferdig tidtaker piper ti ganger og blir stående til den kvitteres. Tidtakerne følger med ut av kokemodus og vises nederst på siden, men de huskes ikke hvis appen lastes på nytt. Skjermen holdes på så lenge kokemodus er åpen eller en tidtaker går.
 
 ### Mengde til bords
 
@@ -78,7 +91,9 @@ Under Oppsett velges hvor mange dager i uka som skal være kjøtt, kylling og fi
 
 ## Inspirasjon
 
-Inspirasjon viser fire retter om gangen fra det som ligger inne: rettene i rettebanken, og bokmerker som ingen rett peker på. Den første får stor plass. Retter med bilde viser bildet fra bokmerket, og retter uten bilde vises som skilt med navnet.
+Inspirasjon viser fire retter om gangen fra det som ligger inne: rettene i rettebanken, og bokmerker som ingen rett peker på. Den første får stor plass. Retter med bilde viser bildet, og retter uten bilde vises som skilt med navnet.
+
+En rett kan ha sitt eget bilde, eller bruke bildet på bokmerket den peker på. Rettens eget bilde går foran. «Legg til bilde» på et skilt lar deg ta et bilde eller velge ett. Har retten et bokmerke, legges bildet der, så det også vises under Bokmerker. Ellers legges det på retten. Bildet kan byttes eller fjernes under «Endre» på retten eller bokmerket, og følger med i sikkerhetskopien.
 
 - Kategoriene øverst følger innholdet. «Uten kategori» er bokmerker som ikke har fått en rett ennå.
 - «Vis andre» blar videre. Alle retter vises før noen kommer igjen.
@@ -86,10 +101,15 @@ Inspirasjon viser fire retter om gangen fra det som ligger inne: rettene i rette
 - Retter merket «ikke igjen» og retter utenfor sesong vises ikke.
 - Et trykk på bildet åpner oppskriften. «Legg i ukemenyen» legger retten på en dag. Et bokmerke uten rett får da en rett i rettebanken.
 - Utvalget står til noen trykker «Vis andre», dagen skifter eller innholdet endres.
+- «Kan lages nå» viser retter der høyst to varer mangler, ut fra Lager og varene som er merket «har vi som regel». Kortet sier hva som mangler, og retter der dere har alt, kommer først. Retter uten ingredienser er ikke med.
+
+## Aktiviteter
+
+Dialogen for en dag i ukemenyen har to faner, Middag og Aktiviteter. Under Aktiviteter føres hva, hvem og eventuelt klokkeslett. Et trykk på linjen med aktiviteter i ukemenyen åpner dagen rett på aktivitetene. En aktivitet gjelder den dagen, eller hver uke på samme ukedag. Dagen i ukemenyen viser aktivitetene på én linje, og hvilevisningen viser dagens og morgendagens under middagen. Navn som er brukt før, foreslås. Enkeltdager eldre enn to måneder ryddes bort. Aktivitetene lagres bare på enheten og følger med i sikkerhetskopien.
 
 ## Handleliste
 
-Listen kan vises «Etter butikk» eller «Etter rett». Etter rett står alt som hører til en rett samlet under rettens navn, med en linje om hva dere som regel har. Det passer for å se over listen hjemme. Etter butikk er slik: varene sorteres i kategorier, og på brede skjermer ligger kategoriene side om side i kolonner. Kategorien gjettes ut fra navnet og kan endres med blyanten. Appen husker valget til neste gang.
+Raden «Retter i listen» viser rettene som har varer i handlelisten. Et trykk på en rett tar ut alle varene dens, også de avkryssede, og «Angre» i meldingen legger dem tilbake. Listen kan vises «Etter butikk» eller «Etter rett». Etter rett står alt som hører til en rett samlet under rettens navn, med en linje om hva dere som regel har. Det passer for å se over listen hjemme. Etter butikk er slik: varene sorteres i kategorier, og på brede skjermer ligger kategoriene side om side i kolonner. Kategorien gjettes ut fra navnet og kan endres med blyanten. Appen husker valget til neste gang.
 
 - Like varer vises som én rad med summen, for eksempel 2 løk og 1 løk som 3 løk. Gram og kilo, og desiliter og liter, regnes sammen. Blyanten på en slik rad viser varene den består av.
 - «QR-kode til telefonen» viser en kode som telefonens kamera kan lese. Listen åpnes da i appen på telefonen, klar til å krysse av. Listen ligger i selve koden, etter `#` i adressen, og sendes ikke til noen server. Telefonen får en kopi: det som krysses av der, krysses ikke av på brettet.
@@ -160,9 +180,24 @@ Følger det med ingredienser, fremgangsmåte, lenke eller bilde, legges det på 
 
 ## Tåler og tåler ikke
 
+### Liste fra fil
+
+«Hent inn fra fil» under Tåler legger til varer fra en JSON-fil. Varer som finnes fra før, hoppes over, og en vare som alt står på den motsatte listen, flyttes ikke. Ingenting slettes. Se over listen etter innhenting, og sammenlign med originalen.
+
+```json
+{
+  "app": "kjokken",
+  "type": "taaler",
+  "no": [{"name": "Eksempelvare", "group": "Annet", "note": "Valgfri merknad"}],
+  "yes": [{"name": "Eksempelvare to", "group": "Grønnsaker"}]
+}
+```
+
+`group` er en av varegruppene i appen. Uten gyldig verdi blir den «Annet». Slike filer inneholder personlige opplysninger og skal ikke lastes opp til dette repoet.
+
 Varene sorteres på varegruppe og ligger i kolonner. En vare kan ha bilder, for eksempel av pakken i butikken. Knappen øverst til høyre åpner listen over det som ikke tåles, og teksten på knappen velges under Oppsett. En komplett liste kan i tillegg legges inn som PDF-vedlegg og åpnes fra samme panel.
 
-Ingredienser i oppskrifter og bokmerker som står på listen over det som ikke tåles, får et lite merke med navnet fra listen. Det kommer ingen varsler. Merkingen sammenligner bare ord: den kan både overse noe og merke noe som ligner, så den erstatter ikke å lese ingredienslisten. Står noe mer presist på listen over det som tåles, merkes linjen ikke. Merkingen kan slås av under Oppsett.
+Ingredienser i oppskrifter og bokmerker som står på listen over det som ikke tåles, får et lite merke med navnet fra listen. Det kommer ingen varsler. Merkingen sammenligner bare ord: den kan både overse noe og merke noe som ligner, så den erstatter ikke å lese ingredienslisten. Står noe mer presist på listen over det som tåles, faller akkurat det treffet bort, for eksempel søtpotet mot potet. Andre treff på samme linje blir stående. Merkingen kan slås av under Oppsett.
 
 ## Mengder og husstand
 
@@ -182,9 +217,11 @@ Skjermplanen hører til enheten. Den følger ikke med når en sikkerhetskopi hen
 
 ## Utseende og hvilevisning
 
+På brett og større skjermer står menyen til venstre fast. Bare innholdet til høyre ruller.
+
 Under Oppsett velges lyst eller mørkt utseende, eller automatisk etter innstillingen på enheten. Fargen velges samme sted: blå, grønn, plomme eller honning. Hver farge har en lys og en mørk utgave.
 
-«Fullskjerm» under Oppsett skjuler statuslinjen øverst og knappene nederst på enheten. Nettleseren krever en berøring, så appen går i fullskjerm ved første trykk etter at den er åpnet. Valget gjelder bare enheten det slås på.
+Knappen «Fullskjerm» øverst til høyre, og bryteren med samme navn under Oppsett, skjuler statuslinjen øverst og knappene nederst på enheten. Valget huskes. Nettleseren krever en berøring, så appen går i fullskjerm ved første trykk etter at den er åpnet. Valget gjelder bare enheten det slås på.
 
 Når et brett har stått urørt i 2, 5 eller 15 minutter, vises klokka og middagen i dag og i morgen på en rolig flate. Et trykk på skjermen tar deg tilbake. Hvilevisningen vises ikke på telefon, og kan slås av under Oppsett. Den holder ikke skjermen tent selv. Bruk «Skjerm på» til det.
 
