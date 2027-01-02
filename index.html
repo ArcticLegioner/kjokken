@@ -210,6 +210,44 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .viewer a{display:block}
 .viewer img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px}
 
+/* Inspirasjon: få retter om gangen og store bilder. Retter uten bilde vises som emaljeskilt. */
+.show-tools{align-items:center;justify-content:space-between}
+.show-count{margin:0}
+.show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:4px 28px 18px}
+.show-card{position:relative;display:flex;flex-direction:column;min-width:0;border:3px solid var(--accent);border-radius:10px;background:var(--surface);overflow:hidden}
+.show-pic{position:relative;display:block;width:100%;padding:0;border:0;border-radius:0;background:var(--rule);color:var(--accent);aspect-ratio:2/1;overflow:hidden}
+.show-pic:focus-visible{outline-offset:-5px}
+.show-pic img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.show-card.no-img .show-pic{flex:1 0 auto;display:grid;place-items:center;padding:22px;background:var(--surface);box-shadow:inset 0 0 0 7px var(--surface),inset 0 0 0 9px var(--accent)}
+.show-sign{font:600 clamp(26px,2.8vw,38px)/1.05 var(--cond);text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+.show-new{position:absolute;top:12px;left:12px;padding:6px 10px;border-radius:6px;background:var(--yellow);color:var(--yellow-ink);font:600 18px/1 var(--cond)}
+/* Bokmerke uten rett: valget ligger oppå bildet, så raden med knapper ikke brytes. */
+.show-chip{position:absolute;top:10px;right:10px;min-height:44px;padding:0 14px;border-radius:8px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font:600 18px/1 var(--cond)}
+.show-body{display:grid;align-content:start;gap:6px;padding:12px 16px 16px;border-top:3px solid var(--accent)}
+.show-body h3{font-size:28px;color:var(--accent);overflow-wrap:anywhere}
+.show-meta{margin:0;color:var(--muted);font-size:17px}
+.show-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.show-hint{padding:0 28px 28px;margin:0}
+/* Den første retten får hele bredden: bildet til venstre, navn og valg til høyre. */
+.show-card.hero{grid-column:1 / -1;flex-direction:row}
+.show-card.hero .show-pic{flex:0 0 60%;width:auto;aspect-ratio:auto;min-height:clamp(230px,calc(100dvh - 540px),400px)}
+.show-card.hero .show-sign{font-size:clamp(44px,5.6vw,84px);line-height:1}
+.show-card.hero .show-body{flex:1;align-content:center;gap:10px;padding:20px 24px;border-top:0;border-left:3px solid var(--accent)}
+.show-card.hero .show-body h3{font-size:clamp(34px,4vw,54px);line-height:1.02}
+.show-card.hero .show-meta{font-size:19px}
+.show-card.hero .show-act{margin-top:10px}
+@media (max-width:760px){
+  .show{grid-template-columns:minmax(0,1fr);padding-left:16px;padding-right:16px}
+  .show-card.hero{flex-direction:column}
+  .show-card.hero .show-pic{flex:none;width:100%;min-height:0;aspect-ratio:16/10}
+  .show-card.hero .show-sign{font-size:40px}
+  .show-card.hero .show-body{padding:12px 16px 16px;border-left:0;border-top:3px solid var(--accent)}
+  .show-card.hero .show-body h3{font-size:32px}
+  .show-hint{padding-left:16px;padding-right:16px}
+}
+/* Lav skjerm: menyen til venstre trekkes sammen, så alle punktene får plass uten rulling. */
+@media (min-width:761px) and (max-height:780px){.rail{gap:2px;padding-top:8px;padding-bottom:8px}.rail a{padding:9px 4px;gap:4px}.rail a svg{width:26px;height:26px}}
+@media (min-width:761px) and (max-height:620px){.rail a{padding:6px 4px;gap:2px;font-size:15px}.rail a svg{width:22px;height:22px}}
 /* Bokmerker */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:4px 28px 28px}
 .tile{position:relative;display:flex;min-height:132px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 3px var(--accent)}
@@ -271,6 +309,8 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 dialog.modal.wide{width:min(1040px,calc(100vw - 32px));max-width:none}
 /* Sju valg i menyen på smale telefoner: litt mindre skrift, så hele navnet får plass. */
 @media (max-width:420px){nav.rail{gap:0;padding-left:2px;padding-right:2px}nav.rail a{padding:8px 0;font-size:12px;letter-spacing:0}}
+@media (max-width:399px){nav.rail a{font-size:11px}}
+@media (max-width:339px){nav.rail a{font-size:10px}}
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;max-width:620px}
 .swatches button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;border:2px solid var(--accent);border-radius:8px;background:none;color:var(--accent);font:600 19px/1 var(--cond)}
 .swatches button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
@@ -2779,7 +2819,7 @@ var qrcode = function() {
 
 // ---------- Faste verdier ----------
 const KEY = 'kjokken.v1';
-const VERSION = 'Versjon 12, 2. januar 2027';
+const VERSION = 'Versjon 14, 2. januar 2027';
 const CATS = ['Frukt og grønt','Meieri og egg','Kjøtt','Fisk og sjømat','Brød og bakervarer','Tørrvarer og hermetikk','Frysevarer','Drikke','Husholdning','Annet'];
 const UNITS = ['', 'g', 'kg', 'ml', 'cl', 'dl', 'l', 'ts', 'ss', 'stk', 'pk', 'boks', 'pose', 'beger', 'glass', 'flaske', 'fedd', 'bunt', 'skive', 'klype', 'neve', 'kopp'];
 const DAYS = ['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag'];
@@ -2809,6 +2849,7 @@ const ICONS = {
   book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',
   no:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
   mark:'<path d="M7 4h10v17l-5-4-5 4z"/>',
+  spark:'<path d="M11 3.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/><path d="M18.5 16v4.5M16.25 18.25h4.5"/>',
   gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
   scale:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M7 7h10M12 7v4"/><circle cx="12" cy="16" r="2.2"/>',
   screen:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
@@ -2914,7 +2955,7 @@ function fmtLong(d){ return d.getDate() + '. ' + MONTHS_LONG[d.getMonth()]; }
 let storageOK = true, corrupt = false;
 function defTemplate(){ return DEF_TEMPLATE.map(([name, amount, unit]) => ({id:uid(), name, amount, unit})); }
 function newDish(o){
-  return Object.assign({id:uid(), title:'', cat:'Middag', type:'', raw:'', tags:'', quick:false, cardId:'', yieldN:0, yieldU:'porsjoner', ingredients:'', steps:'', notes:'', variantId:'', variantP:1, thaw:false, rate:0, seaFrom:0, seaTo:0}, o);
+  return Object.assign({id:uid(), title:'', cat:'Middag', type:'', raw:'', tags:'', quick:false, cardId:'', yieldN:0, yieldU:'porsjoner', ingredients:'', steps:'', notes:'', variantId:'', variantP:1, thaw:false, rate:0, seaFrom:0, seaTo:0, more:0}, o);
 }
 function blank(){
   return {v:2, recipes:[], menu:{}, table:{}, shopping:[], stock:[], wares:[], no:[], yes:[], bookmarks:[], catMemory:{},
@@ -2936,7 +2977,7 @@ function normalize(d){
     yieldN:Math.min(1000, num(r.yieldN, num(r.portions, 0))), yieldU:str(r.yieldU).trim() || 'porsjoner',   // «portions» er feltet fra første versjon
     ingredients:str(r.ingredients), steps:str(r.steps), notes:str(r.notes),
     variantId:str(r.variantId), variantP:Math.min(30, num(r.variantP, 1)) || 1,
-    thaw:!!r.thaw, rate:r.rate > 0 ? 1 : r.rate < 0 ? -1 : 0, seaFrom:month(r.seaFrom), seaTo:month(r.seaTo)}));
+    thaw:!!r.thaw, rate:r.rate > 0 ? 1 : r.rate < 0 ? -1 : 0, seaFrom:month(r.seaFrom), seaTo:month(r.seaTo), more:r.more === 25 || r.more === 50 ? r.more : 0}));
   for (const r of b.recipes) if (!r.seaFrom || !r.seaTo) r.seaFrom = r.seaTo = 0;
   const ids = new Set(b.recipes.map(r => r.id));
   for (const r of b.recipes) if (r.variantId === r.id || !ids.has(r.variantId)) r.variantId = '';
@@ -3210,6 +3251,9 @@ let weekOffset = 0;
 function weekStart(){ return addDays(monday(new Date()), weekOffset * 7); }
 function recipeById(id){ return S.recipes.find(r => r.id === id) || null; }
 function scalesWithPeople(r){ return r.yieldN > 0 && /^porsjon/i.test(r.yieldU); }
+// Retter det går mer av enn vanlig: porsjonene økes med 25 eller 50 prosent og rundes opp til nærmeste halve.
+const MORE = [[0, 'Vanlig'], [25, 'Litt ekstra, 25 % mer'], [50, 'Mye ekstra, 50 % mer']];
+function morePortions(r, n){ return r && r.more > 0 && n > 0 ? Math.ceil(n * (1 + r.more / 100) * 2 - 1e-9) / 2 : n; }
 function hasText(r){ return !!(r.ingredients.trim() || r.steps.trim() || r.notes.trim()); }
 function hasRecipe(r){ return !!(r && (cardOf(r) || hasText(r))); }
 function cardText(m){ return !!(m && (m.ingredients.trim() || m.steps.trim())); }
@@ -3447,7 +3491,7 @@ function addIngredients(r, scope, f, skipped){
     if (S.shopping.some(i => i.key === key)) continue;
     const nm = wareName(splitLine(line).name), w = wareByName(nm);
     if (nm && haveAtHome(nm)){ if (skipped) skipped.add(w ? w.name : nm); continue; }
-    const text = shopLine(scaleLine(line, f || 1));          // uten tilberedning: «1 løk, finhakket» blir «1 løk»
+    const text = cupsToDl(shopLine(scaleLine(line, f || 1)));          // uten tilberedning: «1 løk, finhakket» blir «1 løk»
     S.shopping.push({id:uid(), text, cat:w ? w.cat : guessCat(text), done:false, src:r.title, key});
     n++;
   }
@@ -3464,7 +3508,7 @@ function weekToShop(){
       const r = withCard(x.recipe);
       if (!r || !lines(r.ingredients).length){ skipped++; return; }
       const want = itemPortions(m, n);
-      used++; added += addIngredients(r, key, scalesWithPeople(r) && want > 0 ? want / r.yieldN : 1, have);
+      used++; added += addIngredients(r, key, scalesWithPeople(r) && want > 0 ? morePortions(r, want) / r.yieldN : 1, have);
     });
   }
   if (!used && !skipped){ toast('Uka har ingen retter ennå.'); return; }
@@ -3825,11 +3869,23 @@ function editItem(it){
     it.text = t; it.cat = cat;
     save(); d.close(); render();
   };
+  // Merker varen i varelisten og tar den ut av listen. Den hoppes over neste gang en oppskrift legges inn.
+  const nm = wareName(splitLine(it.text).name);
+  const markHome = () => {
+    upsertWares(it.text);
+    const w = wareByName(nm);
+    if (!w){ toast('Varen kunne ikke merkes.'); return; }
+    w.home = true;
+    S.shopping = S.shopping.filter(i => i.done || wareName(splitLine(i.text).name).toLowerCase() !== nm.toLowerCase());
+    save(); d.close(); render();
+    toast('«' + w.name + '» er merket «har vi som regel» og hoppes over heretter. Endres under Oppskrifter, Varer.');
+  };
   d = modal({
     title:'Endre vare',
     body:h('form', {onsubmit:e => { e.preventDefault(); doSave(); }}, field('Vare', input), h('p', {class:'field'}, h('span', {style:'font-weight:500', text:'Kategori'}), h('small', {text:'Appen husker valget neste gang du legger inn samme vare.'})), box),
     actions:[
       h('button', {class:'btn danger left', type:'button', onclick:() => { S.shopping = S.shopping.filter(i => i !== it); save(); d.close(); render(); }}, 'Slett varen'),
+      nm && nm.length <= 60 ? h('button', {class:'btn', type:'button', id:'item-home', onclick:markHome}, 'Har vi som regel') : null,
       h('button', {class:'btn primary', type:'button', onclick:doSave}, 'Lagre varen')
     ]
   });
@@ -3856,6 +3912,7 @@ function dishMeta(r){
   if (r.quick) out.push('Rask');
   if (r.rate > 0) out.push('Favoritt');
   if (r.rate < 0) out.push('Ikke igjen');
+  if (r.more > 0) out.push(r.more === 25 ? 'Litt ekstra' : 'Mye ekstra');
   if (seasonText(r)) out.push('Sesong: ' + seasonText(r));
   if (r.thaw) out.push('Tines');
   if (r.tags) out.push(r.tags);
@@ -3933,7 +3990,7 @@ function showRecipe(id, portions){
   if (!r) return;
   const ing = lines(r.ingredients), hp = householdPortions(), people = scalesWithPeople(r), card = cardOf(r);
   const step = people || !Number.isInteger(r.yieldN) ? 0.5 : 1;
-  let d, target = r.yieldN > 0 ? (people && portions > 0 ? portions : people && r.cat === 'Middag' && hp > 0 ? hp : r.yieldN) : 0;
+  let d, target = r.yieldN > 0 ? (people && portions > 0 ? morePortions(r, portions) : people && r.cat === 'Middag' && hp > 0 ? morePortions(r, hp) : r.yieldN) : 0;
   const factor = () => r.yieldN > 0 && target > 0 ? target / r.yieldN : 1;
   const ingList = h('ul', {class:'r-ingr'}), scaled = h('p', {class:'hint'}), mark = noMarker(), flagged = flagNote();
   const drawIng = () => {
@@ -3965,6 +4022,7 @@ function showRecipe(id, portions){
       h('button', {class:'btn small', type:'button', 'aria-label':'Tredobbel mengde', onclick:() => st.set(r.yieldN * 3)}, '×3')));
   }
   if (ing.length){ drawIng(); body.push(h('h3', {text:'Ingredienser'}), ingList, flagged, scaled); }
+  if (ing.length && people && r.more > 0) body.push(h('p', {class:'hint', id:'more-note', text:'Retten er merket «' + (r.more === 25 ? 'litt ekstra' : 'mye ekstra') + '». Porsjonene er økt med ' + r.more + ' prosent og rundet opp til nærmeste halve.'}));
   if (ing.length && !r.yieldN) body.push(h('p', {class:'hint', text:'Legg inn hva oppskriften gir under «Endre», så kan mengdene regnes om.'}));
   if (r.steps.trim()) body.push(h('h3', {text:'Fremgangsmåte'}), h('div', {class:'r-text'}, lines(r.steps).map(l => h('p', {text:l}))));
   if (r.notes.trim()) body.push(h('h3', {text:'Notater'}), h('div', {class:'r-text'}, lines(r.notes).map(l => h('p', {text:l}))));
@@ -3990,6 +4048,7 @@ function editRecipe(id){
     variantP:h('input', {type:'text', class:'num', id:'r-variantp', value:fmtNum(r ? r.variantP : 1), inputmode:'decimal', autocomplete:'off'}),
     thaw:h('input', {type:'checkbox', id:'r-thaw', checked:!!(r && r.thaw)}),
     rate:selectEl([['0', 'Ingen'], ['1', 'Favoritt, kommer litt oftere'], ['-1', 'Ikke igjen, trekkes ikke']], String(r ? r.rate : 0), {id:'r-rate'}),
+    more:selectEl(MORE.map(([v, label]) => [String(v), label]), String(r ? r.more || 0 : 0), {id:'r-more'}),
     seaFrom:selectEl(seaOpts, String(r ? r.seaFrom : 0), {id:'r-sea-from'}),
     seaTo:selectEl(seaOpts, String(r ? r.seaTo : 0), {id:'r-sea-to'}),
     card:selectEl([['', 'Ingen']].concat(S.bookmarks.slice().sort(byTitle).map(m => [m.id, m.title + ' (' + cardSource(m) + ')'])), r ? r.cardId : '', {id:'r-card'}),
@@ -4026,7 +4085,7 @@ function editRecipe(id){
     let variantP = parseNum(f.variantP.value);
     if (!(variantP > 0 && variantP <= 30)) variantP = 1;
     const data = {title, cardId:f.card.value, tags:f.tags.value.trim(), cat:f.cat.value, type:isDinner ? f.type.value : '', raw:isDinner ? f.raw.value.trim().toLowerCase() : '', quick:isDinner && f.quick.checked,
-      variantId:isDinner ? f.variant.value : '', variantP, thaw:isDinner && f.thaw.checked, rate:isDinner ? +f.rate.value : 0, seaFrom, seaTo, yieldN, yieldU:f.yieldU.value.trim() || 'porsjoner',
+      variantId:isDinner ? f.variant.value : '', variantP, thaw:isDinner && f.thaw.checked, rate:isDinner ? +f.rate.value : 0, more:+f.more.value, seaFrom, seaTo, yieldN, yieldU:f.yieldU.value.trim() || 'porsjoner',
       ingredients:ing.value(), steps:f.steps.value.trim(), notes:f.notes.value.trim()};
     let rid = id;
     if (r) Object.assign(r, data); else { rid = uid(); S.recipes.push(newDish(Object.assign({id:rid}, data))); }
@@ -4042,7 +4101,8 @@ function editRecipe(id){
       dinner,
       field('Stikkord', f.tags, 'Valgfritt. For eksempel gryte, suppe eller ovnsrett, med komma mellom. Søket finner dem, og ukeplanen unngår samme stikkord to ganger i en uke.'),
       field('Bokmerke med oppskriften', f.card, 'Valgfritt. Lenker, bilder, PDF-er og skrevne oppskrifter legges inn under Bokmerker. Har bokmerket ingredienser, brukes de til handleliste og omregning når feltene under står tomme.'),
-      h('div', {class:'grid3'}, field('Oppskriften gir', f.yieldN, 'Valgfritt. For eksempel 4 eller 1.'), field('Enhet', f.yieldU, 'Porsjoner regnes om til husstanden. Brød, stk og annet ganges opp selv.')),
+      h('div', {class:'grid3'}, field('Oppskriften gir', f.yieldN, 'Valgfritt. For eksempel 4 eller 1.'), field('Enhet', f.yieldU, 'Porsjoner regnes om til husstanden. Brød, stk og annet ganges opp selv.'),
+        field('Mengde til bords', f.more, 'For retter det går mer av. Gjelder når oppskriften regnes om til husstanden.')),
       h('div', {class:'field'}, h('span', {text:'Ingredienser'}), ing.el, h('small', {text:'Valgfritt. Velg varen fra listen eller skriv en ny. Enheten følger varen, så samme vare føres likt i alle oppskrifter.'})),
       field('Fremgangsmåte', f.steps),
       field('Notater', f.notes),
@@ -4063,19 +4123,148 @@ function editRecipe(id){
     ]
   });
 }
-function planRecipe(r){
+function planRecipe(r, make){
   const list = h('div', {class:'pick-list'});
   const today = new Date();
   let d;
   for (let i = 0; i < 14; i++){
     const date = addDays(today, i), key = ymd(date), m = mealOf(key);
     list.append(h('button', {class:'pick-item', type:'button', onclick:() => {
-      setMainDish(key, menuItem(r.id), false); save(); d.close(); render();
+      const dish = make ? make() : r;
+      setMainDish(key, menuItem(dish.id), false); save(); d.close(); render();
       toast('Lagt i ukemenyen ' + DAYS[dayIndex(date)].toLowerCase() + ' ' + fmt(date));
       offerCleanup([key]);
     }}, DAYS[dayIndex(date)] + ' ' + fmtLong(date), h('small', {text:m ? 'Erstatter ' + m.label : 'Ledig'})));
   }
   d = modal({title:'Velg dag', body:[h('p', {text:r.title}), list]});
+}
+
+// ---------- Inspirasjon ----------
+// Et utstillingsvindu over det som ligger inne: få retter om gangen, store bilder og ett trykk til ukemenyen.
+// Utvalget trekkes med vekt på det som ikke har stått på menyen på lenge, favoritter, nye oppskrifter og retter med bilde.
+const SHOW_N = 4;
+let inspo = {cat:'alle', sig:'', order:[], pos:0}, inspoUrls = [];
+function inspoRelease(){ for (const u of inspoUrls) URL.revokeObjectURL(u); inspoUrls = []; }
+function picOf(m){ return m ? m.cover || (m.kind === 'image' ? m.files[0] : null) : null; }
+function keyDate(k){ return new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)); }
+function inspoNew(x){ const t = Date.parse(x.added), age = Date.now() - t; return !isNaN(t) && age >= 0 && age < 30 * 864e5; }
+function inspoItems(){
+  const today = ymd(new Date()), last = new Map(), next = new Map();
+  for (const k of Object.keys(S.menu)){
+    const e = S.menu[k];
+    for (const it of e && Array.isArray(e.items) ? e.items : []){
+      if (!it.rid) continue;
+      if (k < today){ if (!(last.get(it.rid) > k)) last.set(it.rid, k); }
+      else if (!(next.get(it.rid) < k)) next.set(it.rid, k);
+    }
+  }
+  const linked = new Set(), out = [];
+  for (const r of S.recipes){
+    const c = cardOf(r);
+    if (c) linked.add(c.id);
+    if (r.rate < 0 || !inSeason(r, today)) continue;          // «ikke igjen» og retter utenfor sesong vises ikke
+    out.push({id:'r:' + r.id, dish:r, card:c, title:r.title, cat:r.cat, pic:picOf(c), last:last.get(r.id) || '', next:next.get(r.id) || '', added:c ? c.added : ''});
+  }
+  // Bokmerker som ingen rett peker på, er også med. De har ingen kategori før de får en rett.
+  for (const m of S.bookmarks) if (!linked.has(m.id)) out.push({id:'m:' + m.id, dish:null, card:m, title:m.title, cat:'', pic:picOf(m), last:'', next:'', added:m.added});
+  return out;
+}
+function inspoWeight(x, today){
+  const days = x.last ? Math.round((keyDate(today) - keyDate(x.last)) / 864e5) : 90;       // aldri på menyen teller som lenge siden
+  let w = 1 + Math.min(Math.max(days, 0), 90) / 30;
+  if (x.dish && x.dish.rate > 0) w *= 2;
+  if (x.pic) w *= 2;
+  if (inspoNew(x)) w *= 2;
+  if (x.next) w *= 0.25;                   // står alt på menyen framover
+  return w;
+}
+// Vektet, tilfeldig kø: alle retter får plass, og tunge lodd havner oftere foran.
+function inspoDeck(items){
+  const today = ymd(new Date());
+  return items.map(x => ({id:x.id, k:-Math.log(1 - Math.random()) / inspoWeight(x, today)})).sort((a, b) => a.k - b.k).map(x => x.id);
+}
+function inspoMeta(x){
+  const r = x.dish, out = [r ? (r.cat === 'Middag' ? r.type : r.cat) : cardSource(x.card)], today = ymd(new Date());
+  if (r && r.rate > 0) out.push('favoritt');
+  if (x.next){ const d = keyDate(x.next); out.push(x.next === today ? 'på menyen i dag' : 'på menyen ' + DAYS[dayIndex(d)].toLowerCase() + ' ' + fmtLong(d)); }
+  else if (x.last){ const d = keyDate(x.last); out.push('sist på menyen ' + fmtLong(d) + (Date.now() - d > 300 * 864e5 ? ' ' + d.getFullYear() : '')); }     // årstall bare når det er lenge siden
+  else if (r) out.push('ikke stått på menyen');
+  if (r && seasonText(r)) out.push('sesong ' + seasonText(r));
+  const t = out.filter(Boolean).join(', ');
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function inspoImage(id, img){
+  fileGet(id).then(b => {
+    if (!img.isConnected) return;
+    if (!b){ thumbUrl(id).then(u => { if (u && img.isConnected) img.src = u; }); return; }
+    const u = URL.createObjectURL(b);
+    inspoUrls.push(u); img.src = u;
+  });
+}
+// Et bokmerke uten rett får en rett i rettebanken når det legges i ukemenyen eller får kategori.
+function inspoDish(x){
+  if (x.dish) return x.dish;
+  const m = x.card;
+  let dish = S.recipes.find(r => !r.cardId && r.title.toLowerCase() === m.title.toLowerCase());
+  if (dish) dish.cardId = m.id; else { dish = newDish({title:m.title, cardId:m.id, tags:m.tags}); S.recipes.push(dish); }
+  return dish;
+}
+function inspoCard(x, hero){
+  const open = () => x.dish ? openDish(x.dish) : openCard(x.card);
+  const giveCat = () => { const dish = inspoDish(x); save(); render(); editRecipe(dish.id); };
+  const pic = h('button', {class:'show-pic', type:'button', 'aria-label':'Åpne ' + x.title, onclick:open});
+  if (x.pic){ const img = h('img', {alt:''}); pic.append(img); inspoImage(x.pic.id, img); }
+  else pic.append(h('span', {class:'show-sign', text:x.title}));
+  if (inspoNew(x)) pic.append(h('span', {class:'show-new', text:'Ny'}));
+  return h('article', {class:'show-card' + (hero ? ' hero' : '') + (x.pic ? '' : ' no-img'), 'data-id':x.id}, pic,
+    h('div', {class:'show-body'},
+      x.pic ? h('h3', {text:x.title}) : null,
+      h('p', {class:'show-meta', text:inspoMeta(x)}),
+      h('div', {class:'show-act'},
+        h('button', {class:'btn' + (hero ? ' primary' : ''), type:'button', onclick:() => planRecipe({title:x.title}, () => inspoDish(x))}, icon('week'), 'Legg i ukemenyen'),
+        hero ? h('button', {class:'btn', type:'button', onclick:open}, 'Se oppskriften') : null,
+        x.dish || !hero ? null : h('button', {class:'btn', type:'button', onclick:giveCat}, 'Gi kategori'))),
+    x.dish || hero ? null : h('button', {class:'show-chip', type:'button', 'aria-label':'Gi kategori til ' + x.title, onclick:giveCat}, 'Gi kategori'));
+}
+function viewInspo(view, tools){
+  setTitle('Inspirasjon');
+  if (!S.recipes.length && !S.bookmarks.length){
+    view.append(h('p', {class:'empty-state', text:'Ingen retter å vise ennå. Legg inn retter under Oppskrifter eller Bokmerker, så vises de her.'}));
+    return;
+  }
+  const all = inspoItems();
+  if (!all.length){
+    view.append(h('p', {class:'empty-state', text:'Ingen retter passer akkurat nå. Retter merket «ikke igjen» og retter utenfor sesong vises ikke her.'}));
+    return;
+  }
+  const cats = ['alle'].concat(CATEGORIES.filter(c => all.some(x => x.cat === c)), all.some(x => !x.cat) ? ['uten'] : []);
+  if (!cats.includes(inspo.cat)) inspo.cat = 'alle';
+  const pool = all.filter(x => inspo.cat === 'alle' || (inspo.cat === 'uten' ? !x.cat : x.cat === inspo.cat));
+  const byId = new Map(pool.map(x => [x.id, x]));
+  // Samme utvalg står til noen trykker «Vis andre», dagen skifter eller innholdet endres.
+  const sig = ymd(new Date()) + '|' + inspo.cat + '|' + pool.map(x => x.id).sort().join(',');
+  if (sig !== inspo.sig){ inspo.sig = sig; inspo.order = inspoDeck(pool); inspo.pos = 0; }
+  const len = inspo.order.length, ids = [];
+  for (let i = 0; i < Math.min(SHOW_N, len); i++) ids.push(inspo.order[(inspo.pos + i) % len]);     // siste side fylles opp fra starten av køen
+  const page = ids.map(id => byId.get(id)).filter(Boolean);
+  const lead = page.findIndex(x => x.pic);              // en rett med bilde får den store plassen
+  if (lead > 0) page.unshift(page.splice(lead, 1)[0]);
+  if (len > SHOW_N) tools.append(h('button', {class:'btn primary', id:'show-more', type:'button', onclick:() => {
+    inspo.pos += SHOW_N;
+    if (inspo.pos >= len){
+      // Alle er vist. Stokk på nytt, med de som nettopp ble vist bakerst i køen.
+      const shown = new Set(ids), deck = inspoDeck(pool);
+      inspo.order = deck.filter(id => !shown.has(id)).concat(deck.filter(id => shown.has(id)));
+      inspo.pos = 0;
+    }
+    render(); window.scrollTo(0, 0);
+  }}, 'Vis andre'));
+  const pills = h('div', {class:'pills', role:'group', 'aria-label':'Kategori'}, cats.map(c =>
+    h('button', {type:'button', 'aria-pressed':String(inspo.cat === c), onclick:() => { inspo.cat = c; render(); }}, c === 'alle' ? 'Alle' : c === 'uten' ? 'Uten kategori' : c)));
+  view.append(
+    h('div', {class:'filter show-tools'}, cats.length > 2 ? pills : h('span'), h('p', {class:'hint show-count', id:'show-count', text:'Viser ' + page.length + ' av ' + count(pool.length, 'rett', 'retter')})),
+    h('div', {class:'show', id:'show'}, page.map((x, i) => inspoCard(x, i === 0))),
+    page.some(x => !x.pic) ? h('p', {class:'hint show-hint', text:'Retter uten bilde vises som skilt. Legg et bilde på bokmerket til retten, så vises det her.'}) : null);
 }
 
 // ---------- Mengder ----------
@@ -4644,7 +4833,8 @@ function importData(f){
 // ---------- Like varer slås sammen i visningen ----------
 // «2 løk» fra én rett og «1 løk» fra en annen vises som «3 løk». Varene ligger hver for seg i lagringen,
 // så en rett som tas av menyen, fortsatt kan ta sine varer med seg.
-const MASS = {g:1, gram:1, hg:100, kg:1000, kilo:1000}, VOL = {ml:0.01, cl:0.1, dl:1, l:10, liter:10};
+const CUP_DL = 2.5;            // én kopp regnes som 2,5 dl
+const MASS = {g:1, gram:1, hg:100, kg:1000, kilo:1000}, VOL = {ml:0.01, cl:0.1, dl:1, l:10, liter:10, kopp:CUP_DL, kopper:CUP_DL, cup:CUP_DL, cups:CUP_DL};
 const UNIT_ONE = {pakker:'pakke', bokser:'boks', poser:'pose', never:'neve', klyper:'klype', skiver:'skive', bunter:'bunt', kopper:'kopp', flasker:'flaske', kartonger:'kartong'};
 const UNIT_MANY = {pakke:'pakker', boks:'bokser', pose:'poser', neve:'never', klype:'klyper', skive:'skiver', bunt:'bunter', kopp:'kopper', flaske:'flasker', kartong:'kartonger'};
 const SUM_UNITS = new Set(['ss', 'ts', 'stk', 'pk', 'glass', 'fedd', 'beger'].concat(Object.keys(UNIT_MANY), Object.keys(UNIT_ONE), Object.keys(MASS), Object.keys(VOL)));
@@ -5284,7 +5474,7 @@ function clearShop(){
 // Hver vare har navn, butikkategori, en fast enhet og et merke for «har vi som regel».
 // Ingredienser lagres fortsatt som tekstlinjer, så mengder, handleliste og bokmerker virker som før.
 const UNIT_ALIAS = {gram:'g', kilo:'kg', liter:'l', desiliter:'dl', teskje:'ts', teskjeer:'ts', spiseskje:'ss', spiseskjeer:'ss', stykk:'stk', stykker:'stk', pakke:'pk', pakker:'pk',
-  bokser:'boks', poser:'pose', flasker:'flaske', bunter:'bunt', skiver:'skive', klyper:'klype', never:'neve', kopper:'kopp'};
+  bokser:'boks', poser:'pose', flasker:'flaske', bunter:'bunt', skiver:'skive', klyper:'klype', never:'neve', kopper:'kopp', cup:'kopp', cups:'kopp'};
 for (const u of UNITS) if (u) UNIT_ALIAS[u] = u;
 function unitKind(u){ return u === 'g' || u === 'kg' ? 'vekt' : ['ml', 'cl', 'dl', 'l'].includes(u) ? 'volum' : u === 'ts' || u === 'ss' ? 'skje' : 'antall'; }
 // «2 ss paprikapulver» deles i antall, enhet og vare. Linjer uten tall først blir bare vare.
@@ -5302,6 +5492,16 @@ function joinLine(r){
 // Varen i en linje, uten tilberedning og merknader: «løk, finhakket» er varen løk.
 function wareName(name){ return name.replace(/,(?!\d).*$/, '').replace(/\s*\([^)]*\)/g, '').trim(); }
 function shopLine(text){ return text.replace(/,(?!\d).*$/, '').replace(/\s*\([^)]*\)/g, '').trim(); }
+// Kopper regnes om til desiliter på vei til handlelisten, så de legges sammen med resten. Oppskriften viser det kilden sier.
+function cupsToDl(text){
+  const m = text.match(QTY_RE);
+  if (!m || m[3]) return text;                          // uten tall, eller et spenn som «1-2»
+  const u = m[6].trim().match(/^([a-zæøå]+)\.?\s+(.+)$/i);
+  if (!u || !own(UNIT_ALIAS, u[1].toLowerCase()) || UNIT_ALIAS[u[1].toLowerCase()] !== 'kopp') return text;
+  const n = qtyValue(m[2]);
+  if (!isFinite(n) || n <= 0) return text;
+  return m[1] + fmtNum(Math.round(n * CUP_DL * 10) / 10) + ' dl ' + u[2].trim();
+}
 function wareByName(name){ const n = name.trim().toLowerCase(); return n ? S.wares.find(w => w.name.toLowerCase() === n) : undefined; }
 // Nye varenavn i en oppskrift kommer inn i varelisten av seg selv, med enheten de ble ført med.
 function upsertWares(text){
@@ -5403,7 +5603,7 @@ function editWare(w, done){
   const doSave = () => {
     const nm = name.value.trim(), other = wareByName(nm);
     if (!nm){ err.textContent = 'Skriv navnet på varen.'; name.focus(); return; }
-    if (other && other !== w){ err.textContent = nm + ' finnes allerede i varelisten.'; name.focus(); return; }
+    if (other && other !== w){ err.textContent = nm + ' finnes allerede i varelisten. En vare står der én gang. Enheten velger du på raden i oppskriften.'; name.focus(); return; }
     if (w && w.name !== nm){
       // Nytt navn skrives også inn i oppskriftene og bokmerkene som bruker varen.
       const old = w.name.toLowerCase();
@@ -5448,7 +5648,7 @@ function ingredientEditor(id, initial){
       const name = h('input', {type:'text', class:'ing-n', value:r.name, list:listId, autocomplete:'off', placeholder:'Vare', 'aria-label':'Vare, rad ' + (i + 1)});
       const hint = h('small', {class:'ing-hint'});
       // Sier fra når varen ellers føres i en annen type mål, for eksempel dl her og gram andre steder.
-      const note = () => { const w = wareByName(wareName(r.name)); hint.textContent = w && unitKind(w.unit) !== unitKind(r.unit) ? 'Ellers ført i ' + (w.unit || 'antall') + '.' : ''; };
+      const note = () => { const w = wareByName(wareName(r.name)); hint.textContent = r.unit === 'kopp' ? 'I handlelisten regnes 1 kopp som ' + fmtNum(CUP_DL) + ' dl.' : w && unitKind(w.unit) !== unitKind(r.unit) ? 'Ellers ført i ' + (w.unit || 'antall') + '.' : ''; };
       q.oninput = () => { r.q = q.value.trim(); sync(); };
       unit.onchange = () => { r.unit = unit.value; r.set = true; note(); sync(); };
       name.oninput = () => { r.name = name.value; const w = wareByName(wareName(r.name)); if (w && !r.set){ r.unit = w.unit; unit.value = w.unit; } note(); sync(); };
@@ -5730,7 +5930,7 @@ async function importDishes(p){
     const cat = CATEGORIES.includes(x.cat) ? x.cat : 'Middag', dinner = cat === 'Middag', card = await cardFor(x);
     S.recipes.push(newDish({title:txt(x.title), cat, type:dinner && TYPES.includes(x.type) ? x.type : '', raw:dinner ? txt(x.raw).toLowerCase() : '', quick:dinner && !!x.quick,
       tags:txt(x.tags), yieldN:yieldOf(x), yieldU:txt(x.yieldU) || 'porsjoner', notes:cardText(card) ? '' : txt(x.notes), cardId:card ? card.id : '',
-      thaw:dinner && x.thaw === true, seaFrom:month(x.seaFrom) && month(x.seaTo) ? x.seaFrom : 0, seaTo:month(x.seaFrom) && month(x.seaTo) ? x.seaTo : 0}));
+      more:x.more === 25 || x.more === 50 ? x.more : 0, thaw:dinner && x.thaw === true, seaFrom:month(x.seaFrom) && month(x.seaTo) ? x.seaFrom : 0, seaTo:month(x.seaFrom) && month(x.seaTo) ? x.seaTo : 0}));
   }
   for (const x of fill){
     const r = find(txt(x.title)), card = await cardFor(x);
@@ -5985,6 +6185,7 @@ function openWake(){
 // ---------- Ruting og oppstart ----------
 const VIEWS = [
   {id:'uke', label:'Ukemeny', icon:'week', render:viewWeek},
+  {id:'inspirasjon', label:'Inspirasjon', icon:'spark', render:viewInspo},
   {id:'handleliste', label:'Handleliste', icon:'basket', render:viewShop},
   {id:'lager', label:'Lager', icon:'box', render:viewStock},
   {id:'oppskrifter', label:'Oppskrifter', icon:'book', render:viewRecipes},
@@ -6001,6 +6202,7 @@ function render(){
   for (const a of $('#nav').children){ if (a.dataset.id === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   const view = $('#view'), tools = $('#tools'), notice = $('#notice');
   view.replaceChildren(); tools.replaceChildren(); notice.replaceChildren();
+  inspoRelease();
   if (!storageOK) notice.append(h('p', {class:'notice', text:'Nettleseren lar ikke appen lagre. Det du legger inn forsvinner når siden lukkes. Åpne appen i Chrome uten inkognitomodus.'}));
   else if (corrupt) notice.append(h('p', {class:'notice', text:'Det lagrede innholdet kunne ikke leses og er lagt til side. Hent inn en sikkerhetskopi under Oppsett.'}));
   else if (backupDue()) notice.append(backupNotice());

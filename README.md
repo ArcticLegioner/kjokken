@@ -40,6 +40,13 @@ Rettelisten vises i kolonner. Under «Alle» er rettene samlet etter kategori, o
 - Varer merket «har vi som regel» legges ikke i handlelisten fra oppskrifter. Det samme gjelder varer som står i Lager med mer enn grensen for lite igjen. Meldingen sier hva som ble hoppet over. Går dere tom, legger dere varen i handlelisten selv.
 - Tilberedning etter komma, som «løk, finhakket», følger ikke med til handlelisten.
 - Desiliter og gram legges ikke sammen. Appen sier fra i oppskriften når en vare ellers er ført i en annen type mål.
+- En vare står i varelisten én gang. Enheten der er bare forslaget, og hver rad i en oppskrift kan ha sin egen enhet.
+- Kopper regnes om til desiliter på vei til handlelisten, med 2,5 dl per kopp, så de legges sammen med resten. Oppskriften viser det kilden sier. «Cups» leses som kopper.
+- I handlelisten åpner blyanten på en vare knappen «Har vi som regel». Den merker varen i varelisten og tar den ut av listen, også der den står under flere retter.
+
+### Mengde til bords
+
+For retter det går mer av enn vanlig, velges «Litt ekstra» (25 % mer) eller «Mye ekstra» (50 % mer) under «Mengde til bords» på retten. Porsjonene rundes opp til nærmeste halve. Valget gjelder både når oppskriften åpnes og når ukas ingredienser legges i handlelisten, og virker på oppskrifter som er oppgitt i porsjoner. Mangler det jevnt over av én råvare, økes standardmålet for råvaren under Oppsett i stedet.
 
 ## Bokmerker
 
@@ -68,6 +75,17 @@ Under Oppsett velges hvor mange dager i uka som skal være kjøtt, kylling og fi
 - Teksten på dagens rett kan endres for den ene dagen, for eksempel fra Pai til Skinkepai.
 - En dag kan ha inntil tre retter, hver med sitt antall porsjoner.
 - Planen unngår samme rett og samme råvare to ganger i en uke, og lar retter gå på omgang.
+
+## Inspirasjon
+
+Inspirasjon viser fire retter om gangen fra det som ligger inne: rettene i rettebanken, og bokmerker som ingen rett peker på. Den første får stor plass. Retter med bilde viser bildet fra bokmerket, og retter uten bilde vises som skilt med navnet.
+
+- Kategoriene øverst følger innholdet. «Uten kategori» er bokmerker som ikke har fått en rett ennå.
+- «Vis andre» blar videre. Alle retter vises før noen kommer igjen.
+- Utvalget trekkes tilfeldig, med større vekt på retter som ikke har stått på menyen på lenge, favoritter, retter med bilde og oppskrifter som er lagt inn de siste 30 dagene. De siste får merket «Ny». Retter som alt står på menyen framover, kommer sjeldnere.
+- Retter merket «ikke igjen» og retter utenfor sesong vises ikke.
+- Et trykk på bildet åpner oppskriften. «Legg i ukemenyen» legger retten på en dag. Et bokmerke uten rett får da en rett i rettebanken.
+- Utvalget står til noen trykker «Vis andre», dagen skifter eller innholdet endres.
 
 ## Handleliste
 
@@ -134,6 +152,7 @@ Følger det med ingredienser, fremgangsmåte, lenke eller bilde, legges det på 
 | `steps`, `notes` | Fremgangsmåte og merknad. Linjeskift skiller trinnene. |
 | `url` | Lenke til oppskriften på nett. |
 | `thaw` | `true` når retten må tines dagen før. |
+| `more` | 25 eller 50 for retter det går mer av. 0 er vanlig mengde. |
 | `seaFrom`, `seaTo` | Sesong som månedsnummer 1 til 12. 0 betyr hele året. |
 | `image` | Bilde til bokmerket som data-URL (JPEG, PNG eller WebP). Krympes og lagres på enheten. |
 
