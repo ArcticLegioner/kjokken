@@ -33,6 +33,14 @@ Under Oppskrifter ligger alle retter. En rett trenger bare et navn. Ingredienser
 
 Rettelisten vises i kolonner. Under «Alle» er rettene samlet etter kategori, og under «Middag» etter type.
 
+### Varer og ingredienser
+
+- Ingredienser føres som rader: antall, enhet og vare. Varen foreslås fra varelisten, og enheten følger varen, så samme vare føres likt i alle oppskrifter og slås riktig sammen i handlelisten. «Skriv eller lim inn som tekst» gir ett tekstfelt i stedet, og linjene deles i rader når du bytter tilbake.
+- «Varer» under Oppskrifter viser varelisten. Hver vare har navn, fast enhet, kategori i butikken og merket «har vi som regel». Nye varenavn i en oppskrift kommer inn i listen av seg selv. «Hent inn vanlige dagligvarer» legger til en startliste.
+- Varer merket «har vi som regel» legges ikke i handlelisten fra oppskrifter. Det samme gjelder varer som står i Lager med mer enn grensen for lite igjen. Meldingen sier hva som ble hoppet over. Går dere tom, legger dere varen i handlelisten selv.
+- Tilberedning etter komma, som «løk, finhakket», følger ikke med til handlelisten.
+- Desiliter og gram legges ikke sammen. Appen sier fra i oppskriften når en vare ellers er ført i en annen type mål.
+
 ## Bokmerker
 
 Hvert bokmerke er et kort med navn, stikkord og en kilde: en lenke til en nettside, ett eller flere bilder, en PDF eller bare tekst. Bilder kan tas rett med kameraet, for eksempel av en bokside. Søket ser i navn og stikkord.
@@ -63,7 +71,7 @@ Under Oppsett velges hvor mange dager i uka som skal være kjøtt, kylling og fi
 
 ## Handleliste
 
-Varene sorteres i kategorier, og på brede skjermer ligger kategoriene side om side i kolonner. Kategorien gjettes ut fra navnet og kan endres med blyanten. Appen husker valget til neste gang.
+Listen kan vises «Etter butikk» eller «Etter rett». Etter rett står alt som hører til en rett samlet under rettens navn, med en linje om hva dere som regel har. Det passer for å se over listen hjemme. Etter butikk er slik: varene sorteres i kategorier, og på brede skjermer ligger kategoriene side om side i kolonner. Kategorien gjettes ut fra navnet og kan endres med blyanten. Appen husker valget til neste gang.
 
 - Like varer vises som én rad med summen, for eksempel 2 løk og 1 løk som 3 løk. Gram og kilo, og desiliter og liter, regnes sammen. Blyanten på en slik rad viser varene den består av.
 - «QR-kode til telefonen» viser en kode som telefonens kamera kan lese. Listen åpnes da i appen på telefonen, klar til å krysse av. Listen ligger i selve koden, etter `#` i adressen, og sendes ikke til noen server. Telefonen får en kopi: det som krysses av der, krysses ikke av på brettet.
@@ -88,17 +96,46 @@ Oversikt over det som står på lager, for eksempel i kjeller, fryser eller bod.
 
 ## Rettefil
 
-En rettefil er en JSON-fil som legger til retter, dagregler og faste varer uten å slette noe. Den hentes inn under Oppsett, Rettebank. Retter som finnes fra før, hoppes over.
+En rettefil er en JSON-fil som legger til retter, oppskrifter, dagregler og faste varer uten å slette noe. Den hentes inn under Oppsett, Rettebank, med «Hent inn retter fra fil».
+
+- En rett som ikke finnes fra før, legges til.
+- En rett som ligger inne uten oppskrift, får oppskriften fra filen. Type, råvare og andre valg på retten endres ikke.
+- En rett som alt har oppskrift eller bokmerke, hoppes over. Navnet avgjør, uten hensyn til store og små bokstaver.
+
+Følger det med ingredienser, fremgangsmåte, lenke eller bilde, legges det på et bokmerke som retten peker på. Da ligger innholdet ett sted: kortet under Bokmerker viser det, og retten under Oppskrifter bruker det til handleliste og omregning. Finnes lenken alt som bokmerke, brukes det bokmerket.
 
 ```json
 {
   "app": "kjokken",
   "type": "retter",
-  "dishes": [{"title": "Eksempelrett", "cat": "Middag", "type": "Fisk", "raw": "torsk", "quick": true}],
+  "dishes": [
+    {"title": "Eksempelrett", "cat": "Middag", "type": "Fisk", "raw": "torsk", "quick": true},
+    {"title": "Eksempelgryte", "cat": "Middag", "type": "Kjøtt", "raw": "pølser", "tags": "gryte",
+     "yieldN": 4, "yieldU": "porsjoner",
+     "ingredients": "400 g pølser\n1 løk, finhakket\n3 dl ris\n2 ts paprikapulver",
+     "steps": "Stek pølser og løk.\nKok risen.",
+     "notes": "Valgfri merknad.",
+     "url": "https://eksempel.no/oppskrift",
+     "thaw": false, "seaFrom": 0, "seaTo": 0,
+     "image": "data:image/jpeg;base64,..."}
+  ],
   "rules": [{"day": 4, "title": "Eksempelrett", "w": 2, "only": true}],
   "staples": ["Eksempelvare"]
 }
 ```
+
+| Felt | Innhold |
+| --- | --- |
+| `title` | Navnet på retten. Påkrevd. |
+| `cat` | Middag, Frokost og lunsj, Brød, Bakst, Dessert, Snacks eller Annet. Uten verdi: Middag. |
+| `type`, `raw`, `quick` | Gjelder middager: typen ukeplanen teller (Kjøtt, Kylling, Fisk, Grøt, Vegetar eller Annet), råvaren som fri tekst, og merket «rask». |
+| `yieldN`, `yieldU` | Hva oppskriften gir, for eksempel 4 og «porsjoner». |
+| `ingredients` | Én ingrediens per linje: antall, enhet og vare. Tilberedning kan stå etter komma. |
+| `steps`, `notes` | Fremgangsmåte og merknad. Linjeskift skiller trinnene. |
+| `url` | Lenke til oppskriften på nett. |
+| `thaw` | `true` når retten må tines dagen før. |
+| `seaFrom`, `seaTo` | Sesong som månedsnummer 1 til 12. 0 betyr hele året. |
+| `image` | Bilde til bokmerket som data-URL (JPEG, PNG eller WebP). Krympes og lagres på enheten. |
 
 `day` er ukedagen, der 0 er mandag og 6 er søndag. `w` er antall uker av åtte. Rettefiler og sikkerhetskopier inneholder husstandens eget innhold og skal ikke lastes opp til dette repoet.
 
@@ -115,6 +152,14 @@ Mengdene regnes ut fra husstanden under Oppsett: antall voksne og fødselsår fo
 ## Hold skjermen på
 
 Knappen «Skjerm på» holder skjermen tent i 1, 3, 5, 12 eller 24 timer, eller et eget antall timer under «Velg selv» (1 til 48). Den virker bare mens appen vises på skjermen, og krever en nettleser som støtter skjermlås, for eksempel Chrome på Android.
+
+### Skjermplan
+
+«Skjermplan» under Oppsett holder skjermen på i faste perioder, og lar den slukke av seg selv ellers. Hver periode har fra og til og gjelder alle dager, mandag til fredag, eller lørdag og søndag. En periode kan gå over midnatt. Det er plass til åtte perioder, og planen slås av og på med én bryter. Knappen «Skjerm på» viser «Til 08.00» mens en periode gjelder, og manuell tid kan legges oppå.
+
+Appen kan ikke tenne en skjerm som er av. Brettet vekkes med av/på-knappen. Mange brett tenner også skjermen når laderen får strøm, så en tidsbryter på laderen kan gjøre vekkingen. Da må brettet stå uten skjermlås (skjermlås «Ingen», ikke «Sveip»), slik at appen vises med en gang. Sett skjermsparingen på brettet kort, for eksempel ett minutt, så slukker skjermen raskt når en periode er over.
+
+Skjermplanen hører til enheten. Den følger ikke med når en sikkerhetskopi hentes inn på en annen enhet.
 
 ## Utseende og hvilevisning
 

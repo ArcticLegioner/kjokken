@@ -228,6 +228,20 @@ select{width:100%;min-height:50px;padding:10px 14px;background:var(--surface);bo
 .block{padding:0 28px 28px;max-width:70ch}
 .block h2{font-size:28px;color:var(--accent);margin-bottom:10px}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start}
+.ing-rows{display:grid;gap:8px;margin-bottom:10px}
+.ing-rows:empty{display:none}
+.ing-row{display:grid;grid-template-columns:92px 104px minmax(0,1fr) 48px;gap:8px;align-items:center}
+.ing-row input,.ing-row select{min-height:48px;padding:8px 10px}
+.ing-hint{grid-column:1 / -1;margin-top:-4px;color:var(--muted);font-size:15px}
+.ing-hint:empty{display:none}
+.ing-ed textarea{margin-bottom:10px}
+@media (max-width:520px){.ing-row{grid-template-columns:62px 82px minmax(0,1fr) 44px;gap:6px}}
+.have-note{margin:6px 0 0;font-size:15px}
+.ware-cols{columns:300px;column-gap:32px}
+.ware-row{display:flex;align-items:center;gap:8px;border-top:2px solid var(--rule);break-inside:avoid}
+.ware-row .check{flex:1;min-width:0}
+.ware-row small{display:block;color:var(--muted);font-size:14.5px;font-weight:400}
 .st-head p{margin:0 0 12px;color:var(--muted);font-size:18px}
 .st-cols{columns:250px;column-gap:32px;padding:6px 28px 28px}
 .st-place{padding-bottom:14px;break-inside:avoid-column}      /* et sted holdes samlet i én kolonne når det får plass */
@@ -346,6 +360,11 @@ form.grid3{row-gap:8px}
 .wake-opts .btn{min-height:76px;font-size:26px}
 .wake-opts .btn:not(.primary){font-size:22px}
 .wake-own{margin-top:12px;border-bottom:2px solid var(--rule)}
+#sched-box{margin-top:14px;max-width:640px}
+.sched-row{display:grid;grid-template-columns:150px auto 150px minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:8px}
+.sched-row input[type=time]{width:100%;min-height:50px;padding:8px 10px;background:var(--surface);border:2px solid var(--accent);border-radius:6px}
+.sched-row span{color:var(--muted)}
+@media (max-width:520px){.sched-row{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) 44px}.sched-row select{grid-column:1 / 4;grid-row:2}.sched-row .icon-btn{grid-column:4;grid-row:1;width:44px}}
 
 /* Dialoger */
 dialog{color:var(--ink)}
@@ -2760,8 +2779,9 @@ var qrcode = function() {
 
 // ---------- Faste verdier ----------
 const KEY = 'kjokken.v1';
-const VERSION = 'Versjon 11, 1. januar 2027';
+const VERSION = 'Versjon 12, 2. januar 2027';
 const CATS = ['Frukt og grønt','Meieri og egg','Kjøtt','Fisk og sjømat','Brød og bakervarer','Tørrvarer og hermetikk','Frysevarer','Drikke','Husholdning','Annet'];
+const UNITS = ['', 'g', 'kg', 'ml', 'cl', 'dl', 'l', 'ts', 'ss', 'stk', 'pk', 'boks', 'pose', 'beger', 'glass', 'flaske', 'fedd', 'bunt', 'skive', 'klype', 'neve', 'kopp'];
 const DAYS = ['Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag','Søndag'];
 const MONTHS = ['jan.','feb.','mars','apr.','mai','juni','juli','aug.','sep.','okt.','nov.','des.'];
 const MONTHS_LONG = ['januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember'];
@@ -2897,8 +2917,8 @@ function newDish(o){
   return Object.assign({id:uid(), title:'', cat:'Middag', type:'', raw:'', tags:'', quick:false, cardId:'', yieldN:0, yieldU:'porsjoner', ingredients:'', steps:'', notes:'', variantId:'', variantP:1, thaw:false, rate:0, seaFrom:0, seaTo:0}, o);
 }
 function blank(){
-  return {v:2, recipes:[], menu:{}, table:{}, shopping:[], stock:[], no:[], yes:[], bookmarks:[], catMemory:{},
-    settings:{recipients:'', lastBackup:null, backupSnooze:null, theme:'auto', noLabel:'Allergier', noDoc:null, noMark:true, rest:5, wakeOwn:8, full:false, color:'blue', stockCount:null, thawDone:[], autoDir:'', autoDay:'', autoSig:'', autoLast:'', adults:2, kids:[], factors:DEF_FACTORS.slice(), template:defTemplate(),
+  return {v:2, recipes:[], menu:{}, table:{}, shopping:[], stock:[], wares:[], no:[], yes:[], bookmarks:[], catMemory:{},
+    settings:{recipients:'', lastBackup:null, backupSnooze:null, theme:'auto', noLabel:'Allergier', noDoc:null, noMark:true, rest:5, wakeOwn:8, sched:{on:false, rows:[]}, full:false, shopView:'cat', color:'blue', stockCount:null, thawDone:[], autoDir:'', autoDay:'', autoSig:'', autoLast:'', adults:2, kids:[], factors:DEF_FACTORS.slice(), template:defTemplate(),
       staples:DEF_STAPLES.map(text => ({id:uid(), text})),
       plan:{counts:Object.assign({}, DEF_COUNTS), weeks:2, free:true, roll:true, done:[], rules:[], bags:{}}}};
 }
@@ -2938,6 +2958,10 @@ function normalize(d){
   const files = x => arr(x).map(f => ({id:str(f.id), name:str(f.name), type:str(f.type), size:num(f.size, 0)})).filter(f => /^[\w-]{6,80}$/.test(f.id)).slice(0, 12);
   const tol = x => arr(x).map(t => ({id:str(t.id) || uid(), name:str(t.name).trim(), note:str(t.note).trim(), group:TOL_GROUPS.includes(t.group) ? t.group : 'Annet', files:files(t.files)})).filter(t => t.name);
   b.no = tol(d.no); b.yes = tol(d.yes);
+  // Vareliste: navn, butikkategori, fast enhet og merket «har vi som regel». Samme navn tas bare med én gang.
+  const seenW = new Set();
+  b.wares = arr(d.wares).map(w => ({id:str(w.id) || uid(), name:str(w.name).trim().slice(0, 60), cat:CATS.includes(w.cat) ? w.cat : 'Annet', unit:UNITS.includes(w.unit) ? w.unit : '', home:w.home === true}))
+    .filter(w => w.name && !seenW.has(w.name.toLowerCase()) && seenW.add(w.name.toLowerCase()));
   // Lager: antall på lager, antall ved fullt lager, grense for «lite igjen» og sted.
   b.stock = arr(d.stock).map(x => { const full = int(x.full, 1, 99, 1); return {id:str(x.id) || uid(), name:str(x.name).trim().slice(0, 60), n:int(x.n, 0, 99, 0), full, min:Math.min(int(x.min, 0, 98, 0), full - 1), place:str(x.place).trim().slice(0, 40)}; }).filter(x => x.name);
   // Bokmerker er kort med én kilde: lenke, bilder eller PDF. Eldre bokmerker er lenker.
@@ -2970,8 +2994,10 @@ function normalize(d){
   st.noMark = s.noMark !== false;
   st.rest = [0, 2, 5, 15].includes(s.rest) ? s.rest : 5;
   st.wakeOwn = Number.isInteger(s.wakeOwn) && s.wakeOwn >= 1 && s.wakeOwn <= 48 ? s.wakeOwn : 8;
+  st.sched = normSched(s.sched);
   st.color = ['blue', 'green', 'plum', 'amber'].includes(s.color) ? s.color : 'blue';
   st.full = s.full === true;
+  st.shopView = s.shopView === 'dish' ? 'dish' : 'cat';
   st.stockCount = s.stockCount && typeof s.stockCount.t === 'string' ? {t:s.stockCount.t, changed:int(s.stockCount.changed, 0, 999, 0)} : null;
   if (Array.isArray(s.thawDone)) st.thawDone = s.thawDone.filter(k => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k)).slice(-6);
   st.autoDir = str(s.autoDir).slice(0, 80); st.autoDay = str(s.autoDay); st.autoSig = str(s.autoSig); st.autoLast = str(s.autoLast);
@@ -3006,6 +3032,7 @@ function load(){
   }
 }
 function save(){
+  syncWares();          // nye varenavn i oppskrifter og bokmerker kommer inn i varelisten
   if (!storageOK) return false;
   try { localStorage.setItem(KEY, JSON.stringify(S)); return true; }
   catch (e) { toast('Kunne ikke lagre. Nettleserens lagring er full eller blokkert.'); return false; }
@@ -3412,13 +3439,16 @@ function pickMeal(date){
   draw(); drawList();
 }
 // f er forholdet mellom ønsket mengde og det oppskriften gir.
-function addIngredients(r, scope, f){
+// Varer merket «har vi som regel», og varer som står i Lager over grensen, hoppes over og samles i «skipped».
+function addIngredients(r, scope, f, skipped){
   let n = 0;
   for (const line of lines(r.ingredients)){
     const key = scope + '|' + r.id + '|' + line.toLowerCase();
     if (S.shopping.some(i => i.key === key)) continue;
-    const text = scaleLine(line, f || 1);
-    S.shopping.push({id:uid(), text, cat:guessCat(text), done:false, src:r.title, key});
+    const nm = wareName(splitLine(line).name), w = wareByName(nm);
+    if (nm && haveAtHome(nm)){ if (skipped) skipped.add(w ? w.name : nm); continue; }
+    const text = shopLine(scaleLine(line, f || 1));          // uten tilberedning: «1 løk, finhakket» blir «1 løk»
+    S.shopping.push({id:uid(), text, cat:w ? w.cat : guessCat(text), done:false, src:r.title, key});
     n++;
   }
   return n;
@@ -3426,6 +3456,7 @@ function addIngredients(r, scope, f){
 function weekToShop(){
   const start = weekStart();
   let added = 0, used = 0, skipped = 0;
+  const have = new Set();
   for (let i = 0; i < 7; i++){
     const key = ymd(addDays(start, i)), m = mealOf(key);
     if (!m) continue;
@@ -3433,14 +3464,15 @@ function weekToShop(){
       const r = withCard(x.recipe);
       if (!r || !lines(r.ingredients).length){ skipped++; return; }
       const want = itemPortions(m, n);
-      used++; added += addIngredients(r, key, scalesWithPeople(r) && want > 0 ? want / r.yieldN : 1);
+      used++; added += addIngredients(r, key, scalesWithPeople(r) && want > 0 ? want / r.yieldN : 1, have);
     });
   }
   if (!used && !skipped){ toast('Uka har ingen retter ennå.'); return; }
   if (!used){ toast('Ingen av ukas retter har ingredienser. Legg dem inn i oppskriften først.'); return; }
   save(); render();
   const skip = skipped ? ' ' + count(skipped, 'rett', 'retter') + ' uten ingredienser ble hoppet over.' : '';
-  toast(added ? 'La til ' + count(added, 'vare', 'varer') + ' i handlelisten.' + skip : 'Ukas ingredienser ligger allerede i handlelisten.' + skip);
+  const home = have.size ? ' Hoppet over det dere har: ' + Array.from(have).join(', ') + '.' : '';
+  toast((added ? 'La til ' + count(added, 'vare', 'varer') + ' i handlelisten.' : have.size ? 'Ingenting å legge til.' : 'Ukas ingredienser ligger allerede i handlelisten.') + home + skip);
 }
 function shareWeek(){
   const start = weekStart(), out = ['Ukemeny uke ' + isoWeek(start), ''];
@@ -3679,7 +3711,7 @@ function openHistory(){
 
 // ---------- Handleliste ----------
 let focusAfter = null;
-function viewShop(view){
+function viewShop(view, tools){
   setTitle('Handleliste');
   const input = h('input', {type:'text', id:'shop-add', placeholder:'Legg til en vare', autocomplete:'off', enterkeyhint:'done', 'aria-label':'Ny vare'});
   view.append(h('div', {class:'pad'}, h('form', {class:'inline', onsubmit:e => {
@@ -3697,20 +3729,35 @@ function viewShop(view){
     view.append(h('p', {class:'empty-state', style:'padding-top:24px', text:'Handlelisten er tom. Skriv inn en vare over, trykk på en fast vare, eller hent ukas ingredienser fra Ukemeny.'}));
     return;
   }
-  const cols = h('div', {class:'shop-cols'});
-  for (const cat of CATS){
+  const cols = h('div', {class:'shop-cols'}), byDish = S.settings.shopView === 'dish';
+  if (tools) tools.append(h('div', {class:'seg', id:'shop-view', role:'group', 'aria-label':'Visning av handlelisten'},
+    h('button', {type:'button', 'aria-pressed':String(!byDish), onclick:() => { S.settings.shopView = 'cat'; save(); render(); }}, 'Etter butikk'),
+    h('button', {type:'button', 'aria-pressed':String(byDish), onclick:() => { S.settings.shopView = 'dish'; save(); render(); }}, 'Etter rett')));
+  const rowEl = r => {
+    const row = h('div', {class:'item' + (r.done ? ' done' : '')});
+    const cb = h('input', {type:'checkbox', checked:r.done, onchange:() => { for (const it of r.items) it.done = cb.checked; row.classList.toggle('done', cb.checked); save(); }});
+    row.append(
+      h('label', null, cb, h('span', null, h('span', {class:'txt', text:r.text}), r.src ? h('span', {class:'src', text:r.src}) : null)),
+      h('button', {class:'icon-btn', type:'button', 'aria-label':'Endre ' + r.text, onclick:() => r.items.length > 1 ? openGroup(r) : editItem(r.items[0])}, icon('edit'))
+    );
+    return row;
+  };
+  if (byDish){
+    // Etter rett: alt som hører til en rett står samlet, så det er lett å se over hva dere har og ikke har.
+    const groups = new Map();
+    for (const it of S.shopping){ const g = it.src || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(it); }
+    const names = Array.from(groups.keys()).sort((a, b) => !a - !b || (a === 'Lager') - (b === 'Lager') || coll.compare(a, b));
+    for (const g of names){
+      const items = groups.get(g), box = h('div', {class:'list'}), home = g ? homeFor(items) : [];
+      for (const it of items) box.append(rowEl({items:[it], text:it.text, done:it.done, src:''}));
+      cols.append(h('section', {class:'shop-cat'}, h('h2', {class:'cat', text:g || 'Lagt til selv'}), box,
+        home.length ? h('p', {class:'hint have-note', text:'Har dere som regel: ' + home.join(', ') + '.'}) : null));
+    }
+  } else for (const cat of CATS){
     const list = shopRows(cat);
     if (!list.length) continue;
     const box = h('div', {class:'list'});
-    for (const r of list){
-      const row = h('div', {class:'item' + (r.done ? ' done' : '')});
-      const cb = h('input', {type:'checkbox', checked:r.done, onchange:() => { for (const it of r.items) it.done = cb.checked; row.classList.toggle('done', cb.checked); save(); }});
-      row.append(
-        h('label', null, cb, h('span', null, h('span', {class:'txt', text:r.text}), r.src ? h('span', {class:'src', text:r.src}) : null)),
-        h('button', {class:'icon-btn', type:'button', 'aria-label':'Endre ' + r.text, onclick:() => r.items.length > 1 ? openGroup(r) : editItem(r.items[0])}, icon('edit'))
-      );
-      box.append(row);
-    }
+    for (const r of list) box.append(rowEl(r));
     cols.append(h('section', {class:'shop-cat'}, h('h2', {class:'cat', text:cat}), box));
   }
   view.append(cols);
@@ -3821,6 +3868,7 @@ function dishMeta(r){
 function viewRecipes(view, tools){
   setTitle('Oppskrifter');
   tools.append(
+    h('button', {class:'btn', id:'wares-btn', type:'button', onclick:openWares}, 'Varer'),
     h('button', {class:'btn', type:'button', onclick:quickAdd}, 'Legg inn flere'),
     h('button', {class:'btn primary', type:'button', onclick:() => editRecipe(null)}, icon('plus'), 'Ny oppskrift'));
   if (!S.recipes.length){
@@ -3896,11 +3944,11 @@ function showRecipe(id, portions){
   };
   const body = [h('div', {class:'r-actions'},
     card && card.kind === 'link' ? h('a', {class:'btn primary', href:card.url, target:'_blank', rel:'noopener noreferrer'}, icon('ext'), 'Åpne nettsiden') : null,
-    card && card.kind !== 'link' ? h('button', {class:'btn primary', type:'button', onclick:() => openCard(card)}, icon('book'), card.kind === 'pdf' ? 'Åpne PDF-en' : 'Vis bildene') : null,
+    card && card.kind !== 'link' && (card.kind !== 'text' || card.cover) ? h('button', {class:'btn primary', type:'button', onclick:() => openCard(card)}, icon('book'), card.kind === 'pdf' ? 'Åpne PDF-en' : card.kind === 'text' ? 'Vis bildet' : 'Vis bildene') : null,
     h('button', {class:'btn', type:'button', onclick:() => planRecipe(r)}, icon('week'), 'Legg i ukemenyen'),
     ing.length ? h('button', {class:'btn', type:'button', onclick:() => {
-      const n = addIngredients(r, 'oppskrift', factor()); save(); render();
-      toast(n ? 'La til ' + count(n, 'vare', 'varer') + ' i handlelisten.' : 'Ingrediensene ligger allerede i handlelisten.');
+      const have = new Set(), n = addIngredients(r, 'oppskrift', factor(), have); save(); render();
+      toast(addedToast(n, have));
     }}, icon('basket'), 'Legg ingrediensene i handlelisten') : null,
     h('button', {class:'btn', type:'button', onclick:() => shareBox('Del oppskriften', 'Oppskrift: ' + r.title, recipeText(r))}, icon('share'), 'Del')
   )];
@@ -3931,6 +3979,7 @@ function editRecipe(id){
   const others = S.recipes.filter(x => x !== r && x.cat === 'Middag').sort(byTitle);
   const raws = Array.from(new Set(S.recipes.map(x => x.raw).filter(Boolean))).sort(coll.compare);
   const seaOpts = [['0', 'Hele året']].concat(MONTHS_LONG.map((m, i) => [String(i + 1), m.charAt(0).toUpperCase() + m.slice(1)]));
+  const ing = ingredientEditor('r-ingr', r ? r.ingredients : '');
   const f = {
     title:h('input', {type:'text', id:'r-title', value:r ? r.title : '', autocomplete:'off'}),
     cat:selectEl(CATEGORIES, r ? r.cat : (CATEGORIES.includes(rFilter) ? rFilter : 'Middag'), {id:'r-cat'}),
@@ -3947,7 +3996,6 @@ function editRecipe(id){
     tags:h('input', {type:'text', id:'r-tags', value:r ? r.tags : '', placeholder:'gryte, suppe, ovnsrett', autocomplete:'off', autocapitalize:'none'}),
     yieldN:h('input', {type:'text', class:'num', id:'r-yield', value:r && r.yieldN ? fmtNum(r.yieldN) : '', inputmode:'decimal', autocomplete:'off'}),
     yieldU:h('input', {type:'text', id:'r-unit', value:r ? r.yieldU : 'porsjoner', placeholder:'porsjoner, brød, stk', autocomplete:'off', autocapitalize:'none'}),
-    ingredients:h('textarea', {rows:'7', id:'r-ingr', value:r ? r.ingredients : '', placeholder:'400 g kjøttdeig\n1 løk'}),
     steps:h('textarea', {rows:'7', id:'r-steps', value:r ? r.steps : ''}),
     notes:h('textarea', {rows:'3', id:'r-notes', value:r ? r.notes : ''})
   };
@@ -3979,7 +4027,7 @@ function editRecipe(id){
     if (!(variantP > 0 && variantP <= 30)) variantP = 1;
     const data = {title, cardId:f.card.value, tags:f.tags.value.trim(), cat:f.cat.value, type:isDinner ? f.type.value : '', raw:isDinner ? f.raw.value.trim().toLowerCase() : '', quick:isDinner && f.quick.checked,
       variantId:isDinner ? f.variant.value : '', variantP, thaw:isDinner && f.thaw.checked, rate:isDinner ? +f.rate.value : 0, seaFrom, seaTo, yieldN, yieldU:f.yieldU.value.trim() || 'porsjoner',
-      ingredients:f.ingredients.value.trim(), steps:f.steps.value.trim(), notes:f.notes.value.trim()};
+      ingredients:ing.value(), steps:f.steps.value.trim(), notes:f.notes.value.trim()};
     let rid = id;
     if (r) Object.assign(r, data); else { rid = uid(); S.recipes.push(newDish(Object.assign({id:rid}, data))); }
     save(); d.close(); render();
@@ -3995,7 +4043,7 @@ function editRecipe(id){
       field('Stikkord', f.tags, 'Valgfritt. For eksempel gryte, suppe eller ovnsrett, med komma mellom. Søket finner dem, og ukeplanen unngår samme stikkord to ganger i en uke.'),
       field('Bokmerke med oppskriften', f.card, 'Valgfritt. Lenker, bilder, PDF-er og skrevne oppskrifter legges inn under Bokmerker. Har bokmerket ingredienser, brukes de til handleliste og omregning når feltene under står tomme.'),
       h('div', {class:'grid3'}, field('Oppskriften gir', f.yieldN, 'Valgfritt. For eksempel 4 eller 1.'), field('Enhet', f.yieldU, 'Porsjoner regnes om til husstanden. Brød, stk og annet ganges opp selv.')),
-      field('Ingredienser', f.ingredients, 'Valgfritt. Én ingrediens per linje, med mengden først. Linjene blir varer i handlelisten.'),
+      h('div', {class:'field'}, h('span', {text:'Ingredienser'}), ing.el, h('small', {text:'Valgfritt. Velg varen fra listen eller skriv en ny. Enheten følger varen, så samme vare føres likt i alle oppskrifter.'})),
       field('Fremgangsmåte', f.steps),
       field('Notater', f.notes),
       err),
@@ -4427,8 +4475,8 @@ async function viewCard(m){
       m.kind === 'link' ? h('a', {class:'btn primary', href:m.url, target:'_blank', rel:'noopener noreferrer'}, icon('ext'), 'Åpne nettsiden') : null,
       m.kind === 'pdf' ? h('button', {class:'btn primary', type:'button', onclick:() => openPdf(m)}, icon('ext'), 'Åpne PDF-en') : null,
       ing.length ? h('button', {class:'btn', type:'button', onclick:() => {
-        const n = addIngredients({id:m.id, title:m.title, ingredients:m.ingredients}, 'bokmerke', 1); save(); render();
-        toast(n ? 'La til ' + count(n, 'vare', 'varer') + ' i handlelisten.' : 'Ingrediensene ligger allerede i handlelisten.');
+        const have = new Set(), n = addIngredients({id:m.id, title:m.title, ingredients:m.ingredients}, 'bokmerke', 1, have); save(); render();
+        toast(addedToast(n, have));
       }}, icon('basket'), 'Legg ingrediensene i handlelisten') : null),
     h('p', {class:'hint', text:[cardSource(m), m.tags].filter(Boolean).join(', ')}),
     h('div', {class:'card-view' + (pics ? '' : ' solo')}, text, pics ? pics.el : null)],
@@ -4442,7 +4490,7 @@ function editMark(id, after){
   const title = h('input', {type:'text', id:'m-title', value:m ? m.title : '', autocomplete:'off'});
   const tags = h('input', {type:'text', id:'m-tags', value:m ? m.tags : '', placeholder:'kylling, gryte, hverdag', autocomplete:'off', autocapitalize:'none'});
   const url = h('input', {type:'url', id:'m-url', value:m && m.kind === 'link' ? m.url : '', placeholder:'matprat.no', autocomplete:'off', inputmode:'url'});
-  const ingr = h('textarea', {rows:'6', id:'m-ingr', value:m ? m.ingredients : '', placeholder:'400 g torskefilet\n3 dl melk'});
+  const ingEd = ingredientEditor('m-ingr', m ? m.ingredients : '');
   const steps = h('textarea', {rows:'6', id:'m-steps', value:m ? m.steps : ''});
   const yN = h('input', {type:'text', class:'num', id:'m-yield', value:m && m.yieldN ? fmtNum(m.yieldN) : '', inputmode:'decimal', autocomplete:'off'});
   const yU = h('input', {type:'text', id:'m-unit', value:m ? m.yieldU : 'porsjoner', placeholder:'porsjoner, brød, stk', autocomplete:'off', autocapitalize:'none'});
@@ -4476,7 +4524,7 @@ function editMark(id, after){
   const doSave = async () => {
     if (busy || pics.busy() || cover.busy()) return;
     const files = kind === 'image' ? pics.files() : kind === 'pdf' ? doc : [];
-    const written = {ingredients:ingr.value.trim(), steps:steps.value.trim(), yieldN:0, yieldU:yU.value.trim() || 'porsjoner'};
+    const written = {ingredients:ingEd.value(), steps:steps.value.trim(), yieldN:0, yieldU:yU.value.trim() || 'porsjoner'};
     if (yN.value.trim()){
       written.yieldN = parseNum(yN.value);
       if (!(written.yieldN > 0 && written.yieldN <= 1000)){ err.textContent = 'Antallet oppskriften gir, må være et tall større enn 0.'; yN.focus(); return; }
@@ -4487,7 +4535,7 @@ function editMark(id, after){
       if (!u){ err.textContent = 'Skriv inn en gyldig nettadresse, for eksempel matprat.no.'; url.focus(); return; }
       data = {title:title.value.trim() || host(u), url:u};
     } else {
-      if (kind === 'text' && !written.ingredients && !written.steps){ err.textContent = 'Skriv inn ingredienser eller fremgangsmåte.'; ingr.focus(); return; }
+      if (kind === 'text' && !written.ingredients && !written.steps){ err.textContent = 'Skriv inn ingredienser eller fremgangsmåte.'; return; }
       if (kind !== 'text' && !files.length){ err.textContent = kind === 'image' ? 'Legg til minst ett bilde.' : 'Velg en PDF-fil.'; return; }
       if (!title.value.trim()){ err.textContent = 'Gi bokmerket et navn, så er det lett å finne igjen.'; title.focus(); return; }
       data = {title:title.value.trim(), url:''};
@@ -4515,7 +4563,7 @@ function editMark(id, after){
       h('div', {class:'field'}, h('span', {class:'lbl', text:'Kilde'}), seg), src, coverBox,
       h('h3', {text:'Skrevet oppskrift'}),
       h('p', {class:'hint', style:'margin:0 0 12px', text:'Valgfritt. Da kan oppskriften leses uten å zoome i et bilde, og ingrediensene kan legges i handlelisten.'}),
-      field('Ingredienser', ingr, 'Én ingrediens per linje, med mengden først.'),
+      h('div', {class:'field'}, h('span', {text:'Ingredienser'}), ingEd.el, h('small', {text:'Velg varen fra listen eller skriv en ny. Enheten følger varen.'})),
       field('Fremgangsmåte', steps),
       h('div', {class:'grid3'}, field('Oppskriften gir', yN, 'Valgfritt. For eksempel 4.'), field('Enhet', yU)),
       err, pdf),
@@ -4736,9 +4784,9 @@ const snapPut = (k, v) => fileTx('readwrite', s => s.put(v, k), 'snaps');
 const snapGet = k => fileTx('readonly', s => s.get(k), 'snaps').catch(() => null);
 const snapDel = k => fileTx('readwrite', s => s.delete(k), 'snaps').catch(() => {});
 const snapKeys = () => fileTx('readonly', s => s.getAllKeys(), 'snaps').catch(() => []);
-const DEVICE_KEYS = ['autoDir', 'autoDay', 'autoSig', 'autoLast', 'full'];        // hører til enheten, ikke til innholdet
+const DEVICE_KEYS = ['autoDir', 'autoDay', 'autoSig', 'autoLast', 'full', 'sched'];        // hører til enheten, ikke til innholdet
 let snapDay = '', dirNeeds = false, dirFailed = false, autoBusy = false, autoTried = 0;
-function hasContent(){ return !!(S.recipes.length || Object.keys(S.menu).length || S.shopping.length || S.stock.length || S.no.length || S.yes.length || S.bookmarks.length); }
+function hasContent(){ return !!(S.recipes.length || Object.keys(S.menu).length || S.shopping.length || S.stock.length || S.wares.length || S.no.length || S.yes.length || S.bookmarks.length); }
 // Én kopi av innholdet per dag, tatt første gang appen er i bruk den dagen. De sju siste beholdes.
 async function dailySnapshot(){
   const today = ymd(new Date());
@@ -5232,6 +5280,197 @@ function clearShop(){
   ], actions:[h('button', {class:'btn', type:'button', onclick:() => d.close()}, 'Avbryt'), go]});
 }
 
+// ---------- Vareliste: samme vare føres likt i alle oppskrifter ----------
+// Hver vare har navn, butikkategori, en fast enhet og et merke for «har vi som regel».
+// Ingredienser lagres fortsatt som tekstlinjer, så mengder, handleliste og bokmerker virker som før.
+const UNIT_ALIAS = {gram:'g', kilo:'kg', liter:'l', desiliter:'dl', teskje:'ts', teskjeer:'ts', spiseskje:'ss', spiseskjeer:'ss', stykk:'stk', stykker:'stk', pakke:'pk', pakker:'pk',
+  bokser:'boks', poser:'pose', flasker:'flaske', bunter:'bunt', skiver:'skive', klyper:'klype', never:'neve', kopper:'kopp'};
+for (const u of UNITS) if (u) UNIT_ALIAS[u] = u;
+function unitKind(u){ return u === 'g' || u === 'kg' ? 'vekt' : ['ml', 'cl', 'dl', 'l'].includes(u) ? 'volum' : u === 'ts' || u === 'ss' ? 'skje' : 'antall'; }
+// «2 ss paprikapulver» deles i antall, enhet og vare. Linjer uten tall først blir bare vare.
+function splitLine(line){
+  const m = line.match(QTY_RE);
+  if (!m) return {q:'', unit:'', name:line.trim()};
+  const q = line.slice(m[1].length, line.length - m[6].length).trim(), rest = m[6].trim();
+  const t = rest.match(/^([a-zæøå]+)\.?\s+(.+)$/i), unit = t && own(UNIT_ALIAS, t[1].toLowerCase()) ? UNIT_ALIAS[t[1].toLowerCase()] : '';
+  return {q, unit, name:unit ? t[2].trim() : rest};
+}
+function joinLine(r){
+  const many = r.unit && own(UNIT_MANY, r.unit) && qtyValue(r.q) !== 1 ? UNIT_MANY[r.unit] : r.unit;
+  return [r.q, many, r.name.trim()].filter(Boolean).join(' ');
+}
+// Varen i en linje, uten tilberedning og merknader: «løk, finhakket» er varen løk.
+function wareName(name){ return name.replace(/,(?!\d).*$/, '').replace(/\s*\([^)]*\)/g, '').trim(); }
+function shopLine(text){ return text.replace(/,(?!\d).*$/, '').replace(/\s*\([^)]*\)/g, '').trim(); }
+function wareByName(name){ const n = name.trim().toLowerCase(); return n ? S.wares.find(w => w.name.toLowerCase() === n) : undefined; }
+// Nye varenavn i en oppskrift kommer inn i varelisten av seg selv, med enheten de ble ført med.
+function upsertWares(text){
+  let added = 0;
+  for (const line of lines(text)){
+    const r = splitLine(line), nm = wareName(r.name);
+    if (!nm || nm.length > 60 || wareByName(nm)) continue;
+    S.wares.push({id:uid(), name:nm, cat:guessCat(nm), unit:r.unit, home:false}); added++;
+  }
+  return added;
+}
+function syncWares(){
+  let n = 0;
+  for (const r of S.recipes) n += upsertWares(r.ingredients);
+  for (const m of S.bookmarks) n += upsertWares(m.ingredients);
+  return n;
+}
+function wareUse(w){
+  const hit = t => lines(t).some(l => wareName(splitLine(l).name).toLowerCase() === w.name.toLowerCase());
+  return S.recipes.filter(r => hit(r.ingredients)).length + S.bookmarks.filter(m => hit(m.ingredients)).length;
+}
+// Har vi den? Merket «har vi som regel», eller ført i Lager med mer enn grensen for lite igjen.
+function haveAtHome(name){
+  const w = wareByName(name);
+  if (w && w.home) return true;
+  const st = S.stock.find(x => x.name.toLowerCase() === name.toLowerCase());
+  return !!st && st.n > st.min;
+}
+// Varene i rettene bak disse linjene som dere som regel har, og som derfor ikke står i listen.
+function homeFor(items){
+  const out = new Set();
+  for (const it of items){
+    const k = (it.key || '').split('|');
+    if (k.length < 3) continue;
+    const rec = k[0] === 'bokmerke' ? null : recipeById(k[1]), r = k[0] === 'bokmerke' ? S.bookmarks.find(m => m.id === k[1]) : rec ? withCard(rec) : null;
+    if (!r) continue;
+    for (const l of lines(r.ingredients)){ const nm = wareName(splitLine(l).name); if (nm && haveAtHome(nm)){ const w = wareByName(nm); out.add(w ? w.name : nm); } }
+  }
+  return Array.from(out);
+}
+function addedToast(n, skipped){
+  const skip = skipped.size ? ' Hoppet over det dere har: ' + Array.from(skipped).join(', ') + '.' : '';
+  return (n ? 'La til ' + count(n, 'vare', 'varer') + ' i handlelisten.' : skipped.size ? 'Ingenting å legge til.' : 'Ingrediensene ligger allerede i handlelisten.') + skip;
+}
+// En nøytral startliste med vanlige dagligvarer: navn, kategori, enhet og om de fleste har den stående.
+const WARE_START = ('løk|0,rødløk|0,hvitløk|0|fedd,gulrot|0,potet|0,søtpotet|0,paprika|0,tomat|0,agurk|0,brokkoli|0,blomkål|0,purre|0,squash|0,sopp|0|g,spinat|0|g,salat|0,kål|0,kålrot|0,sellerirot|0,' +
+  'ingefær|0,chili|0,sitron|0,lime|0,eple|0,banan|0,appelsin|0,avokado|0,vårløk|0,persille|0|bunt,gressløk|0|bunt,dill|0|bunt,koriander|0|bunt,' +
+  'melk|1|dl,matfløte|1|dl,kremfløte|1|dl,rømme|1|beger,crème fraîche|1|beger,smør|1|g,margarin|1|g,egg|1,ost|1|g,revet ost|1|g,kremost|1|g,yoghurt|1|dl,kesam|1|beger,parmesan|1|g,fetaost|1|g,' +
+  'kjøttdeig|2|g,karbonadedeig|2|g,kyllingfilet|2|g,kyllinglår|2|stk,kyllingkjøttdeig|2|g,svinekoteletter|2|stk,bacon|2|g,pølser|2|stk,skinke|2|g,biff|2|g,lammekjøtt|2|g,svinekjøtt|2|g,storfekjøtt|2|g,' +
+  'laks|3|g,torsk|3|g,sei|3|g,hyse|3|g,fiskekaker|3|stk,fiskeboller|3|boks,fiskepinner|3|pk,reker|3|g,tunfisk|3|boks,makrell i tomat|3|boks,' +
+  'brød|4,rundstykker|4,tortillalefser|4|pk,pitabrød|4|pk,hamburgerbrød|4|pk,pølsebrød|4|pk,lomper|4|pk,flatbrød|4|pk,' +
+  'ris|5|dl,pasta|5|g,spaghetti|5|g,nudler|5|pk,hvetemel|5|dl,havregryn|5|dl,grøtris|5|dl,linser|5|dl,hermetiske tomater|5|boks,tomatpuré|5|ss,kokosmelk|5|boks,mais|5|boks,kidneybønner|5|boks,kikerter|5|boks,' +
+  'tacokrydder|5|pose,tacosaus|5|glass,ketchup|5|ss,sennep|5|ss,honning|5|ss,sirup|5|ss,rosiner|5|dl,melis|5|dl,tørrgjær|5|ts,' +
+  'sukker|5|dl|1,salt|5|ts|1,pepper|5|ts|1,paprikapulver|5|ts|1,karri|5|ts|1,kanel|5|ts|1,kardemomme|5|ts|1,oregano|5|ts|1,timian|5|ts|1,spisskummen|5|ts|1,chilipulver|5|ts|1,hvitløkspulver|5|ts|1,' +
+  'muskat|5|ts|1,laurbærblad|5|stk|1,buljongterning|5|stk|1,bakepulver|5|ts|1,maisenna|5|ss|1,potetmel|5|ss|1,matolje|5|ss|1,olivenolje|5|ss|1,eddik|5|ss|1,soyasaus|5|ss|1,' +
+  'frosne erter|6|g,frosne grønnsaker|6|g,frossen spinat|6|g,pommes frites|6|g,appelsinjuice|7|l,eplejuice|7|l,kaffe|7|pk,te|7|pk,saft|7|flaske,' +
+  'tørkerull|8|pk,toalettpapir|8|pk,oppvaskmiddel|8|flaske,bakepapir|8|pk,aluminiumsfolie|8|pk,søppelposer|8|pk').split(',').map(x => x.split('|'));
+function addStartWares(){
+  let n = 0;
+  for (const [name, cat, unit, home] of WARE_START){
+    if (wareByName(name)) continue;
+    S.wares.push({id:uid(), name, cat:CATS[+cat], unit:unit || '', home:home === '1'}); n++;
+  }
+  save();
+  return n;
+}
+// Oversikt over varene. Krysset betyr «har vi som regel», og da legges varen ikke i handlelisten fra oppskrifter.
+function openWares(){
+  let q = '', d;
+  const list = h('div', {class:'ware-cols'}), sum = h('p', {class:'hint', id:'ware-sum'});
+  const draw = () => {
+    const f = q.trim().toLowerCase(), ws = S.wares.filter(w => !f || w.name.toLowerCase().includes(f)).sort(byName);
+    sum.textContent = count(S.wares.length, 'vare', 'varer') + ', ' + S.wares.filter(w => w.home).length + ' merket «har vi som regel».';
+    list.replaceChildren(...(ws.length ? ws.map(w => {
+      const cb = h('input', {type:'checkbox', checked:w.home, 'aria-label':'Har vi som regel: ' + w.name, onchange:() => { w.home = cb.checked; save(); draw(); }});
+      return h('div', {class:'ware-row'}, h('label', {class:'check'}, cb, h('span', null, w.name, h('small', {text:[w.unit || 'antall', w.cat].join(', ')}))),
+        h('button', {class:'icon-btn', type:'button', 'aria-label':'Endre ' + w.name, onclick:() => editWare(w, draw)}, icon('edit')));
+    }) : [h('p', {class:'hint', text:S.wares.length ? 'Ingen varer passer med søket.' : 'Ingen varer ennå. De kommer inn etter hvert som dere fører ingredienser, eller hent inn en startliste med vanlige dagligvarer.'})]));
+  };
+  const search = h('input', {type:'search', id:'ware-search', placeholder:'Søk i varene', 'aria-label':'Søk i varene', oninput:() => { q = search.value; draw(); }});
+  draw();
+  d = modal({title:'Varer', cls:'wide', body:[
+    h('p', {text:'Kryss av varene dere som regel har hjemme. De hoppes over når ingredienser legges i handlelisten. Når dere går tom, legger dere varen i handlelisten selv.'}),
+    h('div', {class:'btn-row', style:'margin-bottom:12px'},
+      h('button', {class:'btn primary', id:'ware-new', type:'button', onclick:() => editWare(null, draw)}, icon('plus'), 'Ny vare'),
+      h('button', {class:'btn', id:'ware-start', type:'button', onclick:() => { const n = addStartWares(); draw(); toast(n ? 'La til ' + count(n, 'vare', 'varer') + '.' : 'Alle varene i startlisten ligger inne fra før.'); }}, 'Hent inn vanlige dagligvarer')),
+    search, sum, list]});
+}
+function editWare(w, done){
+  let d;
+  const name = h('input', {type:'text', id:'w-name', value:w ? w.name : '', autocomplete:'off', maxlength:'60'});
+  const unit = selectEl(UNITS.map(u => [u, u || 'antall (ingen enhet)']), w ? w.unit : '', {id:'w-unit'});
+  const cat = selectEl(CATS.map(c => [c, c]), w ? w.cat : 'Annet', {id:'w-cat'});
+  const home = h('input', {type:'checkbox', id:'w-home', checked:!!(w && w.home)});
+  const err = h('p', {class:'err', role:'alert'}), used = w ? wareUse(w) : 0;
+  let catSet = !!w;
+  cat.addEventListener('change', () => { catSet = true; });
+  name.addEventListener('input', () => { if (!catSet) cat.value = guessCat(name.value); });
+  const doSave = () => {
+    const nm = name.value.trim(), other = wareByName(nm);
+    if (!nm){ err.textContent = 'Skriv navnet på varen.'; name.focus(); return; }
+    if (other && other !== w){ err.textContent = nm + ' finnes allerede i varelisten.'; name.focus(); return; }
+    if (w && w.name !== nm){
+      // Nytt navn skrives også inn i oppskriftene og bokmerkene som bruker varen.
+      const old = w.name.toLowerCase();
+      const fix = t => lines(t).map(l => { const r = splitLine(l); if (wareName(r.name).toLowerCase() !== old) return l; r.name = nm + r.name.slice(wareName(r.name).length); return joinLine(r); }).join('\n');
+      for (const r of S.recipes) r.ingredients = fix(r.ingredients);
+      for (const m of S.bookmarks) m.ingredients = fix(m.ingredients);
+    }
+    const data = {name:nm, unit:unit.value, cat:cat.value, home:home.checked};
+    if (w) Object.assign(w, data); else S.wares.push(Object.assign({id:uid()}, data));
+    save(); d.close(); if (done) done();
+    toast(nm + ' er lagret.');
+  };
+  d = modal({title:w ? 'Endre vare' : 'Ny vare', body:[
+    field('Vare', name),
+    h('div', {class:'grid2'}, field('Fast enhet', unit, 'Enheten varen føres med i oppskrifter.'), field('Kategori i butikken', cat)),
+    h('label', {class:'check'}, home, h('span', {text:'Har vi som regel hjemme'})),
+    h('p', {class:'hint', text:'Varer med dette merket legges ikke i handlelisten fra oppskrifter.' + (used ? ' Brukes i ' + count(used, 'oppskrift', 'oppskrifter') + '.' : '')}),
+    err
+  ], actions:[
+    w ? h('button', {class:'btn danger', id:'w-del', type:'button', onclick:() => {
+      if (used){ err.textContent = 'Varen brukes i ' + count(used, 'oppskrift', 'oppskrifter') + ' og kan ikke slettes.'; return; }
+      S.wares = S.wares.filter(x => x !== w); save(); d.close(); if (done) done();
+    }}, 'Slett varen') : null,
+    h('button', {class:'btn', type:'button', onclick:() => d.close()}, 'Avbryt'),
+    h('button', {class:'btn primary', id:'w-save', type:'button', onclick:doSave}, 'Lagre varen')
+  ]});
+  if (!w) name.focus();
+}
+// Innlegging av ingredienser som rader: antall, enhet og vare. Varen foreslås fra varelisten, og enheten følger varen.
+function ingredientEditor(id, initial){
+  const ta = h('textarea', {rows:'7', id, value:initial || '', placeholder:'400 g kjøttdeig\n1 løk', hidden:true});
+  const rowsEl = h('div', {class:'ing-rows'}), listId = id + '-wares';
+  const dl = h('datalist', {id:listId}, S.wares.slice().sort(byName).map(w => h('option', {value:w.name})));
+  const parse = t => lines(t).map(l => Object.assign(splitLine(l), {set:true}));
+  let mode = 'rows', rows = parse(initial);
+  const sync = () => { ta.value = rows.filter(r => r.name.trim()).map(joinLine).join('\n'); };
+  const draw = focus => {
+    rowsEl.replaceChildren();
+    rows.forEach((r, i) => {
+      const q = h('input', {type:'text', class:'ing-q', value:r.q, inputmode:'decimal', autocomplete:'off', placeholder:'Antall', 'aria-label':'Antall, rad ' + (i + 1)});
+      const unit = selectEl(UNITS.map(u => [u, u || 'ingen']), r.unit, {class:'ing-u', 'aria-label':'Enhet, rad ' + (i + 1)});
+      const name = h('input', {type:'text', class:'ing-n', value:r.name, list:listId, autocomplete:'off', placeholder:'Vare', 'aria-label':'Vare, rad ' + (i + 1)});
+      const hint = h('small', {class:'ing-hint'});
+      // Sier fra når varen ellers føres i en annen type mål, for eksempel dl her og gram andre steder.
+      const note = () => { const w = wareByName(wareName(r.name)); hint.textContent = w && unitKind(w.unit) !== unitKind(r.unit) ? 'Ellers ført i ' + (w.unit || 'antall') + '.' : ''; };
+      q.oninput = () => { r.q = q.value.trim(); sync(); };
+      unit.onchange = () => { r.unit = unit.value; r.set = true; note(); sync(); };
+      name.oninput = () => { r.name = name.value; const w = wareByName(wareName(r.name)); if (w && !r.set){ r.unit = w.unit; unit.value = w.unit; } note(); sync(); };
+      name.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); if (i === rows.length - 1) add(); else rowsEl.children[i + 1].querySelector('.ing-q').focus(); } };
+      rowsEl.append(h('div', {class:'ing-row'}, q, unit, name,
+        h('button', {class:'icon-btn', type:'button', 'aria-label':'Fjern rad ' + (i + 1), onclick:() => { rows.splice(i, 1); sync(); draw(); }}, icon('x')), hint));
+      note();
+    });
+    if (focus && rowsEl.lastElementChild) rowsEl.lastElementChild.querySelector('.ing-q').focus();
+  };
+  const add = () => { rows.push({q:'', unit:'', name:'', set:false}); draw(true); };
+  const addBtn = h('button', {class:'btn small', id:id + '-add', type:'button', onclick:add}, icon('plus'), 'Legg til ingrediens');
+  const modeBtn = h('button', {class:'btn small', id:id + '-mode', type:'button', onclick:() => {
+    if (mode === 'rows'){ sync(); mode = 'text'; } else { rows = parse(ta.value); mode = 'rows'; draw(); }
+    ta.hidden = mode === 'rows'; rowsEl.hidden = addBtn.hidden = mode !== 'rows';
+    modeBtn.textContent = mode === 'rows' ? 'Skriv eller lim inn som tekst' : 'Vis som rader';
+  }}, 'Skriv eller lim inn som tekst');
+  draw();
+  return {el:h('div', {class:'ing-ed'}, rowsEl, ta, dl, h('div', {class:'btn-row'}, addBtn, modeBtn)),
+    value:() => { if (mode === 'rows') sync(); return ta.value.trim(); }};
+}
+
 // ---------- Oppsett ----------
 function viewSettings(view){
   setTitle('Oppsett');
@@ -5336,7 +5575,7 @@ function viewSettings(view){
         if (!await confirmBox('Slette alt innhold?', 'Dette kan ikke angres. Ta en sikkerhetskopi først hvis du vil kunne hente innholdet tilbake.', 'Slett alt')) return;
         await fileClear(); for (const u of thumbs.values()) URL.revokeObjectURL(u); thumbs.clear();
         await fileTx('readwrite', st => st.clear(), 'snaps').catch(() => {}); dirNeeds = dirFailed = false;
-        S = blank(); save(); applyTheme(); render(); toast('Alt innhold er slettet.');
+        S = blank(); save(); applyTheme(); render(); wakeSync(); toast('Alt innhold er slettet.');
       }}, 'Slett alt innhold'))
   );
 }
@@ -5361,7 +5600,7 @@ function themeSection(){
     h('button', {type:'button', 'data-color':id, 'aria-pressed':String(st.color === id), onclick:() => { st.color = id; save(); applyTheme(); drawColor(); }}, h('span', {class:'dot', style:'background:' + dot}), label)));
   drawColor();
   return h('section', {class:'block'}, h('h2', {text:'Utseende'}), h('p', {text:'Automatisk følger innstillingen på enheten.'}), themeSeg,
-    h('h3', {text:'Farge'}), h('p', {text:'Fargen gjelder hele appen, også i mørkt utseende.'}), colorBox, fullSection(), restSection());
+    h('h3', {text:'Farge'}), h('p', {text:'Fargen gjelder hele appen, også i mørkt utseende.'}), colorBox, fullSection(), restSection(), schedSection());
 }
 function labelSection(){
   const st = S.settings;
@@ -5424,7 +5663,7 @@ function planSections(){
 
   const file = h('input', {type:'file', id:'dish-file', accept:'application/json,.json', hidden:true, onchange:() => { if (file.files[0]) importData(file.files[0]); file.value = ''; }});
   out.push(h('section', {class:'block'}, h('h2', {text:'Rettebank'}),
-    h('p', {text:count(S.recipes.length, 'rett', 'retter') + ' ligger inne. En rettefil legger til retter, dagregler og faste varer uten å slette noe.'}),
+    h('p', {text:count(S.recipes.length, 'rett', 'retter') + ' ligger inne. En rettefil legger til retter, oppskrifter, dagregler og faste varer uten å slette noe. Retter som ligger inne uten oppskrift, får oppskriften fra filen.'}),
     h('div', {class:'btn-row'}, h('button', {class:'btn', type:'button', onclick:() => file.click()}, 'Hent inn retter fra fil'), file)));
   return out;
 }
@@ -5441,28 +5680,63 @@ function backupNotice(){
     h('button', {class:'btn small primary', type:'button', onclick:exportData}, 'Ta sikkerhetskopi nå'),
     h('button', {class:'btn small', type:'button', onclick:() => { st.backupSnooze = new Date(Date.now() + 7 * 864e5).toISOString(); save(); render(); }}, 'Minn meg om en uke'));
 }
+// Et bilde som følger med i en rettefil, blir forsiden på bokmerket.
+async function coverFromData(data){
+  if (typeof data !== 'string' || data.length > 6e6 || !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/.test(data)) return null;
+  try {
+    const src = await (await fetch(data)).blob();
+    const blob = await shrink(src, 1800, 0.82), thumb = await shrink(blob, 480, 0.7), id = uid();
+    await filePut(id, blob); await filePut(id + '.t', thumb);
+    return {id, name:'bilde.jpg', type:'image/jpeg', size:blob.size};
+  } catch (e){ return null; }
+}
 // En rettefil legger til det som mangler. Den sletter og overskriver ingenting.
+// Følger det med oppskrift, lenke eller bilde, legges det på et bokmerke som retten peker på. Da ligger innholdet ett sted.
 async function importDishes(p){
   const txt = x => typeof x === 'string' ? x.trim() : '';
   const find = t => S.recipes.find(r => r.title.toLowerCase() === t.toLowerCase());
   const dishes = (Array.isArray(p.dishes) ? p.dishes : []).filter(x => x && txt(x.title));
   const rules = (Array.isArray(p.rules) ? p.rules : []).filter(x => x && txt(x.title) && Number.isInteger(x.day) && x.day >= 0 && x.day <= 6);
   const staples = (Array.isArray(p.staples) ? p.staples : []).map(txt).filter(Boolean);
-  const fresh = dishes.filter(x => !find(txt(x.title)));
+  const body = x => !!(txt(x.ingredients) || txt(x.steps) || safeUrl(txt(x.url)));
+  const fresh = [], fill = [], seen = new Set();
+  for (const x of dishes){
+    const t = txt(x.title).toLowerCase(), r = find(t);
+    if (seen.has(t)) continue;               // samme navn to ganger i filen: den første gjelder
+    seen.add(t);
+    if (!r) fresh.push(x); else if (!hasRecipe(r) && body(x)) fill.push(x);
+  }
   if (!dishes.length && !rules.length && !staples.length){ toast('Filen inneholder ingen retter.'); return; }
-  const known = dishes.length - fresh.length;
-  if (!await confirmBox('Hente inn rettefilen?', count(fresh.length, 'ny rett', 'nye retter') + ' legges til.' + (known ? ' ' + count(known, 'rett', 'retter') + ' finnes fra før og hoppes over.' : '') + ' Ingenting slettes.', 'Hent inn', 'btn primary')) return;
+  const known = dishes.length - fresh.length - fill.length;
+  if (!await confirmBox('Hente inn rettefilen?', count(fresh.length, 'ny rett', 'nye retter') + ' legges til.'
+    + (fill.length ? ' ' + count(fill.length, 'rett', 'retter') + ' som ligger inne uten oppskrift, får oppskriften fra filen.' : '')
+    + (known ? ' ' + count(known, 'rett', 'retter') + ' finnes fra før og hoppes over.' : '') + ' Ingenting slettes.', 'Hent inn', 'btn primary')) return;
+  const yieldOf = x => typeof x.yieldN === 'number' && x.yieldN > 0 && x.yieldN <= 1000 ? x.yieldN : 0;
+  const month = v => Number.isInteger(v) && v >= 1 && v <= 12 ? v : 0;
+  const cardFor = async x => {
+    const link = safeUrl(txt(x.url)), ingr = txt(x.ingredients), steps = txt(x.steps);
+    if (!link && !ingr && !steps) return null;
+    // Merknaden følger oppskriften, så retten selv står uten tekst og bruker bokmerket.
+    const text = ingr || steps ? {ingredients:ingr, steps:[steps, txt(x.notes)].filter(Boolean).join('\n\n'), yieldN:yieldOf(x), yieldU:txt(x.yieldU) || 'porsjoner'} : null;
+    let m = link ? S.bookmarks.find(k => k.kind === 'link' && k.url === link) : null;
+    if (!m){
+      m = Object.assign({id:uid(), title:txt(x.title), tags:txt(x.tags), kind:link ? 'link' : 'text', url:link || '', files:[], cover:null, added:new Date().toISOString(), ingredients:'', steps:'', yieldN:0, yieldU:'porsjoner'}, text);
+      S.bookmarks.push(m);
+    } else if (text && !cardText(m)) Object.assign(m, text);
+    if (!m.cover) m.cover = await coverFromData(x.image);
+    return m;
+  };
   for (const x of fresh){
-    const cat = CATEGORIES.includes(x.cat) ? x.cat : 'Middag';
-    const n = typeof x.yieldN === 'number' && x.yieldN > 0 && x.yieldN <= 1000 ? x.yieldN : 0;
-    S.recipes.push(newDish({title:txt(x.title), cat, type:cat === 'Middag' && TYPES.includes(x.type) ? x.type : '', raw:cat === 'Middag' ? txt(x.raw).toLowerCase() : '', quick:cat === 'Middag' && !!x.quick,
-      tags:txt(x.tags), yieldN:n, yieldU:txt(x.yieldU) || 'porsjoner', ingredients:txt(x.ingredients), steps:txt(x.steps), notes:txt(x.notes)}));
-    const link = safeUrl(txt(x.url));
-    if (link){
-      let m = S.bookmarks.find(b => b.kind === 'link' && b.url === link);
-      if (!m){ m = {id:uid(), title:txt(x.title), tags:'', kind:'link', url:link, files:[], cover:null, added:new Date().toISOString(), ingredients:'', steps:'', yieldN:0, yieldU:'porsjoner'}; S.bookmarks.push(m); }
-      S.recipes[S.recipes.length - 1].cardId = m.id;
-    }
+    const cat = CATEGORIES.includes(x.cat) ? x.cat : 'Middag', dinner = cat === 'Middag', card = await cardFor(x);
+    S.recipes.push(newDish({title:txt(x.title), cat, type:dinner && TYPES.includes(x.type) ? x.type : '', raw:dinner ? txt(x.raw).toLowerCase() : '', quick:dinner && !!x.quick,
+      tags:txt(x.tags), yieldN:yieldOf(x), yieldU:txt(x.yieldU) || 'porsjoner', notes:cardText(card) ? '' : txt(x.notes), cardId:card ? card.id : '',
+      thaw:dinner && x.thaw === true, seaFrom:month(x.seaFrom) && month(x.seaTo) ? x.seaFrom : 0, seaTo:month(x.seaFrom) && month(x.seaTo) ? x.seaTo : 0}));
+  }
+  for (const x of fill){
+    const r = find(txt(x.title)), card = await cardFor(x);
+    if (!card) continue;
+    r.cardId = card.id;
+    if (!r.yieldN && yieldOf(x)){ r.yieldN = yieldOf(x); r.yieldU = txt(x.yieldU) || 'porsjoner'; }
   }
   const P = S.settings.plan;
   let nr = 0, ns = 0;
@@ -5478,7 +5752,7 @@ async function importDishes(p){
   // Rett etter en innhenting er det ingen grunn til å mase om sikkerhetskopi.
   if (!S.settings.lastBackup && !S.settings.backupSnooze) S.settings.backupSnooze = new Date(Date.now() + 7 * 864e5).toISOString();
   save(); render();
-  toast('La til ' + count(fresh.length, 'rett', 'retter') + ', ' + count(nr, 'dagregel', 'dagregler') + ' og ' + count(ns, 'fast vare', 'faste varer') + '.');
+  toast('La til ' + count(fresh.length, 'rett', 'retter') + ', ' + count(nr, 'dagregel', 'dagregler') + ' og ' + count(ns, 'fast vare', 'faste varer') + '.' + (fill.length ? ' ' + count(fill.length, 'rett', 'retter') + ' fikk oppskrift.' : ''));
 }
 
 // ---------- Ny versjon ----------
@@ -5508,70 +5782,182 @@ function watchUpdates(){
 // ---------- Hold skjermen på ----------
 // Bruker nettleserens skjermlås. Den gjelder bare mens appen vises, så den hentes på nytt når appen kommer fram igjen.
 const WAKE_KEY = 'kjokken.skjerm';
-let wakeUntil = 0, wakeLock = null, wakeTimer = null, wakeBusy = false;
+let wakeUntil = 0, wakeLock = null, wakeTimer = null, wakeBusy = false, schedStatus = null;
 function wakeSupported(){ return 'wakeLock' in navigator; }
 function hhmm(ts){ const d = new Date(ts); return String(d.getHours()).padStart(2, '0') + '.' + String(d.getMinutes()).padStart(2, '0'); }
 // Sluttiden i klartekst: klokkeslett, og hvilken dag når den går over midnatt.
-function wakeEnd(){
-  const d = new Date(wakeUntil), n = new Date();
+function clockText(ts){
+  const d = new Date(ts), n = new Date();
   const days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
-  return 'kl. ' + hhmm(wakeUntil) + (days === 1 ? ' i morgen' : days > 1 ? ' ' + DAYS[dayIndex(d)].toLowerCase() : '');
+  return 'kl. ' + hhmm(ts) + (days === 1 ? ' i morgen' : days > 1 ? ' ' + DAYS[dayIndex(d)].toLowerCase() : '');
 }
+function wakeEnd(){ return clockText(wakeUntil); }
 function wakeLeft(){
   const m = Math.max(1, Math.ceil((wakeUntil - Date.now()) / 60000));
   return m >= 60 ? Math.floor(m / 60) + ' t' + (m % 60 ? ' ' + (m % 60) + ' min' : '') : m + ' min';
 }
+// Så lenge skal skjermen holdes på nå: den seneste av manuell tid og perioden i skjermplanen. 0 betyr vanlig skjermsparing.
+function wakeWanted(){
+  const now = Date.now();
+  return wakeSupported() ? Math.max(wakeUntil > now ? wakeUntil : 0, schedEnd(now)) : 0;
+}
 function drawWake(){
-  const b = $('#wakeBtn'), on = wakeUntil > Date.now();
-  b.classList.toggle('on', on);
-  b.replaceChildren(icon('screen'), h('span', {text:on ? wakeLeft() : 'Skjerm på'}));
-  b.setAttribute('aria-label', on ? 'Skjermen holdes på, ' + wakeLeft() + ' igjen' : 'Hold skjermen på');
+  const b = $('#wakeBtn'), now = Date.now(), manual = wakeUntil > now, plan = wakeLock ? schedEnd(now) : 0;
+  const byPlan = plan > (manual ? wakeUntil : 0);
+  b.classList.toggle('on', manual || byPlan);
+  b.replaceChildren(icon('screen'), h('span', {text:byPlan ? 'Til ' + hhmm(plan) : manual ? wakeLeft() : 'Skjerm på'}));
+  b.setAttribute('aria-label', byPlan ? 'Skjermplanen holder skjermen på til kl. ' + hhmm(plan) : manual ? 'Skjermen holdes på, ' + wakeLeft() + ' igjen' : 'Hold skjermen på');
 }
 async function wakeAcquire(){
-  if (wakeLock || wakeBusy || document.hidden || wakeUntil <= Date.now()) return true;
+  if (wakeLock || wakeBusy || document.hidden || !wakeWanted()) return true;
   wakeBusy = true;
   try {
     const lock = await navigator.wakeLock.request('screen');
     lock.addEventListener('release', () => { if (wakeLock === lock) wakeLock = null; });
+    if (!wakeWanted()){ Promise.resolve(lock.release()).catch(() => {}); return true; }   // slått av mens vi ventet
     wakeLock = lock;
     return true;
   } catch (e) { return false; }
   finally { wakeBusy = false; }
 }
+// Hent eller slipp skjermlåsen etter det som gjelder akkurat nå. Svarer false når enheten nekter.
+async function wakeSync(){
+  const need = wakeSupported() && (wakeUntil > Date.now() || S.settings.sched.on);
+  if (need && !wakeTimer) wakeTimer = setInterval(wakeTick, 20000);
+  else if (!need && wakeTimer){ clearInterval(wakeTimer); wakeTimer = null; }
+  let ok = true;
+  if (wakeWanted()) ok = await wakeAcquire();
+  else if (wakeLock){ const l = wakeLock; wakeLock = null; Promise.resolve(l.release()).catch(() => {}); }
+  drawWake();
+  if (schedStatus) schedStatus(ok);      // linjen under Oppsett følger klokka
+  return ok;
+}
 function wakeStop(){
   wakeUntil = 0;
   try { localStorage.removeItem(WAKE_KEY); } catch (e) {}
-  if (wakeTimer){ clearInterval(wakeTimer); wakeTimer = null; }
-  if (wakeLock){ const l = wakeLock; wakeLock = null; Promise.resolve(l.release()).catch(() => {}); }
-  drawWake();
+  wakeSync();
 }
 function wakeTick(){
-  if (!wakeUntil) return;
-  if (Date.now() >= wakeUntil){ wakeStop(); return; }
-  drawWake(); wakeAcquire();
+  if (wakeUntil && Date.now() >= wakeUntil){ wakeStop(); return; }
+  wakeSync();
 }
 async function wakeStart(hours){
   wakeUntil = Date.now() + hours * 3600000;
   if (!await wakeAcquire()){ wakeStop(); return false; }
   try { localStorage.setItem(WAKE_KEY, String(wakeUntil)); } catch (e) {}
-  if (!wakeTimer) wakeTimer = setInterval(wakeTick, 20000);
-  drawWake();
+  wakeSync();
   return true;
 }
 function wakeResume(){
   let u = 0;
   try { u = Number(localStorage.getItem(WAKE_KEY)) || 0; } catch (e) {}
-  if (u > Date.now() && wakeSupported()){ wakeUntil = u; wakeTimer = setInterval(wakeTick, 20000); wakeAcquire(); }
+  if (u > Date.now() && wakeSupported()) wakeUntil = u;
   else if (u){ try { localStorage.removeItem(WAKE_KEY); } catch (e) {} }
-  drawWake();
+  wakeSync();
 }
+
+// ---------- Skjermplan ----------
+// Faste perioder der skjermen holdes på. Appen kan ikke tenne en skjerm som er av. Den holder den på mens appen vises.
+function normSched(x){
+  x = x && typeof x === 'object' ? x : {};
+  const ok = t => typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+  const rows = (Array.isArray(x.rows) ? x.rows : []).filter(r => r && ok(r.from) && ok(r.to) && r.from !== r.to).slice(0, 8)
+    .map(r => ({id:typeof r.id === 'string' && r.id ? r.id : uid(), from:r.from, to:r.to, days:['all', 'week', 'end'].includes(r.days) ? r.days : 'all'}));
+  return {on:x.on === true, rows};
+}
+function schedMin(t){ return Number(t.slice(0, 2)) * 60 + Number(t.slice(3)); }
+function schedDay(days, idx){ return days === 'all' || (days === 'week' ? idx < 5 : idx >= 5); }
+// Når perioden som gjelder nå slutter, i millisekunder. 0 utenfor periodene.
+function schedEnd(now){
+  const sc = S.settings.sched;
+  if (!sc.on) return 0;
+  const d = new Date(now || Date.now()), m = d.getHours() * 60 + d.getMinutes(), idx = dayIndex(d), prev = (idx + 6) % 7;
+  const at = min => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, min).getTime();
+  let end = 0;
+  for (const r of sc.rows){
+    const a = schedMin(r.from), b = schedMin(r.to);
+    let e = 0;
+    if (a < b){ if (schedDay(r.days, idx) && m >= a && m < b) e = at(b); }
+    else if (schedDay(r.days, idx) && m >= a) e = at(b + 1440);        // perioden går over midnatt
+    else if (schedDay(r.days, prev) && m < b) e = at(b);
+    if (e > end) end = e;
+  }
+  return end;
+}
+// Når neste periode starter. 0 hvis ingen er lagt inn.
+function schedNext(now){
+  const sc = S.settings.sched, t = now || Date.now(), d = new Date(t);
+  if (!sc.on) return 0;
+  let best = 0;
+  for (let off = 0; off < 8 && !best; off++){
+    const day = new Date(d.getFullYear(), d.getMonth(), d.getDate() + off), idx = dayIndex(day);
+    for (const r of sc.rows){
+      if (!schedDay(r.days, idx)) continue;
+      const s = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 0, schedMin(r.from)).getTime();
+      if (s > t && (!best || s < best)) best = s;
+    }
+  }
+  return best;
+}
+function schedSection(){
+  const st = S.settings;
+  if (!wakeSupported()) return [h('h3', {text:'Skjermplan'}), h('p', {text:'Denne nettleseren kan ikke holde skjermen på. Åpne appen i Chrome.'})];
+  const seg = h('div', {class:'seg', id:'sched-seg', role:'group', 'aria-label':'Skjermplan'});
+  const box = h('div', {id:'sched-box'}), now = h('p', {class:'hint', id:'sched-now', 'aria-live':'polite'});
+  const status = ok => {
+    const sc = st.sched, e = schedEnd(), n = schedNext();
+    now.textContent = !sc.on ? '' : !sc.rows.length ? 'Ingen perioder er lagt inn.'
+      : e ? (ok === false ? 'Enheten tillot ikke å holde skjermen på nå. Det skjer blant annet i strømsparingsmodus.' : 'Nå holdes skjermen på til ' + clockText(e) + '.')
+      : n ? 'Nå følger skjermen vanlig skjermsparing. Neste periode starter ' + clockText(n) + '.' : '';
+  };
+  schedStatus = ok => { if (now.isConnected) status(ok); };
+  const apply = async () => { save(); status(await wakeSync()); };
+  const setTime = (r, key, inp) => {
+    const v = inp.value, other = key === 'from' ? r.to : r.from;
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(v) || v === other){ inp.value = r[key]; toast(v === other ? 'Fra og til kan ikke være samme klokkeslett.' : 'Velg et klokkeslett.'); return; }
+    r[key] = v; apply();            // radene tegnes ikke på nytt, så fokus blir stående
+  };
+  const row = r => {
+    const from = h('input', {type:'time', value:r.from, 'aria-label':'Fra klokka', onchange:() => setTime(r, 'from', from)});
+    const to = h('input', {type:'time', value:r.to, 'aria-label':'Til klokka', onchange:() => setTime(r, 'to', to)});
+    const days = h('select', {'aria-label':'Dager', onchange:() => { r.days = days.value; apply(); }},
+      [['all', 'Alle dager'], ['week', 'Mandag til fredag'], ['end', 'Lørdag og søndag']].map(([v, label]) => h('option', {value:v, text:label})));
+    days.value = r.days;
+    return h('div', {class:'sched-row'}, from, h('span', {text:'til'}), to, days,
+      h('button', {class:'icon-btn', type:'button', 'aria-label':'Fjern perioden ' + r.from + ' til ' + r.to, onclick:() => { st.sched.rows = st.sched.rows.filter(x => x !== r); draw(); apply(); }}, icon('x')));
+  };
+  const draw = () => {
+    const sc = st.sched;
+    seg.replaceChildren(
+      h('button', {type:'button', id:'sched-off', 'aria-pressed':String(!sc.on), onclick:() => { sc.on = false; draw(); apply(); }}, 'Av'),
+      h('button', {type:'button', id:'sched-on', 'aria-pressed':String(sc.on), onclick:() => {
+        sc.on = true;
+        if (!sc.rows.length) sc.rows.push({id:uid(), from:'06:30', to:'08:00', days:'all'}, {id:uid(), from:'15:30', to:'22:00', days:'all'});
+        draw(); apply();
+      }}, 'På'));
+    box.hidden = !sc.on;
+    box.replaceChildren(...sc.rows.map(row),
+      sc.rows.length < 8 ? h('div', {class:'btn-row'}, h('button', {class:'btn', type:'button', id:'sched-add', onclick:() => {
+        sc.rows.push({id:uid(), from:'12:00', to:'13:00', days:'all'}); draw(); apply();
+      }}, icon('plus'), 'Legg til periode')) : null,
+      now,
+      h('p', {class:'hint', text:'Appen kan ikke tenne en skjerm som er av. Vekk brettet med av/på-knappen. Mange brett tenner også skjermen når laderen får strøm. Står brettet uten skjermlås, viser det appen med en gang, og planen holder skjermen på ut perioden. Sett skjermsparingen på brettet kort, så slukker skjermen raskt når en periode er over.'}));
+    status();
+  };
+  draw();
+  return [h('h3', {text:'Skjermplan'}),
+    h('p', {text:'Holder skjermen på i faste perioder, og lar den slukke av seg selv ellers. Gjelder mens appen vises på skjermen, og bare på denne enheten.'}),
+    seg, box];
+}
+
 function openWake(){
   if (!wakeSupported()){
     modal({title:'Hold skjermen på', body:h('p', {text:'Denne nettleseren kan ikke holde skjermen på. Åpne appen i Chrome, eller forleng skjermsparingen i innstillingene på enheten.'})});
     return;
   }
-  const on = wakeUntil > Date.now();
+  const on = wakeUntil > Date.now(), plan = schedEnd();
   let d, own = S.settings.wakeOwn;
+  const toPlan = () => { d.close(); focusAfter = 'sched-off'; if (current() === 'innstillinger') render(); else location.hash = '#innstillinger'; };
   const pick = async hours => {
     const ok = await wakeStart(hours);
     d.close();
@@ -5586,11 +5972,13 @@ function openWake(){
     title:'Hold skjermen på',
     body:[
       h('p', {text:on ? 'Skjermen holdes på til ' + wakeEnd() + '. Velg en ny tid for å starte på nytt.' : 'Velg hvor lenge. Skjermen slukker ikke så lenge appen vises. Etterpå gjelder vanlig skjermsparing igjen.'}),
+      plan ? h('p', {id:'wake-plan-now', text:'Skjermplanen holder skjermen på til ' + clockText(plan) + '.'}) : null,
       h('div', {class:'wake-opts'}, [1, 3, 5, 12, 24].map(n => h('button', {class:'btn primary', type:'button', onclick:() => pick(n)}, n === 1 ? '1 time' : n + ' timer')), ownBtn),
       ownRow,
       h('p', {class:'hint', style:'margin:12px 0 0', text:'En skjerm som står på, bruker strøm. Uten lader holder batteriet bare noen timer.'})
     ],
-    actions:[on ? h('button', {class:'btn danger', type:'button', onclick:() => { wakeStop(); d.close(); toast('Skjermen følger vanlig skjermsparing igjen.'); }}, 'Slå av nå') : null]
+    actions:[h('button', {class:'btn', type:'button', id:'wake-plan', onclick:toPlan}, 'Skjermplan'),
+      on ? h('button', {class:'btn danger', type:'button', onclick:() => { wakeStop(); d.close(); toast(schedEnd() ? 'Skjermplanen holder fortsatt skjermen på til ' + clockText(schedEnd()) + '.' : 'Skjermen følger vanlig skjermsparing igjen.'); }}, 'Slå av nå') : null]
   });
 }
 
@@ -5638,10 +6026,11 @@ function boot(){
   window.addEventListener('hashchange', () => {
     const got = takeIncoming();
     if (current() !== 'mengder'){ calc = null; calcSel.clear(); }   // en midlertidig utregning skal ikke bli hengende på veggbrettet
-    render(); window.scrollTo(0, 0);
+    const jump = focusAfter;          // et hopp til et bestemt felt skal ikke rulles tilbake til toppen
+    render(); if (!jump) window.scrollTo(0, 0);
     if (got) receiveList(got);
   });
-  window.addEventListener('storage', e => { if (e.key === KEY && !topDialog()){ S = load(); applyTheme(); render(); } });
+  window.addEventListener('storage', e => { if (e.key === KEY && !topDialog()){ S = load(); applyTheme(); render(); wakeSync(); } });
   applyTheme();
   if (window.matchMedia){ const mq = matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', applyTheme); }
   // Veggbrettet står på over midnatt: flytt «i dag» når datoen skifter.
@@ -5653,6 +6042,7 @@ function boot(){
   setInterval(tick, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden){ tick(); wakeTick(); } });
   const incoming = takeIncoming();
+  syncWares();          // varer fra oppskrifter som alt ligger inne
   render();
   if (incoming) receiveList(incoming);
   dailySnapshot(); autoBackup();
